@@ -3919,6 +3919,30 @@ export const PRODUCTS: Product[] = [
     descriptionEn:
       "Marta Ortega's 2026 racket is the Cross IT Light: round, 345-360 g and just 38 mm through the profile, built to move the racket fast and place the ball rather than to end points in one swing. Carbon Aluminized 24K over EVA Soft Energy rubber gives a soft, comfortable feel with easy ball output, and the Spin Blade mold adds 3D relief for bite. Adidas debuts Dynamic Air Flow here (strategically spread holes to cut air drag) plus the 11 Thirteen pattern — eleven smaller-diameter holes that stiffen the face without losing sweet spot. The extended grip shifts weight toward the handle and adds inertia on the smash without giving up manoeuvrability.",
   },
+  {
+    id: "nox-equation-hard-advanced-2027",
+    sport: "padel",
+    brand: "Nox",
+    model: "Equation Hard Advanced 2027",
+    year: 2027,
+    price: 124.99,
+    image: "/images/rackets/nox-equation-hard-advanced-2027.svg",
+    level: ["intermedio"],
+    style: ["control"],
+    padel: {
+      shape: "redonda",
+      weight: "355-365 g",
+      balance: "medio",
+      core: "HR3 Hard EVA",
+      faces: "Fibra de vidrio 3K",
+      surface: "rugosa",
+      hardness: "media",
+    },
+    description:
+      "La Equation Hard es la pala de control de la gama Advanced de NOX: molde redondo con balance medio y 355-365 g, el punto exacto para quien ya domina la colocación pero no quiere una pala que pese en el brazo. Monta caras de fibra de vidrio 3K con acabado 3D Texture para rascar efecto, marco de carbono con Dynamic Composite Structure que rigidiza el perímetro y núcleo HR3 Hard EVA de tacto intermedio-duro: sale con más pegada que la versión blanda sin volverse exigente. Suma el sistema antivibración de la marca y el Smartstrap patentado, que deja quitar el cordón de seguridad para lavarlo. Es la opción sensata para subir de nivel sin pagar precio de pala de pro.",
+    descriptionEn:
+      "The Equation Hard is NOX's control frame in the Advanced range: round mold, medium balance and 355-365 g — the sweet spot for players who can already place the ball but don't want a racket that tires the arm. Its 3K fibreglass faces carry a 3D Texture finish for bite, the carbon frame uses Dynamic Composite Structure to stiffen the perimeter, and the HR3 Hard EVA core has a medium-hard feel that delivers more punch than the soft version without becoming demanding. It adds the brand's anti-vibration system and the patented Smartstrap, which lets you remove the safety cord for washing. A sensible step up without paying pro-level money.",
+  },
 ];
 
 export function getProduct(id: string) {

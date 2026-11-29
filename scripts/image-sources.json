@@ -1,6 +1,11 @@
 {
   "$comment": "Fotos reales por producto. Clave = id en src/data/products.ts. Rellena 'url' con una imagen que tengas derecho a usar y ejecuta `npm run import:images`. Las entradas con url vacía se ignoran. Regenera esta plantilla con `npm run images:scaffold`.",
   "$licence": "El campo 'licence' registra la situación de derechos: 'pendiente' (por defecto: en uso pero sin permiso del titular), 'prensa' (material de prensa del fabricante), 'feed' (feed de afiliación) o 'propia'. El importador te resume cuántas quedan pendientes.",
+  "nox-equation-hard-advanced-2027": {
+    "url": "https://cdn.shopify.com/s/files/1/2232/3715/files/equation-hard-advanced-2027-palas-paquhad27nox-6221168.png?v=1790177619",
+    "credit": "© NOX",
+    "source": "https://noxsport.com/products/equation-hard-advanced-2027"
+  },
   "joma-blast-pro-soft-2027": {
     "url": "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/PalaJomaBlastProSoftBurdeos-Beige2027_1.webp?v=1793780166",
     "credit": "© Joma / PadelPROShop",
