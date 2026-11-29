@@ -52,6 +52,44 @@
 
 ### 📰 Actualidad (contenido original y actual)
 
+Hechos verificados a 2026-11-29 (para la noche del 29→30): **México Major (Acapulco)**. **La lluvia
+del sábado 28 obligó a Premier Padel a aplazar la jornada**: semifinales al **domingo 29** (16:00
+Acapulco / 19:00 Argentina / 23:00 España, mismo orden de juego) y **final al lunes 30 a las 18:00
+locales** (21:00 ARG, 01:00 del martes en la Península). **Cuartos** (vie. 27): Alfonso-Libaak (9)
+7-6(1) 7-5 a Leal-Guerrero (6); Jofre-Esbrí (12) 6-2 6-7 7-6(4) a Lebrón-Augsburger (2);
+Bautista-Bergamini (11) 5-7 6-4 6-3 a Paquito-Di Nenno (4) en 2h30; Tapia-Coello (1) 6-4 6-2 a
+Valenzuela-Gil en 57 min. Mujeres: **las cuatro primeras cabezas de serie en semis**;
+Josemaría-Bea 6-1 6-0 a Icardo-Jensen; Ari-Ustero 6-3 6-2 a Guinart-Ale Alonso; Triay-Brea 6-2 4-6
+7-5 a Caldera-Goenaga (eso clasificó matemáticamente a **Ale Salazar**, despedida en Barcelona);
+Calvo-Fernández eliminaron a Ortega-Araújo (campeonas del Dubai P1). **Semis**: Ari/Ustero vs
+Josemaría/Bea (cuarto torneo seguido, se juega el 2.º puesto); Alfonso/Libaak vs Jofre/Esbrí;
+Brea/Triay vs Calvo/Fernández; Tapia/Coello vs Bautista/Bergamini. **Libaak entra en las Finals si
+gana la semi**; si pierde, solo se queda fuera si Jofre-Esbrí ganan el título en una final contra
+Bautista-Bergamini. **Triay-Brea certifican el nº1 del año si llegan a la final**. **Tapia-Coello**
+buscan el 4.º Major del año (Roma, París, Kuwait) y el tercer México Major consecutivo. **Copa
+Davis (Bolonia)**: la final España/semis del sábado 28 siguen **sin verificar** — no publicar.
+Pendiente 29→30: **crónica de las semifinales (madrugada del 29 al 30)** y, sobre todo, **final del
+lunes 30** con el posible pleno de Tapia-Coello y el nº1 de Triay-Brea.
+
+- [x] **Actualidad México Major — la lluvia descoloca el Major: semifinales el domingo y final el
+  lunes (2026-11-29)**: artículo ES+EN `mexico-major-2026-lluvia-semis-final-lunes` (kind novedad,
+  5 min, 9 relatedProducts: nox-at10-genius-18k-2026, head-coello-pro-2026, siux-diablo-pro-2026,
+  adidas-arrow-hit-light-2026, bullpadel-pearl-2027, bullpadel-elite-02-2027,
+  bullpadel-vertex-05-woman-2026, bullpadel-wonder-2027, bullpadel-flow-2027). Ángulo propio y
+  distinto de las seis piezas previas de Acapulco: **el cambio de calendario por la lluvia**
+  (corrige el «semis sábado / final domingo 17:00» de la crónica de octavos) + **las cuatro
+  semifinales que quedan**, con tabla de cuartos, la calculadora de Libaak, el nº1 de Triay-Brea,
+  el pleno de Tapia-Coello, el cuarto Ari-Ustero vs Josemaría-Bea seguido y las **palas de las
+  ocho semifinalistas con specs del catálogo**. Verificación: `npm run build` OK,
+  `check:translations` OK (163 productos), /es y /en a 200, 1 H1 + 6 H2 de contenido, 27 enlaces a
+  `/producto/` por locale, 0 componentes en crudo, 0 dobles prefijos /es/es ni /en/en,
+  `scrollWidth = clientWidth` a 390 px en ES y EN, tablas de 342 px, 19/19 imágenes cargadas (0
+  rotas), artículo primero en `/es/noticias`. Screenshot
+  `docs/screenshots/2026-11-29-mexico-major-lluvia-semis.png` (1280×900, 6.361 colores únicos).
+  Fuentes: Padel Addict (crónica de cuartos con marcadores y horarios reajustados, FAQ de
+  aplazamiento, reparto por plataformas), AS y Mundo Deportivo (confirmación del traslado al
+  domingo 29), El Neverazo (final del lunes 30 a las 18:00 locales).
+
 Hechos verificados a 2026-11-28 (para la noche del 28→29): **México Major (Acapulco, 23-29 nov)**.
 **Octavos cerrados** (jue. 26, madrugada del vie. 27 en España): Tapia-Coello 6-1 6-7 6-0 a
 Ruiz/Javi García; Valenzuela-Gil 3-6 7-6(9-7) 6-2 a Sintes-Zamora; Bautista-Bergamini (11) 7-5 6-1
