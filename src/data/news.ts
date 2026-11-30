@@ -136,6 +136,7 @@ import { metadata as mexicoMajorRace } from "@/content/noticias/mexico-major-202
 import { metadata as mexicoMajorCuna } from "@/content/noticias/mexico-major-2026-acapulco-cuna-del-padel.mdx";
 import { metadata as finalsBarcelonaRecord } from "@/content/noticias/premier-padel-finals-barcelona-record-asistencia.mdx";
 import { metadata as lampertiUltimoBaile } from "@/content/noticias/lamperti-ultimo-baile-acapulco-lucky-loser.mdx";
+import { metadata as salazarFinalsBarcelona } from "@/content/noticias/alejandra-salazar-finals-barcelona-despedida.mdx";
 import { metadata as mexicoMajorBilletes } from "@/content/noticias/mexico-major-2026-cuatro-billetes-finals-acapulco.mdx";
 import { metadata as mexicoMajorOctavos } from "@/content/noticias/mexico-major-2026-octavos-coki-nieto-fuera-finals.mdx";
 import { metadata as mexicoMajorLluviaSemis } from "@/content/noticias/mexico-major-2026-lluvia-semis-final-lunes.mdx";
@@ -766,6 +767,13 @@ const EN_META: Record<string, { title: string; excerpt: string; tags: string[] }
       "Miguel Lamperti, 48, had said 2026 would be his final season. He lost the last qualifying round of the Mexico Major 7-6, 7-6 — then a withdrawal handed him the spot back as a lucky loser. It is his last Premier Padel event.",
     tags: ["Premier Padel", "Mexico Major", "Acapulco", "Miguel Lamperti", "Nox", "ML10"],
   },
+  "alejandra-salazar-finals-barcelona-despedida": {
+    title:
+      "Salazar gets her Barcelona farewell: the legend qualifies for the Finals in her final season",
+    excerpt:
+      "Caldera and Goenaga's defeat in the Mexico Major quarter-finals mathematically sealed places for Alejandra Salazar and Vero Virseda at the Premier Padel Finals (10-13 December, Palau Sant Jordi). The Madrid native, who announced 2026 would be her last season, will play her final event in Barcelona.",
+    tags: ["Premier Padel", "Premier Padel Finals", "Alejandra Salazar", "Barcelona", "Mexico Major", "Bullpadel"],
+  },
   "mexico-major-2026-cuatro-billetes-finals-acapulco": {
     title:
       "Four tickets to Barcelona: Sanz, Navarro, Di Nenno and Guerrero are into the Finals",
@@ -944,6 +952,7 @@ export const ARTICLES: Article[] = [
   localize({ slug: "mexico-major-2026-acapulco-cuna-del-padel", ...mexicoMajorCuna }),
   localize({ slug: "premier-padel-finals-barcelona-record-asistencia", ...finalsBarcelonaRecord }),
   localize({ slug: "lamperti-ultimo-baile-acapulco-lucky-loser", ...lampertiUltimoBaile }),
+  localize({ slug: "alejandra-salazar-finals-barcelona-despedida", ...salazarFinalsBarcelona }),
   localize({ slug: "mexico-major-2026-cuatro-billetes-finals-acapulco", ...mexicoMajorBilletes }),
   localize({ slug: "mexico-major-2026-octavos-coki-nieto-fuera-finals", ...mexicoMajorOctavos }),
   localize({ slug: "mexico-major-2026-lluvia-semis-final-lunes", ...mexicoMajorLluviaSemis }),
