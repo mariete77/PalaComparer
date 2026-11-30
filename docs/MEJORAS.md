@@ -52,6 +52,35 @@
 
 ### 📰 Actualidad (contenido original y actual)
 
+Hechos verificados a 2026-11-30 (para la noche del 30 nov → 1 dic): **México Major**. A las 01:00 UTC
+del lunes 30 **las semifinales seguían sin jugar**. La lluvia obligó a un tercer retraso: Premier Padel
+las movió a las 18:00 locales del domingo 29 (01:00 del lunes en España) y, a la hora de escribir,
+puntazospadel las situaba entre las 23:00 del domingo y las 04:30 del lunes (hora peninsular). Por eso
+**no se publicó crónica de semifinales**: no había ni un resultado verificable. La **final se juega el
+lunes 30 a las 18:00 locales** (01:00 del martes en la Península), así que el resultado es la tarea de
+la noche del 1 de diciembre: cruzarlo con `puntazospadel.com/resultados/mexico-major-2026/`,
+`premierpadel.com` y `canaltenis.com` antes de escribir.
+
+- [x] **Actualidad Copa Davis — Italia 2-1 España: cuarta Ensaladera seguida y el dobles como
+  sentencia (2026-11-30)**: artículo ES+EN `davis-cup-2026-final-italia-espana-dobles` (kind novedad,
+  5 min, 5 relatedProducts: babolat-pure-aero-98-2026, babolat-pure-aero-2026, head-speed-mp-2026,
+  head-radical-mp-auxetic, head-boom-mp-2026). Ángulo propio, distinto de las tres piezas previas de
+  Bolonia (eliminatorias, sábado decisivo y semis Italia-Chequia): **el dobles volvió a decidir**
+  (Musetti/Vavassori 6-2 7-5 a Alcaraz/Granollers en 99 min, con bola de set de España en el segundo
+  set que Granollers no pudo devolver y ace abierto de Vavassori en el primer punto de partido), la
+  remontada de Musetti ante Jódar (6-7(4) 6-2 6-1 en 3h02, tobillo derecho vendado tras el 5-6 y nueve
+  juegos seguidos) y las **raquetas de los seis protagonistas**, con el matiz honesto de que Cobolli y
+  Musetti juegan pro stock (Radical y Extreme Tour PT 348.1) cuyos modelos de tienda no están en el
+  catálogo. Verificación: `npm run build` OK, `check:translations` OK (164 productos), /es y /en a 200,
+  1 H1 + 5 H2 de contenido, 10 enlaces a `/producto/` por locale (5 únicos), 0 componentes en crudo,
+  0 dobles prefijos /es/es ni /en/en, `scrollWidth = clientWidth` a 390 px en ES y EN, 6/6 imágenes
+  cargadas (0 rotas), artículo primero en `/es/noticias`, páginas de jugador (Alcaraz, Jódar) y guía
+  de tamiz a 200 en los dos idiomas. Screenshot `docs/screenshots/2026-11-30-davis-cup-final-italia.png`
+  (1280×900, 6.398 colores únicos, 168 KB). Fuentes: daviscup.com (recap oficial + tie info del
+  BolognaFiere), olympics.com, AP/SFGate, Reuters y Channel NewsAsia; raquetas: tennisnerd (Musetti
+  PT 348.1), iq.tennis y tennis-point (Cobolli, molde Radical pro stock) y tennis-express (Jódar,
+  Speed MP TGT/PT 339).
+
 Hechos verificados a 2026-11-29 (para la noche del 29→30): **México Major (Acapulco)**. **La lluvia
 del sábado 28 obligó a Premier Padel a aplazar la jornada**: semifinales al **domingo 29** (16:00
 Acapulco / 19:00 Argentina / 23:00 España, mismo orden de juego) y **final al lunes 30 a las 18:00
