@@ -20,6 +20,7 @@ const BRAND_COLORS: Record<string, { primary: string; accent: string }> = {
   "Royal Padel": { primary: "#be123c", accent: "#f43f5e" },
   Kombat: { primary: "#ea580c", accent: "#fb923c" },
   Joma: { primary: "#e30613", accent: "#facc15" },
+  Oxdog: { primary: "#111827", accent: "#facc15" },
 };
 
 function padelShapePath(shape: string): string {

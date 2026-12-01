@@ -3943,6 +3943,30 @@ export const PRODUCTS: Product[] = [
     descriptionEn:
       "The Equation Hard is NOX's control frame in the Advanced range: round mold, medium balance and 355-365 g — the sweet spot for players who can already place the ball but don't want a racket that tires the arm. Its 3K fibreglass faces carry a 3D Texture finish for bite, the carbon frame uses Dynamic Composite Structure to stiffen the perimeter, and the HR3 Hard EVA core has a medium-hard feel that delivers more punch than the soft version without becoming demanding. It adds the brand's anti-vibration system and the patented Smartstrap, which lets you remove the safety cord for washing. A sensible step up without paying pro-level money.",
   },
+  {
+    id: "oxdog-ultimate-pro-light-2027",
+    sport: "padel",
+    brand: "Oxdog",
+    model: "Ultimate Pro Light",
+    year: 2027,
+    price: 319,
+    image: "/images/rackets/oxdog-ultimate-pro-light-2027.svg",
+    level: ["intermedio", "avanzado"],
+    style: ["potencia"],
+    padel: {
+      shape: "diamante",
+      weight: "350 g",
+      balance: "alto",
+      core: "Medium+ Foam",
+      faces: "Carbono HES 8K",
+      surface: "rugosa",
+      hardness: "media",
+    },
+    description:
+      "La Oxdog Ultimate Pro Light 2027 es la jugada más inteligente de la marca sueca: molde de diamante y balance alto para rematar, pero con solo 350 g, un peso que en una pala de ataque se nota en cada volea y en cada salida de pared. Monta caras de HES Carbon 8K sobre núcleo Medium+ Foam y superficie arenosa, con el patrón DSH de agujeros de doble tamaño que sostiene la respuesta en golpes descentrados y los raíles PowerRibs que rigidizan el marco. Suma cuatro inserciones Vibradamp bajo el grip para cortar vibraciones y el sistema RBS: una pesa de acero inoxidable de 6 g en el tapón que puedes poner o quitar para mover el balance a tu gusto. Es una pala de ataque para intermedios que quieren pegada sin cargar el brazo.",
+    descriptionEn:
+      "Oxdog's Ultimate Pro Light 2027 is the Swedish brand's smartest play: a diamond mould with high balance for finishing points, but at just 350 g — a weight you feel on every volley and every exit off the wall in an attacking frame. HES Carbon 8K faces sit on a Medium+ Foam core with a sandy finish, and the DSH double-size hole pattern keeps the response alive on off-centre hits while PowerRibs stiffen the frame. Four Vibradamp inserts under the grip cut vibration, and the RBS system adds a 6 g stainless-steel weight in the butt cap that you can fit or remove to shift the balance to your taste. An attacking racket for intermediate players who want punch without loading up their arm.",
+  },
 ];
 
 export function getProduct(id: string) {
