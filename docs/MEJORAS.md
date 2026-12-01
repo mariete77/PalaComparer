@@ -2449,6 +2449,16 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
 
 ## Notas (varias noches)
 
+- 2026-12-01 — **Deploy de Vercel roto por Turbopack + `next/font/google`** (y cómo se arregló):
+  dos deploys seguidos de producción fallaron con `BUILD_UTILS_SPAWN_1` y, dentro del log,
+  `Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'` en el CSS
+  generado de Space Grotesk (`src/app/[locale]/layout.tsx`). El build local pasaba, así que no era el
+  código: es el pipeline de fuentes de Turbopack en el builder de Vercel con Next 16.2.12. Workaround
+  aplicado: `"build": "next build --webpack"` en package.json (flag documentado en
+  `node_modules/next/dist/docs/01-app/03-api-reference/06-cli/next.md`). Deploy READY a la primera y
+  las 9 rutas clave a 200. **Revisar en unas semanas**: si Vercel arregla el loader de fuentes de
+  Turbopack, se puede volver a `next build` (webpack es más lento). Diagnóstico útil:
+  `GET /v2/deployments/<id>/events` con el token de `/root/.vercel_token` da el log completo del build.
 - 2026-12-01 — **Hueco de catálogo detectado**: Íñigo Jofre y Juanlu Esbrí jugaron la final del
   México Major y **no tienen ninguna pala en PalaComparer**. Jofre juega la **HEAD Extreme Pro 2026**
   (370 g, balance 27 cm, la más dura de la gama; la marca la presentó junto a la Extreme Motion de
