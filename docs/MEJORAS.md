@@ -52,6 +52,41 @@
 
 ### 📰 Actualidad (contenido original y actual)
 
+Hechos verificados a 2026-12-01 (para la noche del 1 → 2 dic): **finales del México Major**. A las
+01:00 UTC del martes 1 **ninguna de las dos finales se había jugado**: la femenina estaba programada
+a las 01:00 de Madrid (00:00 UTC) y la masculina a las 03:00 de Madrid (02:00 UTC), según el cuadro
+de puntazospadel.com y el order of play de la FIP. Por eso la pieza de la noche es la **crónica de
+las semifinales**, con resultados ya cerrados del domingo 29: Coello/Tapia 7-6 6-2 a
+Bautista/Bergamini; **Jofre/Esbrí (12) 3-6 7-6(9-7) 6-2 a Alfonso/Libaak (9)** —primera final de su
+carrera en el Tour y **pareja de menor ranking que alcanza una final de Major**, con 1.200 puntos de
+Race—; **Calvo/Fernández 6-2 6-2 a Triay/Brea en 1h21** (las número uno sellaron el año en lo más
+alto antes de jugar, por la victoria de Josemaría/Bea 6-2 6-7 6-4 sobre Sánchez/Ustero); y
+**Tello/Arce 15-16 de la Race**, con Jofre/Esbrí entrando en esas dos plazas si ganan el Major.
+Pendiente 1→2: **resultado de las dos finales** (masculina Coello/Tapia–Jofre/Esbrí; femenina
+Calvo/Fernández–Josemaría/Bea) y arranque de la previa de las **Premier Padel Finals (Barcelona,
+10-13 dic, Palau Sant Jordi)**. Ojo: los dos primeros resultados de búsqueda sobre «final del México
+Major» eran artículos de **2025** (Tapia/Coello vs Galán/Chingotto); no reutilizar sus marcadores.
+
+- [x] **Actualidad México Major — Jofre y Esbrí rompen el Major: la pareja 12 jugará la final
+  (2026-12-01)**: artículo ES+EN `mexico-major-2026-jofre-esbri-final-historica` (kind novedad, 5 min,
+  6 relatedProducts: head-coello-pro-2026, nox-at10-genius-18k-2026, bullpadel-elite-02-2027,
+  bullpadel-vertex-05-woman-2026, bullpadel-wonder-2027, bullpadel-pearl-2027). Ángulo propio y
+  distinto de las siete piezas previas de Acapulco: **la pareja de menor ranking de la historia en una
+  final de Major** (3-6, 7-6(9-7), 6-2 a Alfonso/Libaak, 1.200 puntos de Race y las plazas 15-16 de
+  Tello/Arce en juego), el pleno de Majors de Tapia/Coello (Roma, París y Kuwait; 14.º título
+  igualando 2024), el nº1 de Triay/Brea sellado sin jugar y la final femenina
+  Calvo/Fernández–Josemaría/Bea (octava vez, segunda final tras el Dubai P1). Incluye sección de
+  material con las palas de los seis finalistas y el aviso honesto de que **la HEAD Extreme Pro 2026
+  de Jofre y la Joma Blast Pro HRD de Esbrí no están en el catálogo**. Verificación: `npm run build`
+  OK, `check:translations` OK (164 productos), /es y /en a 200, 1 H1 + 5 H2 de contenido, 18 enlaces a
+  `/producto/` por locale (6 únicos), 0 componentes en crudo, 0 dobles prefijos, `scrollWidth =
+  clientWidth` a 390 px en ES y EN, tabla de 342 px, 13/13 imágenes cargadas, artículo primero en
+  `/es/noticias`, páginas de jugador (Coello, Tapia, Triay, Brea, Bea González, Claudia Fernández) y
+  guía de tamiz a 200. Screenshot `docs/screenshots/2026-12-01-mexico-major-jofre-esbri.png`
+  (1280×900, 6.394 colores únicos, 134 KB). Fuentes: premierpadel.com (recap oficial de semifinales),
+  puntazospadel.com (cuadro con marcadores y horarios), padeladdict (Race de las Finals), HEAD y
+  Mundo Deportivo (material de Jofre y Esbrí).
+
 Hechos verificados a 2026-11-30 (para la noche del 30 nov → 1 dic): **México Major**. A las 01:00 UTC
 del lunes 30 **las semifinales seguían sin jugar**. La lluvia obligó a un tercer retraso: Premier Padel
 las movió a las 18:00 locales del domingo 29 (01:00 del lunes en España) y, a la hora de escribir,
@@ -2414,6 +2449,12 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
 
 ## Notas (varias noches)
 
+- 2026-12-01 — **Hueco de catálogo detectado**: Íñigo Jofre y Juanlu Esbrí jugaron la final del
+  México Major y **no tienen ninguna pala en PalaComparer**. Jofre juega la **HEAD Extreme Pro 2026**
+  (370 g, balance 27 cm, la más dura de la gama; la marca la presentó junto a la Extreme Motion de
+  Paula Josemaría) y Esbrí la **Joma Blast Pro HRD**, edición especial firmada con el jugador
+  valenciano. Son dos de las búsquedas de material que van a subir esta semana; el alta la decide el
+  cron de palas (cada 2 noches) con el gate de foto real. Si no hay foto verificable, no se crea.
 - 2026-11-19 — **La tipografía de los artículos no existía**: `@tailwindcss/typography`
   estaba en package.json pero **nunca se cargaba** (`@plugin` ausente en globals.css), así
   que en las ~90 noticias y guías el `.prose` no aplicaba nada: H2 a 16px/400 sin márgenes

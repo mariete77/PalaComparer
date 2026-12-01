@@ -140,6 +140,7 @@ import { metadata as salazarFinalsBarcelona } from "@/content/noticias/alejandra
 import { metadata as mexicoMajorBilletes } from "@/content/noticias/mexico-major-2026-cuatro-billetes-finals-acapulco.mdx";
 import { metadata as mexicoMajorOctavos } from "@/content/noticias/mexico-major-2026-octavos-coki-nieto-fuera-finals.mdx";
 import { metadata as mexicoMajorLluviaSemis } from "@/content/noticias/mexico-major-2026-lluvia-semis-final-lunes.mdx";
+import { metadata as mexicoMajorJofreEsbriFinal } from "@/content/noticias/mexico-major-2026-jofre-esbri-final-historica.mdx";
 import { metadata as davisCupFinalItalia } from "@/content/noticias/davis-cup-2026-final-italia-espana-dobles.mdx";
 
 /**
@@ -795,6 +796,13 @@ const EN_META: Record<string, { title: string; excerpt: string; tags: string[] }
       "Rain forced Premier Padel to move the Mexico Major semi-finals from Saturday to Sunday 29 and push the final to Monday 30. Four matches will settle Libaak's Finals ticket, Triay and Brea's year-end No.1 and Tapia and Coello's Major sweep.",
     tags: ["Premier Padel", "Mexico Major", "Acapulco", "Premier Padel Finals", "Tapia Coello", "Triay Brea", "Tino Libaak"],
   },
+  "mexico-major-2026-jofre-esbri-final-historica": {
+    title:
+      "Jofre and Esbrí make history: the 12th seeds reach the Mexico Major final",
+    excerpt:
+      "Íñigo Jofre and Juanlu Esbrí came back from a set down to beat Alfonso and Libaak (3-6, 7-6, 6-2) and became the lowest-ranked pair ever to reach a Major final. Tapia and Coello chase the sweep; Triay and Brea have already sealed the No. 1 spot.",
+    tags: ["Premier Padel", "Mexico Major", "Acapulco", "Jofre Esbri", "Tapia Coello", "Triay Brea", "Premier Padel Finals"],
+  },
   "davis-cup-2026-final-italia-espana-dobles": {
     title:
       "Italy win a fourth straight Davis Cup: Alcaraz played twice and the doubles stayed in Bologna",
@@ -956,6 +964,7 @@ export const ARTICLES: Article[] = [
   localize({ slug: "mexico-major-2026-cuatro-billetes-finals-acapulco", ...mexicoMajorBilletes }),
   localize({ slug: "mexico-major-2026-octavos-coki-nieto-fuera-finals", ...mexicoMajorOctavos }),
   localize({ slug: "mexico-major-2026-lluvia-semis-final-lunes", ...mexicoMajorLluviaSemis }),
+  localize({ slug: "mexico-major-2026-jofre-esbri-final-historica", ...mexicoMajorJofreEsbriFinal }),
   localize({ slug: "davis-cup-2026-final-italia-espana-dobles", ...davisCupFinalItalia }),
 ].sort((a, b) => b.date.localeCompare(a.date));
 
