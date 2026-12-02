@@ -142,6 +142,7 @@ import { metadata as mexicoMajorOctavos } from "@/content/noticias/mexico-major-
 import { metadata as mexicoMajorLluviaSemis } from "@/content/noticias/mexico-major-2026-lluvia-semis-final-lunes.mdx";
 import { metadata as mexicoMajorJofreEsbriFinal } from "@/content/noticias/mexico-major-2026-jofre-esbri-final-historica.mdx";
 import { metadata as davisCupFinalItalia } from "@/content/noticias/davis-cup-2026-final-italia-espana-dobles.mdx";
+import { metadata as mexicoMajorFinalesPleno } from "@/content/noticias/mexico-major-2026-finales-pleno-majors-josemaria-bea.mdx";
 
 /**
  * Traducciones EN de los metadatos de cada artículo. Las ES vienen del propio
@@ -796,6 +797,13 @@ const EN_META: Record<string, { title: string; excerpt: string; tags: string[] }
       "Rain forced Premier Padel to move the Mexico Major semi-finals from Saturday to Sunday 29 and push the final to Monday 30. Four matches will settle Libaak's Finals ticket, Triay and Brea's year-end No.1 and Tapia and Coello's Major sweep.",
     tags: ["Premier Padel", "Mexico Major", "Acapulco", "Premier Padel Finals", "Tapia Coello", "Triay Brea", "Tino Libaak"],
   },
+  "mexico-major-2026-finales-pleno-majors-josemaria-bea": {
+    title:
+      "Tapia and Coello complete the Major sweep; Josemaría and Bea land their first Major together",
+    excerpt:
+      "Coello and Tapia beat Jofre and Esbrí 6-2, 4-6, 6-3 to win the Mexico Major and take all four Majors of 2026: Rome, Paris, Kuwait and Acapulco. Josemaría and Bea González end a 163-day wait (6-4, 6-3 over Calvo and Fernández), while Tello and Arce inherit the last two Barcelona Finals spots.",
+    tags: ["Premier Padel", "Mexico Major", "Acapulco", "Tapia Coello", "Josemaría Bea", "Tello Arce", "Premier Padel Finals"],
+  },
   "mexico-major-2026-jofre-esbri-final-historica": {
     title:
       "Jofre and Esbrí make history: the 12th seeds reach the Mexico Major final",
@@ -966,6 +974,7 @@ export const ARTICLES: Article[] = [
   localize({ slug: "mexico-major-2026-lluvia-semis-final-lunes", ...mexicoMajorLluviaSemis }),
   localize({ slug: "mexico-major-2026-jofre-esbri-final-historica", ...mexicoMajorJofreEsbriFinal }),
   localize({ slug: "davis-cup-2026-final-italia-espana-dobles", ...davisCupFinalItalia }),
+  localize({ slug: "mexico-major-2026-finales-pleno-majors-josemaria-bea", ...mexicoMajorFinalesPleno }),
 ].sort((a, b) => b.date.localeCompare(a.date));
 
 export function getArticle(slug: string): Article | undefined {

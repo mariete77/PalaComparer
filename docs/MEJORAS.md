@@ -52,6 +52,39 @@
 
 ### 📰 Actualidad (contenido original y actual)
 
+Hechos verificados a 2026-12-02 (para la noche del 2 → 3 dic): **finales del México Major jugadas en
+la noche del lunes 30 en Acapulco**. Masculina: **Coello/Tapia 6-2 4-6 6-3 a Jofre/Esbrí** (segundo
+set perdido con break en el 7.º juego; en el tercero los 12.ª cabezas de serie llegaron a ir 2-1 con
+break; 57 golpes ganadores por 50 y 27 errores no forzados por 31 según la nota oficial de la FIP).
+Es el **cuarto Major de 2026** (Roma 7-5 7-6(4) a Galán/Chingotto, París 6-3 4-6 7-6 a Galán/Chingotto,
+Kuwait 6-1 6-1 a Tello/Arce, México), el **14.º título del año** y el **67.º de Tapia**, que supera a
+Pablo Lima como tercero histórico tras Bela y Juan Martín Díaz. Femenina: **Josemaría/Bea González
+6-4 6-3 a Calvo/Fernández en 1h45** (break en el 5.º juego del primero, 5-1 en el segundo), primer
+Major juntas, séptimo título de 2026 y fin de 163 días sin ganar (Valladolid, junio) tras cinco
+finales perdidas; Calvo/Fernández suman seis finales en diez torneos. **Race**: la derrota de
+Jofre/Esbrí (llegaron 25.º y 26.º; el subcampeonato daba 1.200 puntos) clasifica a **Tello (15.º,
+3.760) y Arce (16.º, 3.600)** para las **Premier Padel Finals** (Palau Sant Jordi, 10-13 dic, 16+16;
+despedida de Ale Salazar). Si la noche siguiente el torneo está en curso, esa es la pieza; si no,
+toca backlog. Fuentes: padelfip.com (nota oficial de las finales), redbull.com (recap), megapadel
+(crónica con estadísticas), vibrandopadel (lista de clasificados y Race), puntazospadel y
+mundodeportivo.
+
+- [x] **Actualidad México Major — el pleno de Tapia y Coello y el primer Major de Josemaría y Bea
+  (2026-12-02)**: artículo ES+EN `mexico-major-2026-finales-pleno-majors-josemaria-bea` (kind novedad,
+  5 min, 4 relatedProducts: head-coello-pro-2026, nox-at10-genius-18k-2026, bullpadel-pearl-2027,
+  bullpadel-wonder-2027). Ángulo propio, distinto de las ocho piezas previas de Acapulco: las **dos
+  finales como cierre de temporada** — el pleno de Majors con tabla de las cuatro finales del año
+  (rivales y marcadores), el **billete de Tello y Arce ganado sin jugar** (con la ironía de que
+  perdieron la final de Kuwait contra los mismos Coello/Tapia) y la **sequía de 163 días** de
+  Josemaría/Bea con las cinco finales perdidas antes. Incluye los 67 títulos de Tapia y la sección de
+  material con las cuatro palas del catálogo, más el aviso de que la HEAD Extreme Pro 2026 de Jofre y
+  la Joma Blast Pro HRD de Esbrí siguen fuera. Verificación: `npm run build` OK, `check:translations`
+  OK (165 productos), /es y /en a 200, 1 H1 + 4 H2 de contenido, 12 enlaces a `/producto/` por locale
+  (4 únicos), 0 componentes en crudo, 0 dobles prefijos, `scrollWidth = clientWidth` a 390 px en ES y
+  EN, tablas de 342 px, 9/9 imágenes cargadas tras scroll completo, artículo primero en `/es/noticias`.
+  Screenshot `docs/screenshots/2026-12-02-mexico-major-pleno.png` (1280×900, 6.465 colores únicos,
+  147 KB).
+
 Hechos verificados a 2026-12-01 (para la noche del 1 → 2 dic): **finales del México Major**. A las
 01:00 UTC del martes 1 **ninguna de las dos finales se había jugado**: la femenina estaba programada
 a las 01:00 de Madrid (00:00 UTC) y la masculina a las 03:00 de Madrid (02:00 UTC), según el cuadro
