@@ -3967,6 +3967,30 @@ export const PRODUCTS: Product[] = [
     descriptionEn:
       "Oxdog's Ultimate Pro Light 2027 is the Swedish brand's smartest play: a diamond mould with high balance for finishing points, but at just 350 g — a weight you feel on every volley and every exit off the wall in an attacking frame. HES Carbon 8K faces sit on a Medium+ Foam core with a sandy finish, and the DSH double-size hole pattern keeps the response alive on off-centre hits while PowerRibs stiffen the frame. Four Vibradamp inserts under the grip cut vibration, and the RBS system adds a 6 g stainless-steel weight in the butt cap that you can fit or remove to shift the balance to your taste. An attacking racket for intermediate players who want punch without loading up their arm.",
   },
+  {
+    id: "vibor-a-black-mamba-radical-12k-3-0-2026",
+    sport: "padel",
+    brand: "Vibor-a",
+    model: "Black Mamba Radical 12K 3.0",
+    year: 2026,
+    price: 339.95,
+    image: "/images/rackets/vibor-a-black-mamba-radical-12k-3-0-2026.svg",
+    level: ["avanzado"],
+    style: ["polivalente"],
+    padel: {
+      shape: "lagrima",
+      weight: "360-375 g",
+      balance: "medio",
+      core: "EVA Laminada",
+      faces: "Carbono 12K",
+      surface: "rugosa",
+      hardness: "media",
+    },
+    description:
+      "La Black Mamba Radical 12K 3.0 es la Radical más equilibrada de Vibor-A: molde de lágrima, balance medio y 360-375 g, la combinación que permite rematar sin renunciar a defender. Monta caras de carbono 12K sobre núcleo de EVA laminada y marco de carbono con perfil de 38 mm, así que responde seca cuando le buscas la potencia y sigue teniendo salida de bola cuando toca sacarla de la pared. El acabado mate 3D agarra el efecto y el punto dulce amplio de la forma de lágrima perdona los golpes descentrados. Una sola pala para todo el partido, sin elegir entre pegada y control.",
+    descriptionEn:
+      "The Black Mamba Radical 12K 3.0 is the most balanced frame in Vibor-A's Radical line: teardrop mould, medium balance and 360-375 g — the mix that lets you finish points without giving up defence. It pairs 12K carbon faces with a laminated EVA core and a carbon frame with a 38 mm profile, so it answers crisply when you go for power and still offers ball exit when you have to dig one out of the wall. The 3D matte finish bites into the ball for spin, and the teardrop shape's generous sweet spot forgives off-centre hits. One racket for the whole match, with no need to choose between punch and control.",
+  },
 ];
 
 export function getProduct(id: string) {

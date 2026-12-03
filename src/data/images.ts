@@ -21,6 +21,7 @@ const BRAND_COLORS: Record<string, { primary: string; accent: string }> = {
   Kombat: { primary: "#ea580c", accent: "#fb923c" },
   Joma: { primary: "#e30613", accent: "#facc15" },
   Oxdog: { primary: "#111827", accent: "#facc15" },
+  "Vibor-a": { primary: "#134e4a", accent: "#facc15" },
 };
 
 function padelShapePath(shape: string): string {
