@@ -2359,9 +2359,28 @@ Galán causó baja por lesión el 30-oct y entró Javi Leal. Hoy jornada 2: Espa
    reduced-motion → estático visible, 0 overflow horizontal en desktop. Screenshot
    `docs/screenshots/2026-10-23-scroll-reveal-homepage.png` (1080×486, sección de
    ofertas a opacity 0.60 en pleno revelado, 1.753 colores únicos).
-6. [ ] **Comparador mejorado** — tabla con fila/columna sticky, chip verde en el mejor
+6. [x] **Comparador mejorado** — tabla con fila/columna sticky, chip verde en el mejor
    precio de cada producto, toggle de mostrar/ocultar specs. Verificar: build + screenshot
-   de `/comparar`.
+   de `/comparar`. — **HECHO 2026-12-03**: (1) **cabecera de productos sticky** bajo la nav
+   (`lg:sticky lg:top-[84px]`, la nav mide 72 px al hacer scroll) y **columna de specs fija**
+   a la izquierda (`sticky left-0` con fondo opaco y hairline vertical) para que al desplazar
+   en móvil las etiquetas no se pierdan; (2) **chips verdes** en la fila "Mejor precio":
+   `−X %` sobre el PVP **solo si el precio de esa fila es una oferta real scrapeada**
+   (`getRealBestPrice` + `realDiscountPct`, doctrina de `real-best-price.ts`; nunca sintética)
+   y `★ Más barata` en la más barata de la comparativa; (3) **toggle Esenciales / Todas**
+   (10 de 14 specs en la vista corta; "Todas" añade núcleo, caras, superficie, dureza y los
+   4 ratings potencia/control/punto dulce/manejabilidad). De paso: tabla `table-fixed` con
+   `min-w-[600px]` en móvil — antes las 3 columnas se comprimían a 78-93 px (modelos de 7
+   líneas); ahora 168 px por modelo con scroll horizontal y la columna fija. Nuevo token
+   `--color-success` en `@theme` (verde AA en ambos temas). Verificación: `npm run build` OK,
+   `check:translations` OK (165 productos); DOM/estilos sin visión: thead sticky a y=84 al
+   scrollear, columna fija en x=24 con las celdas pasando por debajo, 10→18 filas al pulsar
+   "Todas", chips solo con ofertas reales (los 3 productos sintéticos de prueba no muestran %),
+   `scrollWidth = clientWidth` a 390 px, 0 celdas con overflow de texto, ES y EN OK
+   ("Essentials/All/Cheapest"). Screenshots `docs/screenshots/2026-12-03-comparador-v2.png`
+   (1280×900, 156 KB, 4 chips verdes verificados a nivel de píxel) y
+   `...-v2-movil.png` (780×1688, 230 KB). Archivos: `src/app/[locale]/comparar/page.tsx`,
+   `src/i18n/locales.ts`, `src/app/[locale]/globals.css`.
 7. [ ] **Ficha de producto v2** — layout de dos columnas (foto + specs), badges de nivel
    y estilo, bloque "veredicto" final con pros/contras, fecha de última actualización de
    precios. Verificar: build + screenshot de una ficha.
@@ -2482,6 +2501,13 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
 
 ## Notas (varias noches)
 
+- 2026-12-03 — **Ofertas de Decathlon cruzadas con otro modelo** (detectado al verificar los chips
+  del comparador): `real-offers-decathlon.json` tiene tres ids con títulos que no coinciden con la
+  ficha. `nox-at10-genius-18k-2026` apunta a la **AT10 Luxury Genius 18K Alum 2024**; `head-coello-pro-2026`
+  a la **HEAD Coello Vibe 2026** (la Coello Pro es otra pala); `bullpadel-vertex-04-2025`, a la
+  «Vertex Comfort 04 Pro Line» (probablemente correcta, la Comfort es la variante blanda). Mientras
+  no se revise el matcher del scraper, esos descuentos (−46 % a −56 %) pueden estar calculados contra
+  el PVP de un modelo distinto. No se toca desde aquí: es del pipeline de ofertas.
 - 2026-12-01 — **Deploy de Vercel roto por Turbopack + `next/font/google`** (y cómo se arregló):
   dos deploys seguidos de producción fallaron con `BUILD_UTILS_SPAWN_1` y, dentro del log,
   `Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'` en el CSS

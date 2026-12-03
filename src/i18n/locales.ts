@@ -346,6 +346,10 @@ const es = {
   },
   compare: {
     mejorPrecio: "Mejor precio",
+    vistaSpecs: "Vista de especificaciones",
+    vistaEsenciales: "Esenciales ({n})",
+    vistaTodas: "Todas ({n})",
+    masBarata: "Más barata",
     titulo: "Comparador",
     subtitulo: "Compara hasta 3 modelos, spec por spec.",
     cargando: "Cargando comparador…",
@@ -677,6 +681,10 @@ const en = {
   },
   compare: {
     mejorPrecio: "Best price",
+    vistaSpecs: "Specs view",
+    vistaEsenciales: "Essentials ({n})",
+    vistaTodas: "All ({n})",
+    masBarata: "Cheapest",
     titulo: "Compare",
     subtitulo: "Compare up to 3 models, spec by spec.",
     cargando: "Loading comparator…",
