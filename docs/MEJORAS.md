@@ -2381,9 +2381,29 @@ Galán causó baja por lesión el 30-oct y entró Javi Leal. Hoy jornada 2: Espa
    (1280×900, 156 KB, 4 chips verdes verificados a nivel de píxel) y
    `...-v2-movil.png` (780×1688, 230 KB). Archivos: `src/app/[locale]/comparar/page.tsx`,
    `src/i18n/locales.ts`, `src/app/[locale]/globals.css`.
-7. [ ] **Ficha de producto v2** — layout de dos columnas (foto + specs), badges de nivel
+7. [x] **Ficha de producto v2** — layout de dos columnas (foto + specs), badges de nivel
    y estilo, bloque "veredicto" final con pros/contras, fecha de última actualización de
-   precios. Verificar: build + screenshot de una ficha.
+   precios. Verificar: build + screenshot de una ficha. — **HECHO 2026-12-04**: la ficha
+   pasa a dos columnas con la **foto fija** (`lg:sticky top-24`, wrapper que estira la
+   columna para que el sticky tenga recorrido) y, a su derecha, título, precio y **tabla de
+   specs agrupada** (Construcción / Peso y balance en pádel; Marco / Peso y rigidez en
+   tenis) en filas etiqueta-valor con hairlines, en lugar de la rejilla de cajas a todo el
+   ancho. **Badges nuevos**: nivel con medidor de 4 puntos (principiante→profesional) y
+   estilo con icono propio (diana / rayo / flechas). **Bloque veredicto** «Cómo juega esta
+   pala/raqueta» con 4 pros, 3 contras y «Para quién es», generado por reglas en
+   `src/data/verdict.ts` a partir de specs ya verificadas (forma, balance, goma, caras,
+   superficie, peso, tamiz, rigidez, patrón, nivel) + contexto de **PVP frente a la mediana
+   del catálogo** (dato propio, no opinión): contrapartida honesta de cada spec y nada
+   inventado. **Fecha de precios** en el bloque de precio («Precios revisados el 26 ago
+   2026», el snapshot real `PRICE_SNAPSHOT`), chip de mínimo histórico y CTA «Ver N
+   tiendas» que ancla a `#donde-comprar`. Verificación: `npm run build` OK,
+   `check:translations` OK (166 productos); /es y /en a 200; escritorio 1280: sticky fijado
+   a 96 px al scrollear, 7 filas de specs en 2 grupos, 4 pros / 3 contras, `scrollWidth =
+   clientWidth`; móvil 390: 0 overflow, badges y precio sin cortes; EN sin textos en
+   español. Screenshots `docs/screenshots/2026-12-04-producto-ficha-v2{,-claro}.png`,
+   `...-producto-veredicto.png` y `...-producto-ficha-v2-movil{,-precio}.png`.
+   Continuación posible: enlazar el veredicto a la comparativa (palas similares) y añadir
+   "Destaca en" con el rating más alto.
 8. [ ] **Página de jugador visual** — header con gradiente del color de la marca de su
    pala, armament (palas actuales del jugador), chips de estilo, enlaces a palas
    similares. Verificar: build + screenshot `/jugadores/<slug>`.
@@ -2501,6 +2521,19 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
 
 ## Notas (varias noches)
 
+- 2026-12-04 — **Ficha v2: el `sticky` necesita un wrapper**. Trampa vista en la verificación:
+  si el grid padre lleva `items-start`, la columna mide lo que su contenido y un
+  `position: sticky` dentro no tiene recorrido (se queda quieto y se va con el scroll). La
+  estructura que funciona es grid normal (columnas estiradas) → div contenedor → div
+  `sticky top-24` dentro. Comprobar sin visión: `getBoundingClientRect().top` del sticky
+  debe ser 96 px a partir de ~300 px de scroll y volver a moverse al agotar la columna.
+  Otras notas: (1) el veredicto (`src/data/verdict.ts`) es 100 % reglas sobre specs +
+  mediana de PVP del catálogo; si se añaden campos nuevos (holgura de goma, grosor…), ahí
+  se amplían las reglas. (2) La fecha de precios sale de `PRICE_SNAPSHOT`
+  (`price-history/latest-date.json` = 26 ago 2026): es honesta, pero deja a la vista que el
+  pipeline de ofertas lleva 3 meses sin snapshot — candidato a tarea de mantenimiento.
+  (3) `vision_analyze` SÍ funciona en esta sesión (el modelo del cron lo tiene disponible
+  aunque el perfil diga que no): úsalo para revisar capturas, además de los checks de DOM.
 - 2026-12-03 — **Ofertas de Decathlon cruzadas con otro modelo** (detectado al verificar los chips
   del comparador): `real-offers-decathlon.json` tiene tres ids con títulos que no coinciden con la
   ficha. `nox-at10-genius-18k-2026` apunta a la **AT10 Luxury Genius 18K Alum 2024**; `head-coello-pro-2026`
