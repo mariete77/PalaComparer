@@ -143,6 +143,7 @@ import { metadata as mexicoMajorLluviaSemis } from "@/content/noticias/mexico-ma
 import { metadata as mexicoMajorJofreEsbriFinal } from "@/content/noticias/mexico-major-2026-jofre-esbri-final-historica.mdx";
 import { metadata as davisCupFinalItalia } from "@/content/noticias/davis-cup-2026-final-italia-espana-dobles.mdx";
 import { metadata as mexicoMajorFinalesPleno } from "@/content/noticias/mexico-major-2026-finales-pleno-majors-josemaria-bea.mdx";
+import { metadata as finalsCuadros } from "@/content/noticias/premier-padel-finals-2026-cuadros-cuartos.mdx";
 
 /**
  * Traducciones EN de los metadatos de cada artículo. Las ES vienen del propio
@@ -150,6 +151,23 @@ import { metadata as mexicoMajorFinalesPleno } from "@/content/noticias/mexico-m
  * original y centralizar el trabajo de traducción.
  */
 const EN_META: Record<string, { title: string; excerpt: string; tags: string[] }> = {
+  "premier-padel-finals-2026-cuadros-cuartos": {
+    title:
+      "The Finals draw: Triazar is back, Yanguas has a new partner and Galán makes it in time",
+    excerpt:
+      "Brea is out injured and Osoro steps in, Triay and Salazar reunite for the Madrid native's final tournament, and Galán returns after two months sidelined. The eight quarter-finals, plus the 22 catalogued rackets set to appear at the Palau.",
+    tags: [
+      "Premier Padel Finals",
+      "Barcelona",
+      "Palau Sant Jordi",
+      "Triay",
+      "Salazar",
+      "Yanguas",
+      "Galán",
+      "Tapia",
+      "Coello",
+    ],
+  },
   "formas-de-pala-cual-te-toca": {
     title: "Round, teardrop or diamond: which paddle shape is for you",
     excerpt:
@@ -975,6 +993,7 @@ export const ARTICLES: Article[] = [
   localize({ slug: "mexico-major-2026-jofre-esbri-final-historica", ...mexicoMajorJofreEsbriFinal }),
   localize({ slug: "davis-cup-2026-final-italia-espana-dobles", ...davisCupFinalItalia }),
   localize({ slug: "mexico-major-2026-finales-pleno-majors-josemaria-bea", ...mexicoMajorFinalesPleno }),
+  localize({ slug: "premier-padel-finals-2026-cuadros-cuartos", ...finalsCuadros }),
 ].sort((a, b) => b.date.localeCompare(a.date));
 
 export function getArticle(slug: string): Article | undefined {

@@ -52,6 +52,43 @@
 
 ### 📰 Actualidad (contenido original y actual)
 
+Hechos verificados a 2026-12-05 (para la noche del 4 → 5 dic): **sorteo de las Premier Padel Finals**
+(Barcelona, Palau Sant Jordi, 10-13 dic; arranca en cuartos, 8 parejas por cuadro; campeones 1.500
+puntos FIP; Major 2.000, P1 1.000). **Cuadros publicados** (FIP/Premier Padel, crónicas de Padel
+Addict 3-dic y El Neverazo): masculino — Coello/Tapia vs Paquito/Di Nenno; Stupaczuk/Sanz vs
+Guerrero/Yanguas; Lebrón/Augsburger vs Arce/Tello; Galán/Chingotto vs Alfonso/Libaak. Femenino —
+Josemaría/Bea vs Ale Alonso/Guinart; Triay/Salazar vs Araújo/Ortega; Fernández/Calvo vs Virseda/
+Osoro; Ari/Ustero vs Icardo/Jensen. **Bajas y ajustes**: Delfi Brea (nº1 del año) causa baja por
+lesión y no fuerza; entra Aranza Osoro (17.ª de la Race), que deja a Salazar y pasa a jugar con
+Virseda; **Triay y Salazar vuelven a jugar juntas** (último torneo de Salazar; frase suya:
+«Triazar is back»). Galán, que no compite desde el Milano P1 (rotura ligamentosa del 4.º dedo,
+mano derecha), aparece en el cuadro. Yanguas y Guerrero se clasificaron individualmente; sus parejas
+habituales (Coki Nieto, Javi Leal) quedaron fuera del top 16. **Trampa detectada y corregida**: el
+callout del artículo del 23-nov (`premier-padel-finals-barcelona-record-asistencia`) afirmaba que las
+Finals «no reparten puntos», y es falso: los campeones suman 1.500. Ojo con reutilizar datos de
+artículos propios sin re-verificar.
+
+- [x] **Actualidad Premier Padel Finals — los cuadros de Barcelona: Triazar vuelve, Yanguas estrena
+  pareja y Galán llega a tiempo (2026-12-05)**: artículo ES+EN
+  `premier-padel-finals-2026-cuadros-cuartos` (kind novedad, 6 min, 6 relatedProducts:
+  head-coello-pro-2026, nox-at10-genius-18k-2026, bullpadel-elite-02-2027, bullpadel-flow-2027,
+  adidas-metalbone-2026, bullpadel-neuron-02-edge-2027). Ángulo propio y distinto del artículo del
+  23-nov (que iba de la presentación y el récord de asistencia): **los ocho cruces con las palas del
+  catálogo** — tablas de cuartos masculino y femenino, los tres movimientos del sorteo (baja de Brea
+  y entrada de Osoro, reencuentro Triay-Salazar, vuelta de Galán) y dos tablas de material con las
+  **22 fichas verificadas de los 32 clasificados** (peso, precio y lectura de marcas: 8 Bullpadel, 4
+  Siux, 3 adidas, 3 NOX), más los 10 nombres sin ficha anotados para el cron de palas. **Corrección
+  incluida**: el callout del artículo del 23-nov decía que las Finals no reparten puntos; ahora dice
+  1.500 para el ranking FIP (ES y EN). Verificación: `npm run build` OK, `check:translations` OK (166
+  productos), /es y /en a 200, 1 H1 + 5 H2 de contenido, 12 enlaces a `/producto/` por locale (6
+  únicos), 0 componentes en crudo, 0 dobles prefijos, `scrollWidth = clientWidth` a 390 px en ES y
+  EN, las 4 tablas a 342 px (sin desbordar), 6/6 fotos de producto sirviendo 200 con content-type de
+  imagen (en headless las lazy no se piden: pasa igual en artículos ya publicados, no es del
+  contenido). Screenshot `docs/screenshots/2026-12-05-finals-cuadros-barcelona.png` (1280×900, 6.229
+  colores únicos, 153 KB, 5,67 % de píxeles oscuros en la zona del titular). Fuentes: padeladdict
+  (cuadros y clasificados), elneverazo (baja de Brea, frase de Salazar), espn/radiomitre (lesión de
+  Brea), studypadel y tennistonic (1.500 puntos), premierpadel.com (fechas y sede).
+
 Hechos verificados a 2026-12-02 (para la noche del 2 → 3 dic): **finales del México Major jugadas en
 la noche del lunes 30 en Acapulco**. Masculina: **Coello/Tapia 6-2 4-6 6-3 a Jofre/Esbrí** (segundo
 set perdido con break en el 7.º juego; en el tercero los 12.ª cabezas de serie llegaron a ir 2-1 con
