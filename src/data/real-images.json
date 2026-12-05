@@ -1,6 +1,12 @@
 {
   "$comment": "Manifiesto de fotos reales. Lo escribe `npm run import:images` a partir de scripts/image-sources.json. Clave = id de producto.",
   "images": {
+    "nox-ventus-attack-12k-xtrem-aimar-goni-2027": {
+      "src": "/images/rackets/real/nox-ventus-attack-12k-xtrem-aimar-goni-2027.png",
+      "credit": "© NOX",
+      "source": "https://noxsport.com/products/ventus-attack-12k-xtrem-aimar-goni-2027",
+      "licence": "pendiente"
+    },
     "nox-equation-hard-advanced-2027": {
       "src": "/images/rackets/real/nox-equation-hard-advanced-2027.png",
       "credit": "© NOX",

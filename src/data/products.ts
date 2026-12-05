@@ -3991,6 +3991,31 @@ export const PRODUCTS: Product[] = [
     descriptionEn:
       "The Black Mamba Radical 12K 3.0 is the most balanced frame in Vibor-A's Radical line: teardrop mould, medium balance and 360-375 g — the mix that lets you finish points without giving up defence. It pairs 12K carbon faces with a laminated EVA core and a carbon frame with a 38 mm profile, so it answers crisply when you go for power and still offers ball exit when you have to dig one out of the wall. The 3D matte finish bites into the ball for spin, and the teardrop shape's generous sweet spot forgives off-centre hits. One racket for the whole match, with no need to choose between punch and control.",
   },
+  {
+    id: "nox-ventus-attack-12k-xtrem-aimar-goni-2027",
+    sport: "padel",
+    brand: "Nox",
+    model: "Ventus Attack 12K XTREM by Aimar Goñi",
+    year: 2027,
+    price: 349.99,
+    image: "/images/rackets/nox-ventus-attack-12k-xtrem-aimar-goni-2027.svg",
+    level: ["avanzado", "profesional"],
+    style: ["potencia"],
+    player: "Aimar Goñi",
+    padel: {
+      shape: "diamante",
+      weight: "360-375 g",
+      balance: "alto",
+      core: "MLD Black EVA",
+      faces: "Carbono 12K XTREM",
+      surface: "rugosa",
+      hardness: "dura",
+    },
+    description:
+      "La Ventus Attack 12K XTREM es la pala de ataque de Aimar Goñi dentro de la colección Luxury 2027 de NOX: diamante, balance alto y 360-375 g para que cada remate lleve inercia de verdad. Estrena las caras de carbono 12K XTREM, que mezclan trama rectangular y cuadrada para dar más rigidez al conjunto, sobre el núcleo MLD Black EVA que guarda salida de bola en los golpes lentos. El Oversize Grip añade 30 mm de puño: desplaza el peso a la cabeza y deja sitio a la mano de acompañamiento en el golpeo a dos manos. Suma el sistema antivibración VCS del puño y el Weight Balance de hasta 8 g en contrapesos para mover el balance a tu gusto. Pala de jugador agresivo, sin concesiones al brazo.",
+    descriptionEn:
+      "The Ventus Attack 12K XTREM is Aimar Goñi's attacking frame in NOX's 2027 Luxury collection: diamond shape, high balance and 360-375 g so every smash carries real inertia. It debuts the 12K XTREM carbon faces, which mix rectangular and square weaves for extra overall stiffness, over an MLD Black EVA core that keeps ball output alive on slower shots. The Oversize Grip adds 30 mm of handle, shifting weight toward the head and leaving room for a two-handed swing. It also brings NOX's VCS anti-vibration system in the grip and the Weight Balance system with up to 8 g of counterweights to tune the balance. A racket for aggressive players, with no concessions to the arm.",
+  },
 ];
 
 export function getProduct(id: string) {
