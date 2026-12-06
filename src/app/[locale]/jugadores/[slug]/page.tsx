@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PRODUCTS, type Product } from "@/data/products";
 import { PLAYERS, getPlayer } from "@/data/players";
 import { getBestPrice, formatPrice } from "@/data/offers";
+import { getProductImage } from "@/data/product-image";
+import { getRatings } from "@/data/ratings";
+import { brandColors, withAlpha } from "@/data/brand-colors";
 import { LOCALES, isLocale, localePath, type Locale } from "@/i18n/locales";
 import { buildBreadcrumbSchema } from "@/data/schema";
 import { absoluteLocaleUrl } from "@/data/site";
 import JsonLd from "@/components/JsonLd";
 import ProductCard from "@/components/ProductCard";
+import RatingBar from "@/components/RatingBar";
 
 export function generateStaticParams() {
   return LOCALES.flatMap((locale) =>
@@ -16,6 +22,46 @@ export function generateStaticParams() {
 }
 
 export const dynamicParams = false;
+
+/* ------------------------------------------------------------------ */
+/* Etiquetas                                                          */
+/* ------------------------------------------------------------------ */
+
+const SHAPE: Record<string, { es: string; en: string }> = {
+  redonda: { es: "Redonda", en: "Round" },
+  lagrima: { es: "Lágrima", en: "Teardrop" },
+  diamante: { es: "Diamante", en: "Diamond" },
+  hibrida: { es: "Híbrida", en: "Hybrid" },
+};
+
+const BALANCE: Record<string, { es: string; en: string }> = {
+  bajo: { es: "Balance bajo", en: "Low balance" },
+  medio: { es: "Balance medio", en: "Mid balance" },
+  alto: { es: "Balance alto", en: "High balance" },
+};
+
+const HARDNESS: Record<string, { es: string; en: string }> = {
+  blanda: { es: "Goma blanda", en: "Soft foam" },
+  media: { es: "Goma media", en: "Medium foam" },
+  dura: { es: "Goma dura", en: "Hard foam" },
+};
+
+const STYLE: Record<string, { es: string; en: string }> = {
+  control: { es: "Control", en: "Control" },
+  potencia: { es: "Potencia", en: "Power" },
+  polivalente: { es: "Polivalente", en: "All-round" },
+};
+
+const LEVEL: Record<string, { es: string; en: string }> = {
+  principiante: { es: "Nivel iniciación", en: "Beginner level" },
+  intermedio: { es: "Nivel intermedio", en: "Intermediate level" },
+  avanzado: { es: "Nivel avanzado", en: "Advanced level" },
+  profesional: { es: "Nivel profesional", en: "Pro level" },
+};
+
+function label(map: Record<string, { es: string; en: string }>, key: string, locale: Locale) {
+  return map[key]?.[locale] ?? key;
+}
 
 /**
  * Frase de respuesta directa, 40-60 palabras, al principio de la página.
@@ -33,6 +79,106 @@ function answerSentence(
     ? `${name} plays with the ${marca} ${modelo} (${year}). Below are its manufacturer specs and current prices across stores, plus the other models the player has used.`
     : `${name} juega con la ${marca} ${modelo} (${year}). Debajo tienes sus especificaciones de fabricante y los precios actuales en varias tiendas, además del resto de modelos que ha usado.`;
 }
+
+/* ------------------------------------------------------------------ */
+/* Datos derivados                                                    */
+/* ------------------------------------------------------------------ */
+
+/** Specs de la ficha técnica, ya etiquetadas y en el orden de la ficha. */
+function technicalSpecs(p: Product, locale: Locale): [string, string][] {
+  const en = locale === "en";
+  if (p.padel) {
+    return [
+      [en ? "Shape" : "Forma", label(SHAPE, p.padel.shape, locale)],
+      [en ? "Weight" : "Peso", p.padel.weight],
+      [en ? "Balance" : "Balance", p.padel.balance],
+      [en ? "Core" : "Núcleo", p.padel.core],
+      [en ? "Faces" : "Caras", p.padel.faces],
+      [en ? "Foam" : "Goma", label(HARDNESS, p.padel.hardness, locale)],
+    ];
+  }
+  if (p.tenis) {
+    return [
+      [en ? "Head size" : "Tamiz", `${p.tenis.headSize} in²`],
+      [en ? "Strung weight" : "Peso con cuerdas", `${p.tenis.weightStrung} g`],
+      [en ? "Pattern" : "Patrón", p.tenis.stringPattern],
+      [en ? "Stiffness (RA)" : "Rigidez (RA)", String(p.tenis.stiffness)],
+      [en ? "Length" : "Longitud", `${p.tenis.length} cm`],
+      [en ? "Swingweight" : "Swingweight", String(p.tenis.swingweight)],
+    ];
+  }
+  return [];
+}
+
+/** Specs cortas para la fila del armamento. */
+function rowSpecs(p: Product, locale: Locale): string {
+  if (p.padel) {
+    return `${label(SHAPE, p.padel.shape, locale)} · ${p.padel.weight.replace(/\s+/g, " ")} · ${label(
+      BALANCE,
+      p.padel.balance,
+      locale
+    )}`;
+  }
+  if (p.tenis) {
+    return `${p.tenis.headSize} in² · ${p.tenis.weightStrung} g · ${p.tenis.stringPattern} · RA ${
+      p.tenis.stiffness
+    }`;
+  }
+  return "";
+}
+
+/**
+ * Similitud honesta entre dos modelos del mismo deporte: se calcula solo con
+ * specs verificadas (forma, balance, goma, tamiz, peso, patrón, rigidez) y con
+ * el estilo de juego catalogado. Nunca con opiniones ni con el precio como
+ * criterio principal.
+ */
+function similarityScore(base: Product, cand: Product): number {
+  if (cand.id === base.id || cand.sport !== base.sport) return -1;
+  let score = 0;
+
+  if (base.padel && cand.padel) {
+    if (cand.padel.shape === base.padel.shape) score += 3;
+    if (cand.padel.balance === base.padel.balance) score += 2;
+    if (cand.padel.hardness === base.padel.hardness) score += 2;
+    if (cand.padel.core === base.padel.core) score += 0.5;
+  }
+  if (base.tenis && cand.tenis) {
+    if (Math.abs(cand.tenis.headSize - base.tenis.headSize) <= 5) score += 3;
+    if (Math.abs(cand.tenis.weightStrung - base.tenis.weightStrung) <= 10) score += 2;
+    if (cand.tenis.stringPattern === base.tenis.stringPattern) score += 1.5;
+    if (Math.abs(cand.tenis.stiffness - base.tenis.stiffness) <= 5) score += 1;
+  }
+
+  score += cand.style.filter((s) => base.style.includes(s)).length * 2;
+  if (cand.brand === base.brand) score += 1;
+  if (base.price > 0) {
+    const ratio = cand.price / base.price;
+    if (ratio >= 0.7 && ratio <= 1.3) score += 1;
+  }
+  return score;
+}
+
+function similarProducts(base: Product, own: Product[], limit = 4): Product[] {
+  const ownIds = new Set(own.map((p) => p.id));
+  return PRODUCTS.map((cand) => ({
+    cand,
+    score: ownIds.has(cand.id) ? -1 : similarityScore(base, cand),
+  }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      const ra = getProductImage(a.cand).isReal ? 1 : 0;
+      const rb = getProductImage(b.cand).isReal ? 1 : 0;
+      return rb - ra;
+    })
+    .slice(0, limit)
+    .map((x) => x.cand);
+}
+
+/* ------------------------------------------------------------------ */
+/* Metadata                                                           */
+/* ------------------------------------------------------------------ */
 
 export async function generateMetadata({
   params,
@@ -71,6 +217,10 @@ export async function generateMetadata({
   };
 }
 
+/* ------------------------------------------------------------------ */
+/* Página                                                             */
+/* ------------------------------------------------------------------ */
+
 export default async function JugadorPage({
   params,
 }: {
@@ -82,15 +232,41 @@ export default async function JugadorPage({
   if (!player) notFound();
 
   const lp = (path: string) => localePath(locale, path);
-  const actual = player.products[0];
-  const anteriores = player.products.slice(1);
-  const esPadel = player.sport === "padel";
   const en = locale === "en";
+  const actual = player.products[0];
+  const esPadel = player.sport === "padel";
+  const colors = brandColors(actual.brand);
+  const imagen = getProductImage(actual);
   const mejorPrecio = getBestPrice(actual.id);
+  const ratings = getRatings(actual);
+  const specs = technicalSpecs(actual, locale);
+  const similares = similarProducts(actual, player.products);
+  const listado = esPadel ? "/palas" : "/raquetas";
+  // Los modelos del catálogo llevan a veces "by <jugador>" en el nombre; en un
+  // titular no aporta nada y alarga la línea sin necesidad.
+  const modeloCorto = actual.model.replace(/\s+by\s+.*$/i, "");
 
-  const titulo = en
-    ? `What ${esPadel ? "paddle" : "racket"} does ${player.name} use?`
-    : `¿Qué ${esPadel ? "pala" : "raqueta"} usa ${player.name}?`;
+  /* Chips: todo sale de specs catalogadas del modelo en uso. */
+  const chips: { text: string; brand?: boolean }[] = [
+    { text: actual.brand, brand: true },
+    { text: String(actual.year) },
+  ];
+  if (actual.padel) {
+    chips.push(
+      { text: label(SHAPE, actual.padel.shape, locale) },
+      { text: label(BALANCE, actual.padel.balance, locale) },
+      { text: label(HARDNESS, actual.padel.hardness, locale) }
+    );
+  } else if (actual.tenis) {
+    chips.push(
+      { text: `${actual.tenis.headSize} in²` },
+      { text: actual.tenis.stringPattern },
+      { text: `RA ${actual.tenis.stiffness}` }
+    );
+  }
+  for (const s of actual.style) chips.push({ text: label(STYLE, s, locale) });
+  const nivel = actual.level[actual.level.length - 1];
+  if (nivel) chips.push({ text: label(LEVEL, nivel, locale) });
 
   const personSchema = {
     "@context": "https://schema.org",
@@ -112,25 +288,8 @@ export default async function JugadorPage({
     })),
   };
 
-  const specs: [string, string][] = actual.padel
-    ? [
-        [en ? "Shape" : "Forma", actual.padel.shape],
-        [en ? "Weight" : "Peso", actual.padel.weight],
-        [en ? "Balance" : "Balance", actual.padel.balance],
-        [en ? "Core" : "Núcleo", actual.padel.core],
-        [en ? "Faces" : "Caras", actual.padel.faces],
-      ]
-    : actual.tenis
-      ? [
-          [en ? "Head size" : "Tamiz", `${actual.tenis.headSize} in²`],
-          [en ? "Strung weight" : "Peso encordada", `${actual.tenis.weightStrung} g`],
-          [en ? "String pattern" : "Patrón", actual.tenis.stringPattern],
-          [en ? "Stiffness (RA)" : "Rigidez (RA)", String(actual.tenis.stiffness)],
-        ]
-      : [];
-
   return (
-    <div className="max-w-5xl mx-auto px-6 py-10">
+    <div className="max-w-6xl mx-auto px-6 py-10">
       <JsonLd data={personSchema} />
       <JsonLd
         data={buildBreadcrumbSchema(
@@ -143,7 +302,7 @@ export default async function JugadorPage({
         )}
       />
 
-      <nav className="text-xs text-muted mb-6">
+      <nav className="text-xs text-muted mb-5">
         <Link href={lp("/")} className="hover:text-foreground">
           {en ? "Home" : "Inicio"}
         </Link>
@@ -155,54 +314,282 @@ export default async function JugadorPage({
         <span className="text-foreground">{player.name}</span>
       </nav>
 
-      <header className="mb-10">
-        <h1 className="font-display text-4xl font-bold tracking-tight leading-tight">
-          {titulo}
-        </h1>
-        <p className="mt-4 max-w-[65ch] text-lg leading-relaxed text-muted">
-          {answerSentence(player.name, actual.model, actual.brand, actual.year, locale)}
-        </p>
-      </header>
+      {/* ---------- Cabecera: dossier con el color de la marca ---------- */}
+      <section className="relative overflow-hidden rounded-[26px] border border-overlay-10 bg-surface-container-low">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: `radial-gradient(88% 130% at 86% -18%, ${withAlpha(
+              colors.primary,
+              0.34
+            )} 0%, ${withAlpha(colors.primary, 0)} 58%), radial-gradient(75% 95% at 104% 112%, ${withAlpha(
+              colors.accent,
+              0.18
+            )} 0%, ${withAlpha(colors.accent, 0)} 55%)`,
+          }}
+        />
+        <div aria-hidden className="pointer-events-none absolute inset-0 dossier-grid opacity-70" />
+        <div
+          aria-hidden
+          className="absolute inset-x-0 top-0 h-[3px]"
+          style={{ background: `linear-gradient(90deg, ${colors.primary}, ${colors.accent})` }}
+        />
+        {/* Marca en vertical: textura, nunca texto informativo. */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute right-3 top-24 hidden xl:block font-display font-bold uppercase tracking-[0.35em] text-[11px] opacity-[0.28]"
+          style={{ color: colors.primary, writingMode: "vertical-rl" }}
+        >
+          {actual.brand}
+        </span>
 
-      <section className="mb-14">
-        <h2 className="font-display text-2xl font-bold mb-5">
-          {en ? "Current model" : "Modelo actual"}
-        </h2>
-        <div className="grid gap-6 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <ProductCard product={actual} bestPrice={mejorPrecio} />
+        <div className="relative grid gap-8 px-6 py-8 sm:px-9 sm:py-10 lg:grid-cols-12 lg:gap-6 lg:items-center">
+          <div className="lg:col-span-7 dossier-in">
+            <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.24em] text-muted">
+              <span
+                aria-hidden
+                className="inline-block h-1.5 w-1.5 rounded-full"
+                style={{ backgroundColor: colors.primary }}
+              />
+              <span>{en ? "Equipment file" : "Ficha de material"}</span>
+              <span aria-hidden className="h-px w-8 bg-overlay-20" />
+              <span style={{ color: esPadel ? "var(--accent-padel-strong)" : "var(--accent-tenis-strong)" }}>
+                {esPadel ? (en ? "Padel" : "Pádel") : en ? "Tennis" : "Tenis"}
+              </span>
+            </div>
+
+            <h1 className="mt-4 font-display font-bold tracking-tight leading-[0.94] text-[clamp(2.1rem,8.4vw,3.75rem)]">
+              <span className="block text-base sm:text-lg font-semibold text-muted tracking-normal mb-1.5">
+                {en
+                  ? `What ${esPadel ? "paddle" : "racket"} does`
+                  : `¿Qué ${esPadel ? "pala" : "raqueta"} usa`}
+              </span>{" "}
+              <span className="block break-words">
+                {player.name}
+                <span className="text-primary-strong">?</span>
+              </span>
+            </h1>
+
+            <p className="mt-4 max-w-[54ch] text-[15px] leading-relaxed text-muted">
+              {answerSentence(player.name, actual.model, actual.brand, actual.year, locale)}
+            </p>
+
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {chips.map((c, i) => (
+                <li
+                  key={`${c.text}-${i}`}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-overlay-15 bg-overlay-5 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-foreground"
+                >
+                  {c.brand && (
+                    <span
+                      aria-hidden
+                      className="inline-block h-1.5 w-1.5 rounded-full"
+                      style={{ backgroundColor: colors.primary }}
+                    />
+                  )}
+                  {c.text}
+                </li>
+              ))}
+            </ul>
+
+            {ratings && (
+              <div className="mt-7 max-w-md">
+                <div className="grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
+                  <RatingBar labelKey="potencia" value={ratings.potencia} variant="full" />
+                  <RatingBar labelKey="control" value={ratings.control} variant="full" />
+                  <RatingBar labelKey="dulce" value={ratings.dulce} variant="full" />
+                  <RatingBar labelKey="manejo" value={ratings.manejo} variant="full" />
+                </div>
+                <p className="mt-2.5 text-[10px] text-muted">
+                  {en
+                    ? `Estimated from the manufacturer specs of the ${actual.brand} ${actual.model}.`
+                    : `Estimación a partir de las specs de fabricante de la ${actual.brand} ${actual.model}.`}
+                </p>
+              </div>
+            )}
           </div>
-          <dl className="md:col-span-7 md:col-start-6 divide-y divide-overlay-10 border-t border-overlay-10">
+
+          {/* Modelo en uso */}
+          <div className="lg:col-span-5 dossier-in" style={{ animationDelay: "0.12s" }}>
+            <div className="mx-auto w-full max-w-[19rem]">
+              <div
+                className={`relative aspect-[4/5] overflow-hidden rounded-2xl border border-overlay-10 ${
+                  imagen.isReal ? "bg-white" : "bg-overlay-3"
+                }`}
+              >
+                <Image
+                  src={imagen.src}
+                  unoptimized={imagen.unoptimized}
+                  alt={`${actual.brand} ${actual.model}`}
+                  fill
+                  priority
+                  className="object-contain p-5"
+                  sizes="(max-width: 1024px) 70vw, 300px"
+                />
+                <span className="absolute left-3 top-3 rounded-full bg-background/70 px-2 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-muted backdrop-blur-sm">
+                  {en ? "In play" : "En uso"}
+                </span>
+              </div>
+              <div className="mt-3 flex items-start justify-between gap-3 px-0.5">
+                <div className="min-w-0">
+                  <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted">
+                    {actual.brand}
+                  </div>
+                  <div className="font-display font-semibold leading-snug truncate">
+                    {actual.model}
+                  </div>
+                </div>
+                <div className="text-right shrink-0">
+                  <div className="text-[9px] uppercase tracking-wider text-muted">
+                    {mejorPrecio != null ? (en ? "From" : "Desde") : "PVP"}
+                  </div>
+                  <div className="font-display font-bold tabular-nums text-primary-strong">
+                    {formatPrice(mejorPrecio ?? actual.price)}
+                  </div>
+                </div>
+              </div>
+              <Link
+                href={lp(`/producto/${actual.id}`)}
+                className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-foreground hover:text-primary-strong transition-colors"
+              >
+                {en ? "Full specs and stores" : "Ficha y tiendas"}
+                <span aria-hidden>→</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Ficha técnica del modelo en uso */}
+        <div className="relative border-t border-overlay-10">
+          <dl className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px bg-overlay-10">
             {specs.map(([k, v]) => (
-              <div key={k} className="grid gap-1 py-4 sm:grid-cols-[12rem_1fr] sm:gap-6">
-                <dt className="font-display font-semibold text-primary-strong">{k}</dt>
-                <dd className="text-sm text-muted">{v}</dd>
+              <div key={k} className="bg-surface-container-low px-4 py-3">
+                <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted">{k}</dt>
+                <dd className="mt-1 font-display text-sm font-semibold tabular-nums leading-snug">{v}</dd>
               </div>
             ))}
-            <div className="grid gap-1 py-4 sm:grid-cols-[12rem_1fr] sm:gap-6">
-              <dt className="font-display font-semibold text-primary-strong">
-                {en ? "Best price" : "Mejor precio"}
-              </dt>
-              <dd className="text-sm text-muted">
-                {formatPrice(mejorPrecio ?? actual.price)}
-              </dd>
-            </div>
           </dl>
         </div>
       </section>
 
-      {anteriores.length > 0 && (
-        <section>
-          <h2 className="font-display text-2xl font-bold mb-5">
-            {en ? "Other models used" : "Otros modelos que ha usado"}
+      {/* ---------- Armamento ---------- */}
+      <section className="mt-12">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="font-display text-2xl font-bold">{en ? "Armoury" : "Armamento"}</h2>
+          <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted">
+            {player.products.length} {en ? "models" : "modelos"}
+          </span>
+        </div>
+        <p className="mt-1.5 max-w-[62ch] text-sm text-muted">
+          {en
+            ? `Every model ${player.name} has been linked with in our catalogue, newest first, with the specs the manufacturer publishes.`
+            : `Todos los modelos de ${player.name} que tenemos catalogados, con las specs que publica el fabricante.`}
+        </p>
+
+        <ul className="mt-5 border-t border-overlay-10">
+          {player.products.map((p) => {
+            const img = getProductImage(p);
+            const isCurrent = p.id === actual.id;
+            const best = getBestPrice(p.id);
+            return (
+              <li key={`${p.id}-${p.year}`} className="relative border-b border-overlay-10">
+                {isCurrent && (
+                  <span
+                    aria-hidden
+                    className="absolute left-0 top-3 bottom-3 w-[3px] rounded-full"
+                    style={{ background: `linear-gradient(180deg, ${colors.primary}, ${colors.accent})` }}
+                  />
+                )}
+                <Link
+                  href={lp(`/producto/${p.id}`)}
+                  className="group grid grid-cols-[56px_minmax(0,1fr)_auto] items-center gap-3 py-3.5 pl-3 pr-1 transition-colors hover:bg-overlay-3 sm:grid-cols-[64px_minmax(0,1fr)_8.5rem_auto] sm:gap-5"
+                >
+                  <div
+                    className={`relative h-14 w-14 overflow-hidden rounded-lg border border-overlay-10 ${
+                      img.isReal ? "bg-white" : "bg-overlay-4"
+                    }`}
+                  >
+                    <Image
+                      src={img.src}
+                      unoptimized={img.unoptimized}
+                      alt=""
+                      fill
+                      className="object-contain p-1"
+                      sizes="56px"
+                    />
+                  </div>
+
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-muted">
+                        {p.brand}
+                      </span>
+                      {isCurrent && (
+                        <span className="rounded-full bg-primary-container px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.12em] text-on-primary">
+                          {en ? "In use" : "En uso"}
+                        </span>
+                      )}
+                    </div>
+                    <div className="truncate font-display font-semibold leading-snug">{p.model}</div>
+                    <div className="truncate text-xs text-muted">
+                      {p.year} · {rowSpecs(p, locale)}
+                    </div>
+                  </div>
+
+                  <div className="hidden text-right sm:block">
+                    <div className="text-[9px] uppercase tracking-wider text-muted">
+                      {best != null ? (en ? "From" : "Desde") : "PVP"}
+                    </div>
+                    <div className="font-display text-sm font-bold tabular-nums">
+                      {formatPrice(best ?? p.price)}
+                    </div>
+                  </div>
+
+                  <span className="text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-primary-strong" aria-hidden>
+                    →
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {/* ---------- Parecidas ---------- */}
+      {similares.length > 0 && (
+        <section className="mt-14">
+          <h2 className="font-display text-2xl font-bold">
+            {en ? `Similar build to the ${modeloCorto}` : `Con el ADN de la ${modeloCorto}`}
           </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {anteriores.map((p) => (
-              <ProductCard key={p.id} product={p} bestPrice={getBestPrice(p.id)} />
+          <p className="mt-1.5 max-w-[62ch] text-sm text-muted">
+            {en
+              ? "Chosen by shape, balance, foam, head size and playing style from the catalogue — not by price. Every model keeps its own verified specs."
+              : "Elegidas por forma, balance, goma, tamiz y estilo de juego del catálogo, no por precio. Cada modelo conserva sus specs verificadas."}
+          </p>
+          <div className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-4">
+            {similares.map((s) => (
+              <ProductCard key={s.id} product={s} bestPrice={getBestPrice(s.id)} />
             ))}
           </div>
         </section>
       )}
+
+      {/* ---------- Salida al catálogo ---------- */}
+      <div className="mt-12 flex flex-wrap items-center gap-4 border-t border-overlay-10 pt-6">
+        <Link href={lp(listado)} className="btn-outline px-4 py-2 text-sm">
+          {esPadel
+            ? en
+              ? "All padel paddles"
+              : "Todas las palas de pádel"
+            : en
+              ? "All tennis rackets"
+              : "Todas las raquetas de tenis"}
+        </Link>
+        <Link href={lp("/comparar")} className="text-sm text-muted hover:text-primary-strong">
+          {en ? "Compare two models side by side →" : "Comparar dos modelos lado a lado →"}
+        </Link>
+      </div>
     </div>
   );
 }

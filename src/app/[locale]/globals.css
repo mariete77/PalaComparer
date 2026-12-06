@@ -366,6 +366,38 @@ html[data-theme="light"] .prose-invert {
   );
 }
 
+/* ------------------------------------------------------------------
+   Ficha de jugador — cabecera tipo dossier.
+   La retícula y el aura llevan el color de la marca de su pala; sirven
+   de textura de fondo, nunca de color de texto (contraste garantizado
+   por los tokens de superficie en claro y oscuro).
+   ------------------------------------------------------------------ */
+.dossier-grid {
+  background-image:
+    linear-gradient(var(--overlay-8) 1px, transparent 1px),
+    linear-gradient(90deg, var(--overlay-8) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(115% 100% at 12% 0%, #000 0%, transparent 74%);
+  mask-image: radial-gradient(115% 100% at 12% 0%, #000 0%, transparent 74%);
+}
+
+@keyframes dossier-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dossier-in {
+    animation: dossier-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
 /* Primary button — flat lime */
 .btn-primary {
   background: var(--primary-container);

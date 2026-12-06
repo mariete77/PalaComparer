@@ -1,28 +1,7 @@
 // Generate procedural racket/pala images per product (MVP placeholder until real photos)
 // Each brand gets its signature color; padel shapes differ, tennis is oval.
 import { PRODUCTS, Product } from "./products";
-
-const BRAND_COLORS: Record<string, { primary: string; accent: string }> = {
-  Nox: { primary: "#e11d48", accent: "#f43f5e" },
-  Bullpadel: { primary: "#0ea5e9", accent: "#38bdf8" },
-  Head: { primary: "#f97316", accent: "#fb923c" },
-  Adidas: { primary: "#111827", accent: "#4b5563" },
-  Babolat: { primary: "#2563eb", accent: "#60a5fa" },
-  Wilson: { primary: "#dc2626", accent: "#ef4444" },
-  Siux: { primary: "#7c3aed", accent: "#a78bfa" },
-  "Black Crown": { primary: "#0f172a", accent: "#475569" },
-  StarVie: { primary: "#0891b2", accent: "#22d3ee" },
-  Dunlop: { primary: "#65a30d", accent: "#a3e635" },
-  Yonex: { primary: "#166534", accent: "#4ade80" },
-  Tecnifibre: { primary: "#b91c1c", accent: "#f87171" },
-  Varlion: { primary: "#eab308", accent: "#facc15" },
-  "Drop Shot": { primary: "#1d4ed8", accent: "#60a5fa" },
-  "Royal Padel": { primary: "#be123c", accent: "#f43f5e" },
-  Kombat: { primary: "#ea580c", accent: "#fb923c" },
-  Joma: { primary: "#e30613", accent: "#facc15" },
-  Oxdog: { primary: "#111827", accent: "#facc15" },
-  "Vibor-a": { primary: "#134e4a", accent: "#facc15" },
-};
+import { brandColors } from "./brand-colors";
 
 function padelShapePath(shape: string): string {
   // SVG path in a 200x260 viewBox; returns outline path of face
@@ -46,7 +25,7 @@ function tennisOval(): string {
 }
 
 export function productSvg(p: Product): string {
-  const c = BRAND_COLORS[p.brand] ?? { primary: "#475569", accent: "#94a3b8" };
+  const c = brandColors(p.brand);
   const face = p.sport === "padel" ? padelShapePath(p.padel?.shape ?? "redonda") : tennisOval();
   const holes =
     p.sport === "padel"

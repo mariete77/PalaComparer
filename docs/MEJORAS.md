@@ -2441,9 +2441,29 @@ Galán causó baja por lesión el 30-oct y entró Javi Leal. Hoy jornada 2: Espa
    `...-producto-veredicto.png` y `...-producto-ficha-v2-movil{,-precio}.png`.
    Continuación posible: enlazar el veredicto a la comparativa (palas similares) y añadir
    "Destaca en" con el rating más alto.
-8. [ ] **Página de jugador visual** — header con gradiente del color de la marca de su
+8. [x] **Página de jugador visual** — header con gradiente del color de la marca de su
    pala, armament (palas actuales del jugador), chips de estilo, enlaces a palas
-   similares. Verificar: build + screenshot `/jugadores/<slug>`.
+   similares. Verificar: build + screenshot `/jugadores/<slug>`. — **HECHO 2026-12-06**:
+   la ficha pasa a **dossier de material**. La cabecera es una tarjeta con **aura del
+   color de marca** del modelo en uso (radial doble + retícula técnica enmascarada + filete
+   superior de marca), el H1 se parte en «¿Qué pala usa» + **nombre a 60 px** con el «?» en
+   lima, y debajo van los **chips derivados de specs** (forma, balance, goma / tamiz,
+   patrón, RA; estilo y nivel) y las **4 barras de rating** etiquetadas como estimación a
+   partir de specs de fabricante. A la derecha, el **modelo en uso** en placa blanca con
+   chip «En uso», precio y enlace a la ficha; debajo, **ficha técnica de 6 celdas**
+   (forma, peso, balance, núcleo, caras, goma / tamiz, peso, patrón, rigidez, longitud,
+   swingweight). Nueva sección **Armamento**: lista de todos los modelos del jugador con
+   miniatura, specs cortas, precio «desde», fila actual marcada con barra del color de
+   marca + chip. Nueva sección **«Con el ADN de …»**: 4 palas/raquetas elegidas por
+   **similitud de specs** (forma 3, balance 2, goma 2, estilo 2 por coincidencia; en tenis
+   tamiz ±5 in², peso ±10 g, patrón y rigidez ±5 RA; desempate por foto real), sin precio
+   como criterio. Extraído `src/data/brand-colors.ts` (paleta + `withAlpha`) que ahora
+   consume también `images.ts`. Verificado sin visión: build OK, `check:translations` OK
+   (167 productos), ES y EN a 200, 0 overflow a 320/360/390/1280, H1 a 60 px, sin textos en
+   español en `/en`; capturas `docs/screenshots/2026-12-06-jugador-dossier-{desktop,claro,movil}.png`,
+   `...-jugador-armamento.png`, `...-jugador-parecidas.png` y `...-jugador-tenis.png`.
+   Continuación posible: enlazar la ficha al veredicto de la ficha de producto y añadir
+   «jugadores con la misma pala» cuando haya varios con el mismo modelo.
 9. [ ] **Empty states y skeletons** — finder sin resultados → sugerencias y CTA;
    imágenes con skeleton shimmer mientras cargan. Verificar: build + screenshot del
    empty state del finder.
@@ -2557,6 +2577,16 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
 ---
 
 ## Notas (varias noches)
+
+- 2026-12-06 — **Ficha de jugador = dossier** (item 8). Dos decisiones que conviene no
+  deshacer: (1) el color de marca entra **solo como decoración** (aura, filete, barra de la
+  fila actual, punto del chip) y nunca como color de texto, porque Adidas `#111827` o Black
+  Crown `#0f172a` son ilegibles sobre superficie oscura; (2) las «parecidas» se ordenan por
+  **coincidencia de specs** (`similarityScore` en la propia página), no por marca ni precio,
+  y el desempate prefiere productos con foto real. Si algún día se mueve a `src/data`, el
+  orden de pesos está pensado para que forma y balance manden (3 y 2 puntos). La animación
+  de entrada es CSS puro (`.dossier-in` + `prefers-reduced-motion`), sin JS nuevo: la página
+  sigue siendo server component.
 
 - 2026-12-04 — **Ficha v2: el `sticky` necesita un wrapper**. Trampa vista en la verificación:
   si el grid padre lleva `items-start`, la columna mide lo que su contenido y un
