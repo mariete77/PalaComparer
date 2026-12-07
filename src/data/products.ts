@@ -4016,6 +4016,31 @@ export const PRODUCTS: Product[] = [
     descriptionEn:
       "The Ventus Attack 12K XTREM is Aimar Goñi's attacking frame in NOX's 2027 Luxury collection: diamond shape, high balance and 360-375 g so every smash carries real inertia. It debuts the 12K XTREM carbon faces, which mix rectangular and square weaves for extra overall stiffness, over an MLD Black EVA core that keeps ball output alive on slower shots. The Oversize Grip adds 30 mm of handle, shifting weight toward the head and leaving room for a two-handed swing. It also brings NOX's VCS anti-vibration system in the grip and the Weight Balance system with up to 8 g of counterweights to tune the balance. A racket for aggressive players, with no concessions to the arm.",
   },
+  {
+    id: "wilson-defy-pro-v2-2027",
+    sport: "padel",
+    brand: "Wilson",
+    model: "Defy Pro V2",
+    year: 2027,
+    price: 330.95,
+    image: "/images/rackets/wilson-defy-pro-v2-2027.svg",
+    level: ["avanzado", "profesional"],
+    style: ["potencia"],
+    player: "Javi Garrido, Javi Leal",
+    padel: {
+      shape: "diamante",
+      weight: "370 g",
+      balance: "alto",
+      core: "COILCORE Foam",
+      faces: "Carbono 15K",
+      surface: "rugosa",
+      hardness: "dura",
+    },
+    description:
+      "La Defy Pro V2 es la pala más potente de la familia Defy de Wilson y el arma compartida por Javi Garrido y Javi Leal: diamante de 370 g con balance alto de unos 265 mm, hecha para rematar. Cambia el Power Foam de la V1 por el nuevo núcleo COILCORE de alta densidad, que devuelve más energía con menos esfuerzo y deja una sensación compacta en todo el plano de golpeo; encima, cara de carbono 15K con refuerzo I-Beam y construcción tubular C2 para que el marco no se doble cuando le pegas de verdad. La geometría Aeroexact acelera el swing, la textura Spin² con más relieve arriba carga de efecto los remates y el patrón Duo Grid de agujeros reparte potencia en la zona alta y control en la baja. Juguete caro y exigente: pide brazo y nivel, no es una pala para empezar.",
+    descriptionEn:
+      "The Defy Pro V2 is the most powerful frame in Wilson's Defy family and the shared weapon of Javi Garrido and Javi Leal: a 370 g diamond with a high balance of around 265 mm, built to finish points. It swaps the V1's Power Foam for the new high-density COILCORE core, which returns more energy with less effort and gives a compact, explosive feel across the whole hitting plane; on top, a 15K carbon face with I-Beam reinforcement and C2 tubular construction so the frame refuses to twist when you really go through the ball. The Aeroexact geometry speeds up the swing, the Spin² texture is denser toward the top to load smashes with spin, and the Duo Grid hole pattern splits power up top and control down low. An expensive, demanding toy: it asks for a strong arm and a high level, not a beginner's racket.",
+  },
 ];
 
 export function getProduct(id: string) {
