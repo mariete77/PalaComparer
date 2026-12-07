@@ -2464,9 +2464,24 @@ Galán causó baja por lesión el 30-oct y entró Javi Leal. Hoy jornada 2: Espa
    `...-jugador-armamento.png`, `...-jugador-parecidas.png` y `...-jugador-tenis.png`.
    Continuación posible: enlazar la ficha al veredicto de la ficha de producto y añadir
    «jugadores con la misma pala» cuando haya varios con el mismo modelo.
-9. [ ] **Empty states y skeletons** — finder sin resultados → sugerencias y CTA;
+9. [x] **Empty states y skeletons** — finder sin resultados → sugerencias y CTA;
    imágenes con skeleton shimmer mientras cargan. Verificar: build + screenshot del
-   empty state del finder.
+   empty state del finder. — **HECHO 2026-12-07**: el finder ya no deja un «no hay
+   nada» seco. Empty state con icono, aviso, **tres modelos «lo más cerca»** con
+   precio real y «+X € sobre tu tope», botón «Ampliar a N €» que sube el
+   presupuesto al mínimo exacto que desbloquea el catálogo y enlace a la guía de
+   compra del deporte. La relajación va por tramos (presupuesto → estilo → nivel)
+   y solo ofrece subir dinero cuando el motivo real es el dinero; si el hueco es
+   de estilo o nivel, lo dice por escrito. Nuevo `src/components/ProductImage.tsx`
+   (client) con skeleton shimmer (`.img-skeleton` en globals.css) montado en
+   ficha de producto, ProductCard, comparador, finder y dossier de jugador; retira
+   el shimmer en `onLoad`, en `onError` y vía `img.complete` cuando la foto viene
+   de caché. Verificado sin visión: build OK, `check:translations` OK, ES y EN a
+   200, 0 overflow a 390/1280, 0 imágenes atascadas en `opacity-0` en /palas,
+   ficha y comparador. Capturas
+   `docs/screenshots/2026-12-07-finder-empty-{claro,oscuro,movil}.png`.
+   Continuación posible: skeletons también en el buscador del comparador y en la
+   carga del catálogo filtrado.
 10. [ ] **Micro-interacciones** — botón "Añadir a comparar" con feedback de éxito,
     contador del CompareBar con animación, hover states consistentes en todos los
     enlaces/botones. Verificar: build.
@@ -2577,6 +2592,17 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
 ---
 
 ## Notas (varias noches)
+
+- 2026-12-07 — **Empty state del finder + skeletons**. Dos decisiones que conviene no
+  deshacer: (1) el «lo más cerca» se ordena por **precio real de tienda**
+  (`getBestPrice(id) ?? pvp`), no por PVP, porque el usuario compara contra lo que va a
+  pagar; por eso el botón «Ampliar a N €» redondea al alza de 10 € sobre ese precio y
+  nunca pasa de los 350 € del slider. (2) El shimmer (`.img-skeleton`) usa un gris
+  azulado translúcido **fuera de los tokens de tema** a propósito: el mismo skeleton
+  tiene que leerse sobre la superficie oscura de la tarjeta y sobre el fondo blanco de
+  las fotos de tienda; con `--overlay-*` desaparecía en modo claro. Ojo al verificar en
+  headless: las imágenes `loading="lazy"` siguen sin pedirse (93 «rotas» en /palas), lo
+  que importa es que **ninguna imagen ya cargada se quede en `opacity-0`**.
 
 - 2026-12-06 — **Ficha de jugador = dossier** (item 8). Dos decisiones que conviene no
   deshacer: (1) el color de marca entra **solo como decoración** (aura, filete, barra de la

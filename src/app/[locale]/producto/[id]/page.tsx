@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct, getDescription, PRODUCTS } from "@/data/products";
@@ -24,6 +23,7 @@ import { isLocale, type Locale, localePath } from "@/i18n/locales";
 import { translate, type TranslationKey } from "@/i18n/locales";
 import { getRatings } from "@/data/ratings";
 import { RatingGrid } from "@/components/RatingBar";
+import ProductImage from "@/components/ProductImage";
 
 export function generateStaticParams() {
   return PRODUCTS.flatMap((p) => [
@@ -184,7 +184,7 @@ export default async function ProductPage({
               image.isReal ? "bg-white" : "bg-gradient-to-b from-overlay-5 to-transparent"
             }`}
           >
-            <Image
+            <ProductImage
               src={image.src}
               unoptimized={image.unoptimized}
               alt={`${p.brand} ${p.model}`}

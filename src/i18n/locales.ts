@@ -205,7 +205,15 @@ const es = {
     resultadoOk: "Tu {arma} ideal está aquí",
     resultadoVacio: "No encontramos nada con esos criterios",
     hasta: "Hasta",
-    vacioCuerpo: "Prueba a subir el presupuesto o cambiar algún criterio.",
+    vacioEtiqueta: "Casi lo tenemos",
+    vacioCuerpo:
+      "Ningún modelo cumple todo lo que has pedido a la vez. Esto es lo que queda más cerca:",
+    vacioCerca: "Lo más cerca",
+    vacioFalta: "+{dif} € sobre tu tope",
+    vacioAmpliar: "Ampliar a {precio}",
+    vacioGuia: "Ver guía de compra",
+    vacioMotivoEstilo: "Mismo nivel y deporte, pero otro estilo de juego.",
+    vacioMotivoNivel: "Sin filtro de nivel ni estilo: lo más barato del catálogo.",
     empezarDeNuevo: "Empezar de nuevo",
   },
   common: {
@@ -558,7 +566,15 @@ const en = {
     resultadoOk: "Your ideal {arma} is here",
     resultadoVacio: "We couldn't find anything with those criteria",
     hasta: "Up to",
-    vacioCuerpo: "Try raising the budget or changing a criterion.",
+    vacioEtiqueta: "Almost there",
+    vacioCuerpo:
+      "No model matches everything you asked for at once. Here is what comes closest:",
+    vacioCerca: "Closest matches",
+    vacioFalta: "+{dif} € over your cap",
+    vacioAmpliar: "Raise to {precio}",
+    vacioGuia: "See buying guide",
+    vacioMotivoEstilo: "Same level and sport, different play style.",
+    vacioMotivoNivel: "No level or style filter: the cheapest in the catalog.",
     empezarDeNuevo: "Start over",
   },
   common: {

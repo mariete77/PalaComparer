@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PRODUCTS, type Product } from "@/data/products";
@@ -14,6 +13,7 @@ import { absoluteLocaleUrl } from "@/data/site";
 import JsonLd from "@/components/JsonLd";
 import ProductCard from "@/components/ProductCard";
 import RatingBar from "@/components/RatingBar";
+import ProductImage from "@/components/ProductImage";
 
 export function generateStaticParams() {
   return LOCALES.flatMap((locale) =>
@@ -418,7 +418,7 @@ export default async function JugadorPage({
                   imagen.isReal ? "bg-white" : "bg-overlay-3"
                 }`}
               >
-                <Image
+                <ProductImage
                   src={imagen.src}
                   unoptimized={imagen.unoptimized}
                   alt={`${actual.brand} ${actual.model}`}
@@ -510,7 +510,7 @@ export default async function JugadorPage({
                       img.isReal ? "bg-white" : "bg-overlay-4"
                     }`}
                   >
-                    <Image
+                    <ProductImage
                       src={img.src}
                       unoptimized={img.unoptimized}
                       alt=""

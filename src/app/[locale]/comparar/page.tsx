@@ -1,7 +1,6 @@
 "use client";
 
 import { Suspense, useMemo } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { findProducts, Product, PRODUCTS, getDescription } from "@/data/products";
@@ -10,6 +9,7 @@ import { formatPrice, getBestPrice, getPriceSummary } from "@/data/offers";
 import { getRealBestPrice, realDiscountPct } from "@/data/real-best-price";
 import { useCompare } from "@/components/CompareContext";
 import { ScaleIcon } from "@/components/icons";
+import ProductImage from "@/components/ProductImage";
 import { useLocale } from "@/i18n/LocaleContext";
 import { translate, type TranslationKey } from "@/i18n/locales";
 import { getRatings, type RatingKey } from "@/data/ratings";
@@ -238,7 +238,7 @@ function CompareContent() {
                     </button>
                     <Link href={lp(`/producto/${p.id}`)}>
                       <div className="relative w-full aspect-[2/3] max-w-[120px] sm:max-w-[160px] mx-auto mb-3">
-                        <Image
+                        <ProductImage
                           src={img.src}
                           unoptimized={img.unoptimized}
                           alt={p.model}
@@ -416,7 +416,7 @@ function AddSearch({
               className="w-full px-4 py-3 flex items-center gap-3 hover:bg-overlay-5 transition-colors text-left"
             >
               <div className="relative w-8 h-12 flex-shrink-0">
-                <Image
+                <ProductImage
                   src={getProductImage(p).src}
                   unoptimized={getProductImage(p).unoptimized}
                   alt={p.model}

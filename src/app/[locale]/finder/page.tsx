@@ -1,9 +1,12 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { PRODUCTS, Sport, Level, PlayStyle } from "@/data/products";
-import { getBestPrice } from "@/data/offers";
+import Link from "next/link";
+import { PRODUCTS, Sport, Level, PlayStyle, type Product } from "@/data/products";
+import { getBestPrice, formatPrice } from "@/data/offers";
+import { getProductImage } from "@/data/product-image";
 import ProductCard from "@/components/ProductCard";
+import ProductImage from "@/components/ProductImage";
 import { PadelIcon, TennisIcon } from "@/components/icons";
 import { useLocale } from "@/i18n/LocaleContext";
 import { translate, type TranslationKey } from "@/i18n/locales";
@@ -12,9 +15,7 @@ type Step = "sport" | "level" | "style" | "priority" | "budget" | "results";
 type HandPriority = "manejo" | "equilibrio" | "estabilidad";
 
 export default function FinderPage() {
-  const { locale } = useLocale();
-  const t = (k: TranslationKey, p?: Record<string, string | number>) =>
-    translate(locale, k, p);
+  const { locale, lp, t } = useLocale();
 
   const [step, setStep] = useState<Step>("sport");
   const [sport, setSport] = useState<Sport | null>(null);
@@ -51,6 +52,48 @@ export default function FinderPage() {
       })
       .slice(0, 6);
   }, [sport, level, style, priority, budget]);
+
+  // Sin resultados, el filtro de presupuesto es casi siempre el culpable: el
+  // catálogo rara vez se queda corto de palas del nivel/estilo pedido, pero sí
+  // de presupuesto. Relajamos por tramos (primero dinero, luego estilo, luego
+  // nivel) y devolvemos lo más cercano con el motivo exacto, para no dejar al
+  // usuario con un "no hay nada" y un botón de reinicio.
+  const closest = useMemo(() => {
+    if (!sport) return null;
+    const pool = PRODUCTS.filter((p) => p.sport === sport);
+    if (pool.length === 0) return null;
+
+    const tiers: { items: Product[]; dropped: "budget" | "style" | "level" }[] = [
+      {
+        items: pool.filter(
+          (p) =>
+            (!level || p.level.includes(level)) && (!style || p.style.includes(style))
+        ),
+        dropped: "budget",
+      },
+      {
+        items: pool.filter((p) => !level || p.level.includes(level)),
+        dropped: "style",
+      },
+      { items: pool, dropped: "level" },
+    ];
+
+    const tier = tiers.find((candidate) => candidate.items.length > 0);
+    if (!tier) return null;
+
+    const priceOf = (p: Product) => getBestPrice(p.id) ?? p.price;
+    const items = [...tier.items].sort((a, b) => priceOf(a) - priceOf(b)).slice(0, 3);
+    const cheapest = priceOf(items[0]);
+    const suggested = Math.min(350, Math.ceil(cheapest / 10) * 10);
+
+    return {
+      items,
+      dropped: tier.dropped,
+      suggested,
+      // Solo ofrecemos "ampliar presupuesto" si el motivo real es el dinero.
+      canRaise: tier.dropped === "budget" && suggested > budget,
+    };
+  }, [sport, level, style, budget]);
 
   const restart = () => {
     setStep("sport");
@@ -191,29 +234,194 @@ export default function FinderPage() {
           </div>
 
           {recommendations.length > 0 ? (
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-10">
-              {recommendations.map((p) => (
-                <ProductCard key={p.id} product={p} bestPrice={getBestPrice(p.id)} />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-10">
+                {recommendations.map((p) => (
+                  <ProductCard key={p.id} product={p} bestPrice={getBestPrice(p.id)} />
+                ))}
+              </div>
+              <div className="text-center">
+                <button
+                  onClick={restart}
+                  className="px-6 py-3 rounded-xl border border-overlay-10 hover:bg-overlay-5"
+                >
+                  ↺ {t("finder.empezarDeNuevo")}
+                </button>
+              </div>
+            </>
           ) : (
-            <div className="text-center mb-10">
-              <p className="text-muted">
-                {t("finder.vacioCuerpo")}
-              </p>
-            </div>
+            <EmptyResults
+              items={closest?.items ?? []}
+              dropped={closest?.dropped ?? null}
+              suggested={closest?.canRaise ? closest.suggested : null}
+              budget={budget}
+              onRaise={(value) => setBudget(value)}
+              onRestart={restart}
+              guideHref={lp(
+                sport === "tenis"
+                  ? "/guias/tamis-y-patron-de-cuerdas"
+                  : "/guias/formas-de-pala-cual-te-toca"
+              )}
+            />
           )}
-
-          <div className="text-center">
-            <button
-              onClick={restart}
-              className="px-6 py-3 rounded-xl border border-overlay-10 hover:bg-overlay-5"
-            >
-              ↺ {t("finder.empezarDeNuevo")}
-            </button>
-          </div>
         </div>
       )}
+    </div>
+  );
+}
+
+function NoMatchIcon() {
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="M15.4 15.4 21 21" />
+      <path d="m8.3 8.3 4.4 4.4M12.7 8.3l-4.4 4.4" />
+    </svg>
+  );
+}
+
+/**
+ * Estado vacío del finder. En lugar de un "no hay nada" seco: dice qué filtro
+ * sobra, enseña los modelos más cercanos con su precio real y permite subir el
+ * presupuesto en un clic hasta la cifra exacta que desbloquea el catálogo.
+ */
+function EmptyResults({
+  items,
+  dropped,
+  suggested,
+  budget,
+  onRaise,
+  onRestart,
+  guideHref,
+}: {
+  items: Product[];
+  dropped: "budget" | "style" | "level" | null;
+  suggested: number | null;
+  budget: number;
+  onRaise: (value: number) => void;
+  onRestart: () => void;
+  guideHref: string;
+}) {
+  const { lp, t } = useLocale();
+
+  return (
+    <div className="relative mb-10 overflow-hidden rounded-3xl border border-overlay-10 bg-overlay-2">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-primary-container/10 blur-3xl"
+      />
+      <div className="relative p-6 sm:p-9">
+        <div className="flex items-start gap-4">
+          <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-overlay-10 bg-surface-container-low text-primary-strong">
+            <NoMatchIcon />
+          </span>
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-padel-strong">
+              {t("finder.vacioEtiqueta")}
+            </p>
+            <p className="mt-1 text-sm text-muted sm:text-base">
+              {t("finder.vacioCuerpo")}
+            </p>
+          </div>
+        </div>
+
+        {items.length > 0 && (
+          <div className="mt-7">
+            <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-muted">
+              {t("finder.vacioCerca")}
+            </p>
+            <ul className="overflow-hidden rounded-2xl border border-overlay-5 bg-surface-container-low/70">
+              {items.map((p) => {
+                const img = getProductImage(p);
+                const price = getBestPrice(p.id) ?? p.price;
+                const over = price - budget;
+                return (
+                  <li key={p.id} className="border-b border-overlay-5 last:border-0">
+                    <Link
+                      href={lp(`/producto/${p.id}`)}
+                      className="flex items-center gap-3 px-3 py-2.5 transition-colors hover:bg-overlay-5"
+                    >
+                      <span
+                        className={`relative h-14 w-11 shrink-0 overflow-hidden rounded-lg ${
+                          img.isReal ? "bg-white" : "bg-overlay-3"
+                        }`}
+                      >
+                        <ProductImage
+                          src={img.src}
+                          unoptimized={img.unoptimized}
+                          alt=""
+                          fill
+                          className="object-contain p-1"
+                          sizes="44px"
+                        />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[10px] font-bold uppercase tracking-wider text-muted">
+                          {p.brand}
+                        </span>
+                        <span className="block text-sm font-semibold leading-tight">
+                          {p.model}
+                        </span>
+                      </span>
+                      <span className="shrink-0 text-right">
+                        <span className="block font-display text-sm font-bold text-primary-strong">
+                          {formatPrice(price)}
+                        </span>
+                        {dropped === "budget" && over > 0 && (
+                          <span className="block text-[10px] text-muted">
+                            {t("finder.vacioFalta", { dif: Math.ceil(over) })}
+                          </span>
+                        )}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            {dropped === "style" && (
+              <p className="mt-2 text-xs text-muted">{t("finder.vacioMotivoEstilo")}</p>
+            )}
+            {dropped === "level" && (
+              <p className="mt-2 text-xs text-muted">{t("finder.vacioMotivoNivel")}</p>
+            )}
+          </div>
+        )}
+
+        <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+          {suggested != null && (
+            <button
+              type="button"
+              onClick={() => onRaise(suggested)}
+              className="rounded-xl bg-primary-container px-6 py-3 text-sm font-semibold text-on-primary transition-transform hover:-translate-y-0.5 hover:brightness-105"
+            >
+              {t("finder.vacioAmpliar", { precio: `${suggested} €` })}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onRestart}
+            className="rounded-xl border border-overlay-10 px-6 py-3 text-sm transition-colors hover:bg-overlay-5"
+          >
+            ↺ {t("finder.empezarDeNuevo")}
+          </button>
+          <Link
+            href={guideHref}
+            className="text-center text-sm text-muted underline decoration-overlay-20 underline-offset-4 transition-colors hover:text-foreground sm:ml-1 sm:text-left"
+          >
+            {t("finder.vacioGuia")} →
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }

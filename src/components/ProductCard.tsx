@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,6 +11,7 @@ import { formatPrice } from "@/data/offers";
 import { getRealBestPrice, realDiscountPct } from "@/data/real-best-price";
 import { getRatings } from "@/data/ratings";
 import RatingBar from "@/components/RatingBar";
+import ProductImage from "@/components/ProductImage";
 import { useCompare } from "@/components/CompareContext";
 import { useLocale } from "@/i18n/LocaleContext";
 
@@ -101,7 +101,7 @@ export default function ProductCard({
           )}
           <div ref={revealRef} className="h-full w-full">
             <div className="relative h-full w-full transition-transform duration-300 ease-out group-hover:scale-[1.06]">
-              <Image
+              <ProductImage
                 src={image.src}
                 unoptimized={image.unoptimized}
                 alt={`${product.brand} ${product.model}`}
