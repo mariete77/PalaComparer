@@ -144,6 +144,7 @@ import { metadata as mexicoMajorJofreEsbriFinal } from "@/content/noticias/mexic
 import { metadata as davisCupFinalItalia } from "@/content/noticias/davis-cup-2026-final-italia-espana-dobles.mdx";
 import { metadata as mexicoMajorFinalesPleno } from "@/content/noticias/mexico-major-2026-finales-pleno-majors-josemaria-bea.mdx";
 import { metadata as finalsCuadros } from "@/content/noticias/premier-padel-finals-2026-cuadros-cuartos.mdx";
+import { metadata as rccPadelLebron } from "@/content/noticias/rcc-padel-league-lebron-augsburger-150000-euros.mdx";
 
 /**
  * Traducciones EN de los metadatos de cada artículo. Las ES vienen del propio
@@ -151,6 +152,20 @@ import { metadata as finalsCuadros } from "@/content/noticias/premier-padel-fina
  * original y centralizar el trabajo de traducción.
  */
 const EN_META: Record<string, { title: string; excerpt: string; tags: string[] }> = {
+  "rcc-padel-league-lebron-augsburger-150000-euros": {
+    title:
+      "Lebrón and Augsburger take €150,000 and two Porsches in the Russian league the FIP does not recognise",
+    excerpt:
+      "The RCC Padel League closed its first season in Yekaterinburg with the biggest payout in padel history: €150,000 and a sports car each after coming back against Chingotto and Stupaczuk. Five days later they play the Finals quarter-finals in Barcelona.",
+    tags: [
+      "RCC Padel League",
+      "Lebrón",
+      "Augsburger",
+      "Yekaterinburg",
+      "Premier Padel",
+      "FIP",
+    ],
+  },
   "premier-padel-finals-2026-cuadros-cuartos": {
     title:
       "The Finals draw: Triazar is back, Yanguas has a new partner and Galán makes it in time",
@@ -994,6 +1009,7 @@ export const ARTICLES: Article[] = [
   localize({ slug: "davis-cup-2026-final-italia-espana-dobles", ...davisCupFinalItalia }),
   localize({ slug: "mexico-major-2026-finales-pleno-majors-josemaria-bea", ...mexicoMajorFinalesPleno }),
   localize({ slug: "premier-padel-finals-2026-cuadros-cuartos", ...finalsCuadros }),
+  localize({ slug: "rcc-padel-league-lebron-augsburger-150000-euros", ...rccPadelLebron }),
 ].sort((a, b) => b.date.localeCompare(a.date));
 
 export function getArticle(slug: string): Article | undefined {
