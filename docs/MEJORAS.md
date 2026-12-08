@@ -2482,9 +2482,22 @@ Galán causó baja por lesión el 30-oct y entró Javi Leal. Hoy jornada 2: Espa
    `docs/screenshots/2026-12-07-finder-empty-{claro,oscuro,movil}.png`.
    Continuación posible: skeletons también en el buscador del comparador y en la
    carga del catálogo filtrado.
-10. [ ] **Micro-interacciones** — botón "Añadir a comparar" con feedback de éxito,
+10. [x] **Micro-interacciones** — botón "Añadir a comparar" con feedback de éxito,
     contador del CompareBar con animación, hover states consistentes en todos los
     enlaces/botones. Verificar: build.
+    — **2026-12-08**: el flujo de comparar ya responde. En la ficha:
+    `<AddToCompare>` confirma con «✓ Añadido» 1,6 s (antes solo cambiaba de color) y
+    vuelve a «✓ En el comparador»; añadido `aria-pressed` y región `aria-live` que
+    anuncia el estado. En las tarjetas: el check entra con `cmp-check-pop` y el botón
+    tiene `active:scale-90`. La barra flotante entra con `cmp-bar-in`, cada miniatura
+    nueva popea con `cmp-thumb-in` (se ve QUÉ acabas de añadir) y el contador va en
+    píldora con `cmp-count-pop` (antes era texto plano «Comparar (N)», ahora
+    «Comparar · N»); región viva «N de 3 en el comparador». Todo bajo
+    `prefers-reduced-motion: no-preference` (con reduce no se anima nada) y sin
+    pérdida de accesibilidad (aria-label en el botón de quitar miniatura, focus
+    visible). Archivos: `globals.css`, `CompareBar.tsx`, `AddToCompare.tsx`,
+    `ProductCard.tsx`, `i18n/locales.ts` (claves `compare.anadido`,
+    `compareBar.comparar` y `compareBar.estado` en ES+EN).
 
 ### 🏸 Jugadores (info de jugador)
 
@@ -2592,6 +2605,17 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
 ---
 
 ## Notas (varias noches)
+
+- 2026-12-08 — **Regla 0 aparcada a propósito hasta el jueves**. Las Premier Padel
+  Finals (Palau Sant Jordi, 10-13 dic) son la historia de la semana, pero la previa con
+  los ocho cruces y las 22 fichas de material salió el 5-dic
+  (`premier-padel-finals-2026-cuadros-cuartos`): otra pieza de previa a dos días vista
+  sería repetir. Plan: **crónica de cuartos la noche del 10 → 11** y **final el 13 → 14**,
+  verificando resultados en premierpadel.com/padelfip antes de escribir. Hoy, por tanto,
+  backlog: micro-interacciones del comparador (item 10).
+  Detalle técnico que conviene recordar: la barra flotante NO se puede animar en el
+  wrapper que lleva `-translate-x-1/2` de Tailwind (la animación de `transform` lo pisa y
+  la barra se descentra); la animación va en el panel `.glass-bar` interior.
 
 - 2026-12-07 — **Empty state del finder + skeletons**. Dos decisiones que conviene no
   deshacer: (1) el «lo más cerca» se ordena por **precio real de tienda**

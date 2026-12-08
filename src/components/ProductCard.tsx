@@ -176,7 +176,9 @@ export default function ProductCard({
       <button
         onClick={() => (selected ? remove(product.id) : add(product.id))}
         disabled={!selected && isFull}
-        className={`absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-all z-10 border ${
+        aria-pressed={selected}
+        aria-label={selected ? t("common.quitarComparador") : t("common.anadirComparador")}
+        className={`absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-all z-10 border active:scale-90 ${
           selected
             ? "bg-primary-container text-on-primary border-primary-container scale-110"
             : isFull
@@ -185,7 +187,9 @@ export default function ProductCard({
         }`}
         title={selected ? t("common.quitarComparador") : t("common.anadirComparador")}
       >
-        {selected ? "\u2713" : "+"}
+        <span key={selected ? "on" : "off"} className={selected ? "cmp-check-pop leading-none" : "leading-none"}>
+          {selected ? "\u2713" : "+"}
+        </span>
       </button>
     </div>
   );

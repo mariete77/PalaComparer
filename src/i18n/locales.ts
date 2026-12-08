@@ -387,6 +387,7 @@ const es = {
     compararAhora: "Comparar ahora ({n})",
     enComparador: "✓ En el comparador",
     anadirComparador: "+ Añadir al comparador",
+    anadido: "✓ Añadido",
     seleccionadas: "{n} de 3 seleccionadas.",
     deportesDistintos:
       "⚠️ Estás comparando deportes distintos — mostrando specs comunes.",
@@ -394,6 +395,8 @@ const es = {
   compareBar: {
     limpiar: "Limpiar",
     compararN: "Comparar ({n})",
+    comparar: "Comparar",
+    estado: "{n} de 3 en el comparador",
   },
   footer: {
     tagline:
@@ -749,10 +752,13 @@ const en = {
     compararAhora: "Compare now ({n})",
     enComparador: "✓ In comparator",
     anadirComparador: "+ Add to compare",
+    anadido: "✓ Added",
   },
   compareBar: {
     limpiar: "Clear",
     compararN: "Compare ({n})",
+    comparar: "Compare",
+    estado: "{n} of 3 in the comparator",
   },
   footer: {
     tagline:

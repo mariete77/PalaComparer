@@ -756,3 +756,47 @@ html[data-theme="light"] .prose-invert {
     background-color: rgba(140, 148, 170, 0.12);
   }
 }
+
+/* ============ Micro-interacciones del comparador ============ */
+
+/* La barra flotante entra desde abajo la primera vez que hay algo dentro, para
+   que el gesto de añadir no pase desapercibido. Se anima el panel interior
+   (.glass-bar) y no el wrapper, que lleva -translate-x-1/2 de Tailwind. */
+@keyframes cmp-bar-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Miniatura recién añadida: pop corto con rebote mínimo. Identifica QUÉ se
+   acaba de meter en el comparador, sin mover el resto de la barra. */
+@keyframes cmp-thumb-in {
+  0% { opacity: 0; transform: scale(0.55); }
+  70% { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Check del botón de ficha y del CTA: confirmación de un solo golpe. */
+@keyframes cmp-check-pop {
+  0% { transform: scale(0.4); }
+  55% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+/* Contador del botón Comparar: el número sube al cambiar de valor. */
+@keyframes cmp-count-pop {
+  from { opacity: 0; transform: translateY(45%) scale(0.8); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cmp-bar-in { animation: cmp-bar-in 0.42s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .cmp-thumb-in { animation: cmp-thumb-in 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .cmp-check-pop { animation: cmp-check-pop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .cmp-count-pop { animation: cmp-count-pop 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
+}
+
+.cmp-count {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
