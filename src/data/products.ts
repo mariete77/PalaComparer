@@ -4041,6 +4041,30 @@ export const PRODUCTS: Product[] = [
     descriptionEn:
       "The Defy Pro V2 is the most powerful frame in Wilson's Defy family and the shared weapon of Javi Garrido and Javi Leal: a 370 g diamond with a high balance of around 265 mm, built to finish points. It swaps the V1's Power Foam for the new high-density COILCORE core, which returns more energy with less effort and gives a compact, explosive feel across the whole hitting plane; on top, a 15K carbon face with I-Beam reinforcement and C2 tubular construction so the frame refuses to twist when you really go through the ball. The Aeroexact geometry speeds up the swing, the Spin² texture is denser toward the top to load smashes with spin, and the Duo Grid hole pattern splits power up top and control down low. An expensive, demanding toy: it asks for a strong arm and a high level, not a beginner's racket.",
   },
+  {
+    id: "adidas-arrow-hit-2027",
+    sport: "padel",
+    brand: "Adidas",
+    model: "Arrow Hit 2027",
+    year: 2027,
+    price: 399.9,
+    image: "/images/rackets/adidas-arrow-hit-2027.svg",
+    level: ["avanzado", "profesional"],
+    style: ["potencia"],
+    padel: {
+      shape: "diamante",
+      weight: "360-375 g",
+      balance: "alto",
+      core: "EVA Soft Performance",
+      faces: "Carbono ASC Signature",
+      surface: "rugosa",
+      hardness: "blanda",
+    },
+    description:
+      "La Arrow Hit 2027 estrena la nueva familia de ataque de adidas y lo hace con un diamante de 360-375 g y balance alto que pide remate. Sus caras ASC Signature Carbon tejen el propio logo de la marca sobre el plano de golpeo: rigidez de carbono con una respuesta algo más estable que el resto de la gama, montada sobre marco de fibra de carbono con Muscle Power System y raíl Power Groove para que el marco no ceda cuando le pegas de verdad. El Intelligent Balance System mueve dos raíles de 9 g de la cabeza al puño, así que puedes cargarla de inercia para atacar o dejarla más manejable sin cambiar de molde; el núcleo EVA Soft Performance perdona el brazo, la superficie Spin Blade Decal rasca efectos y el chip NFC verifica la autenticidad. Pala cara y exigente, para nivel avanzado y profesional.",
+    descriptionEn:
+      "The Arrow Hit 2027 launches adidas' new attacking family with a 360-375 g diamond and a high balance that asks you to finish points. Its ASC Signature Carbon faces weave the brand's own logo across the hitting surface — carbon stiffness with a slightly more stable response than the rest of the range — mounted on a carbon-fibre frame with the Muscle Power System and a Power Groove rail so the hoop refuses to fold when you really go through the ball. The Intelligent Balance System slides two 9 g rails from head to handle, letting you load it with inertia for attack or make it more manageable without changing the mould; an EVA Soft Performance core spares your arm, the Spin Blade Decal surface bites into the ball for spin and an NFC chip verifies authenticity. An expensive, demanding frame for advanced and professional players.",
+  },
 ];
 
 export function getProduct(id: string) {

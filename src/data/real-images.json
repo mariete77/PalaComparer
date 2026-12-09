@@ -292,7 +292,7 @@
     "wilson-bela-v3-2026": {
       "src": "/images/rackets/real/wilson-bela-v3-2026.png",
       "credit": "© Wilson Sporting Goods",
-      "source": "https://www.wilson.com/es-es/product/bela-v3-padel-wr18650",
+      "source": "https://padelproshop.com/products/pala-wilson-be-la-v3",
       "licence": "pendiente"
     },
     "wilson-endure-pro-v1-2026": {
@@ -968,6 +968,12 @@
       "src": "/images/rackets/real/wilson-defy-pro-v2-2027.png",
       "credit": "© Wilson / PadelPROShop",
       "source": "https://padelproshop.com/products/pala-wilson-defy-pro-v2-go-2-2027",
+      "licence": "pendiente"
+    },
+    "adidas-arrow-hit-2027": {
+      "src": "/images/rackets/real/adidas-arrow-hit-2027.png",
+      "credit": "© adidas / PadelPROShop",
+      "source": "https://padelproshop.com/products/pala-adidas-arrow-hit-2027",
       "licence": "pendiente"
     }
   }
