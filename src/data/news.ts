@@ -144,6 +144,7 @@ import { metadata as mexicoMajorJofreEsbriFinal } from "@/content/noticias/mexic
 import { metadata as davisCupFinalItalia } from "@/content/noticias/davis-cup-2026-final-italia-espana-dobles.mdx";
 import { metadata as mexicoMajorFinalesPleno } from "@/content/noticias/mexico-major-2026-finales-pleno-majors-josemaria-bea.mdx";
 import { metadata as finalsCuadros } from "@/content/noticias/premier-padel-finals-2026-cuadros-cuartos.mdx";
+import { metadata as finalsGuiaSesiones } from "@/content/noticias/premier-padel-finals-2026-guia-sesiones-horarios.mdx";
 import { metadata as rccPadelLebron } from "@/content/noticias/rcc-padel-league-lebron-augsburger-150000-euros.mdx";
 
 /**
@@ -164,6 +165,21 @@ const EN_META: Record<string, { title: string; excerpt: string; tags: string[] }
       "Yekaterinburg",
       "Premier Padel",
       "FIP",
+    ],
+  },
+  "premier-padel-finals-2026-guia-sesiones-horarios": {
+    title:
+      "The Finals, session by session: Spanish times, where to watch and the match to catch each day",
+    excerpt:
+      "Seven sessions across four days at the Palau Sant Jordi, with the quarter-finals split between Thursday and Friday. The times, the eight ties ordered by session, the 1,500 points and €600,000 at stake, and one match to circle in each slot.",
+    tags: [
+      "Premier Padel Finals",
+      "Barcelona",
+      "Schedule",
+      "Red Bull TV",
+      "Coello",
+      "Tapia",
+      "Salazar",
     ],
   },
   "premier-padel-finals-2026-cuadros-cuartos": {
@@ -1009,6 +1025,7 @@ export const ARTICLES: Article[] = [
   localize({ slug: "davis-cup-2026-final-italia-espana-dobles", ...davisCupFinalItalia }),
   localize({ slug: "mexico-major-2026-finales-pleno-majors-josemaria-bea", ...mexicoMajorFinalesPleno }),
   localize({ slug: "premier-padel-finals-2026-cuadros-cuartos", ...finalsCuadros }),
+  localize({ slug: "premier-padel-finals-2026-guia-sesiones-horarios", ...finalsGuiaSesiones }),
   localize({ slug: "rcc-padel-league-lebron-augsburger-150000-euros", ...rccPadelLebron }),
 ].sort((a, b) => b.date.localeCompare(a.date));
 

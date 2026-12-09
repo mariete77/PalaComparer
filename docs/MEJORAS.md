@@ -52,6 +52,46 @@
 
 ### 📰 Actualidad (contenido original y actual)
 
+Hechos verificados a 2026-12-09 (para la noche del 9 → 10 dic): las **Premier Padel Finals arrancan el
+jueves 10** en el Palau Sant Jordi (10-13 dic, tercera edición seguida). **Horarios de sesión (CET)**:
+jue 10 a las 13:00 y 17:00 (cuartos, dos partidos por turno), vie 11 a las 13:00 y 17:00 (cuartos),
+sáb 12 a las 11:00 (las cuatro semifinales), dom 13 a las 11:00 el tercer puesto y a las 13:00 las
+finales (Red Bull / FIP). **Cuartos con turno** (cuadro oficial FIP del 3-dic, vía scud.life):
+masculino — Coello/Tapia (1)-Paquito/Di Nenno (6) jue 17:00; Stupaczuk/Sanz (4)-Guerrero/Yanguas (5)
+jue 13:00; Lebrón/Augsburger (3)-Arce/Tello (8) vie 13:00; Galán/Chingotto (2)-Alfonso/Libaak (7) vie
+17:00. Femenino — Josemaría/Bea (1)-Alonso/Guinart (7) jue 13:00; Triay/Salazar (4)-Araújo/Ortega (5)
+jue 17:00; Fernández/Calvo (3)-Osoro/Virseda (8) vie 17:00; Ari/Ustero (2)-Icardo/Jensen (6) vie
+13:00. **Puntos FIP**: 1.500 / 900 / 600 / 400 / 270 (el tercero suma 200 más que el cuarto). **Bolsa**:
+600.000 € confirmados por la FIP (300.000 por cuadro, igual que 2025); reparto de 2025 por jugador:
+campeón 52.500 €, finalista 30.000, semifinalista 13.500. **TV**: Red Bull TV gratis desde cuartos en
+244 países; socio en España, Movistar Plus+ (web oficial de Premier Padel). **Datos**: Coello/Tapia
+18.820 puntos de Race, 14 títulos de 19 finales y los cuatro Majors; Galán 11.980 y sin competir desde
+el Milano P1; Paquito 4.522 y Di Nenno 4.295. Nadie ha ganado dos veces las Finals (2024 Nieto/Sanz,
+2025 Coello/Tapia). **Pendiente para la noche del 10 → 11**: resultados de los cuatro cuartos del
+jueves (Coello/Tapia-Paquito/Di Nenno y Triay/Salazar-Araújo/Ortega en el turno de 17:00) — crónica
+con marcadores verificados en premierpadel.com / padelscore / puntazospadel, nunca de memoria.
+
+- [x] **Actualidad Premier Padel Finals — guía turno a turno: horarios en España, dónde verlas y el
+  partido de cada sesión (2026-12-09)**: artículo ES+EN
+  `premier-padel-finals-2026-guia-sesiones-horarios` (kind novedad, 6 min, 6 relatedProducts:
+  nox-at10-genius-18k-2026, head-coello-pro-2026, adidas-metalbone-2026, bullpadel-elite-02-2027,
+  bullpadel-flow-2027, bullpadel-pearl-2027). Ángulo propio y distinto de las dos piezas previas de
+  Barcelona (23-nov: presentación y récord de asistencia; 5-dic: cuadros y palas de los clasificados):
+  **la guía de consumo del torneo** — las siete sesiones con hora peninsular, los ocho cuartos
+  ordenados por turno, un partido señalado en cada sesión, la tabla de puntos FIP con el tercer
+  puesto, la bolsa de 600.000 € con el reparto de 2025 como referencia, dónde verlo (Red Bull TV
+  gratis + Movistar Plus+) y las seis palas de los favoritos. Verificación: `npm run build` OK,
+  /es y /en a 200, 1 H1 + 6 H2 de contenido, 4 tablas de 342 px, `scrollWidth = clientWidth` a 390 px
+  en ES y EN, 0 componentes en crudo, 0 dobles prefijos, 12 enlaces a `/producto/` por locale,
+  6/6 fotos de producto sirviendo 200 con content-type de imagen, artículo primero en `/es/noticias`.
+  Screenshot `docs/screenshots/2026-12-09-finals-guia-sesiones.png` (1280×900, 1.783 colores únicos,
+  154 KB, texto oscuro sobre fondo claro y píxeles oscuros en todas las bandas). Fuentes: padelfip.com
+  (nota oficial del 2-dic: horarios, 1.500 puntos, 244 países, Red Bull TV), redbull.com (preview
+  7-dic: sesiones con hora, star point, 15.200 espectadores, 14 títulos de 19 finales), scud.life
+  (cuadro oficial con día y turno de cada cuarto, entradas), padelspeak (tabla FIP 1500/900/600/400/270
+  y puntos de Race), sport.es 8-dic (bolsa 600.000 € y reparto de 2025), premierpadel.com/wheretowatch
+  (Movistar Plus+ como socio en España).
+
 Hechos verificados a 2026-12-05 (para la noche del 4 → 5 dic): **sorteo de las Premier Padel Finals**
 (Barcelona, Palau Sant Jordi, 10-13 dic; arranca en cuartos, 8 parejas por cuadro; campeones 1.500
 puntos FIP; Major 2.000, P1 1.000). **Cuadros publicados** (FIP/Premier Padel, crónicas de Padel
