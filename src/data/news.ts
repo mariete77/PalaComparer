@@ -146,6 +146,7 @@ import { metadata as mexicoMajorFinalesPleno } from "@/content/noticias/mexico-m
 import { metadata as finalsCuadros } from "@/content/noticias/premier-padel-finals-2026-cuadros-cuartos.mdx";
 import { metadata as finalsGuiaSesiones } from "@/content/noticias/premier-padel-finals-2026-guia-sesiones-horarios.mdx";
 import { metadata as rccPadelLebron } from "@/content/noticias/rcc-padel-league-lebron-augsburger-150000-euros.mdx";
+import { metadata as finalsDespedidas } from "@/content/noticias/finals-barcelona-2026-despedidas-brea-tello-arce.mdx";
 
 /**
  * Traducciones EN de los metadatos de cada artículo. Las ES vienen del propio
@@ -153,6 +154,21 @@ import { metadata as rccPadelLebron } from "@/content/noticias/rcc-padel-league-
  * original y centralizar el trabajo de traducción.
  */
 const EN_META: Record<string, { title: string; excerpt: string; tags: string[] }> = {
+  "finals-barcelona-2026-despedidas-brea-tello-arce": {
+    title:
+      "The Finals of goodbyes: Brea goes under the knife and Tello and Arce play together one last time",
+    excerpt:
+      "World number one Delfi Brea confirms surgery on her right ankle after returning from the Mexico Major, while Maxi Arce announces the Finals will be his last tournament with Juan Tello. Two cycles closing at the Palau, with Salazar retiring on Sunday.",
+    tags: [
+      "Premier Padel Finals",
+      "Barcelona",
+      "Delfi Brea",
+      "Tello",
+      "Arce",
+      "Salazar",
+      "Bullpadel",
+    ],
+  },
   "rcc-padel-league-lebron-augsburger-150000-euros": {
     title:
       "Lebrón and Augsburger take €150,000 and two Porsches in the Russian league the FIP does not recognise",
@@ -1027,6 +1043,7 @@ export const ARTICLES: Article[] = [
   localize({ slug: "premier-padel-finals-2026-cuadros-cuartos", ...finalsCuadros }),
   localize({ slug: "premier-padel-finals-2026-guia-sesiones-horarios", ...finalsGuiaSesiones }),
   localize({ slug: "rcc-padel-league-lebron-augsburger-150000-euros", ...rccPadelLebron }),
+  localize({ slug: "finals-barcelona-2026-despedidas-brea-tello-arce", ...finalsDespedidas }),
 ].sort((a, b) => b.date.localeCompare(a.date));
 
 export function getArticle(slug: string): Article | undefined {

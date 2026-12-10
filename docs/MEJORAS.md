@@ -52,6 +52,40 @@
 
 ### 📰 Actualidad (contenido original y actual)
 
+Hechos verificados a 2026-12-10 (para la noche del 10 → 11 dic): **Delfi Brea pasó por quirófano**.
+La nº1 del mundo confirmó en sus redes la operación de su **tobillo derecho**, decidida con su equipo
+médico al volver del México Major de Acapulco, tras meses de lesiones «cíclicas y crónicas», dolor,
+consultas, infiltraciones y desgaste mental; frase suya: «El dolor, a días, era demasiado» (Padel
+Addict, 9-dic, citando sus redes). Con Triay cerró 2026 como **número uno por segundo año consecutivo**
+y con **siete títulos** (redbull.com). **Maxi Arce confirmó la separación de Juan Tello**: «El Máster
+Final será nuestro último torneo juntos», con agradecimiento público a Tello (Padel Addict, 9-dic).
+Su mejor resultado de 2026 juntos: **final del Major de Kuwait**, perdida ante Coello y Tapia, tras
+sus primeras semifinales de la temporada. Escenario 2027 **sin anuncio oficial**: Arce apunta a Javi
+Leal y Tello a Fran Guerrero — no darlo por hecho. **Pendiente para la noche del 11 → 12**: resultados
+de los cuatro cuartos del jueves (13:00 Stupaczuk/Sanz-Yanguas/Guerrero y Josemaría/Bea-Alonso/Guinart;
+17:00 Coello/Tapia-Paquito/Di Nenno y Triay/Salazar-Araújo/Ortega), con marcadores verificados en
+premierpadel.com / padelscore / puntazospadel.
+
+- [x] **Actualidad Premier Padel Finals — las despedidas: Brea pasa por quirófano y Tello y Arce se
+  separan (2026-12-10)**: artículo ES+EN `finals-barcelona-2026-despedidas-brea-tello-arce` (kind
+  novedad, 5 min, 4 relatedProducts: bullpadel-vertex-05-woman-2026, bullpadel-vertex-05-2027,
+  bullpadel-flow-2027, bullpadel-elite-02-2027). Ángulo propio y distinto de las tres piezas previas
+  de Barcelona (23-nov presentación/récord; 5-dic cuadros/palas; 9-dic guía de sesiones): **las tres
+  despedidas de la semana** — la operación de Brea y lo que movió en el cuadro (entra Osoro, vuelve
+  Triazar), el último torneo de Tello y Arce con su cuarto de final del viernes ante Lebrón/Augsburger
+  y la retirada de Salazar el jueves — más una sección de material con las **cuatro palas de las
+  protagonistas** (Vertex 05 Woman 350-360 g, Vertex 05 2027 365-375 g, Flow 2027, Elite 02 2027), las
+  cuatro Bullpadel, y la mención honesta de que Arce sigue sin ficha en el catálogo. Verificación:
+  `npm run build` OK, `check:translations` OK (169 productos), /es y /en a 200, 1 H1 + 5 H2 de
+  contenido, 8 enlaces a `/producto/` por locale, 1 tabla a 342 px, `scrollWidth = clientWidth` a 390
+  px en ES y EN, /es/jugadores/delfi-brea a 200, artículo primero en `/es/noticias`. Screenshot
+  `docs/screenshots/2026-12-10-finals-despedidas.png` (1440×1000, 518 colores en muestra 80×60, 177 KB,
+  fondo claro rgb(242,244,247) y titular legible). Fuentes: padeladdict 9-dic (operación de Brea y
+  separación de Tello/Arce), redbull.com preview 7-dic (siete títulos de Triay/Brea, número uno),
+  premierpadel.com (fechas y sede). Ojo: **no repetir** la frase del artículo del 5-dic sobre las «dos
+  Finals ganadas por Salazar en el Palau» sin re-verificar — el palmarés de las Finals Premier Padel
+  (2024 Josemaría/Ari, 2025 Bea/Claudia) no lo respalda.
+
 Hechos verificados a 2026-12-09 (para la noche del 9 → 10 dic): las **Premier Padel Finals arrancan el
 jueves 10** en el Palau Sant Jordi (10-13 dic, tercera edición seguida). **Horarios de sesión (CET)**:
 jue 10 a las 13:00 y 17:00 (cuartos, dos partidos por turno), vie 11 a las 13:00 y 17:00 (cuartos),
