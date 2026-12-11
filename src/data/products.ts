@@ -4065,6 +4065,31 @@ export const PRODUCTS: Product[] = [
     descriptionEn:
       "The Arrow Hit 2027 launches adidas' new attacking family with a 360-375 g diamond and a high balance that asks you to finish points. Its ASC Signature Carbon faces weave the brand's own logo across the hitting surface — carbon stiffness with a slightly more stable response than the rest of the range — mounted on a carbon-fibre frame with the Muscle Power System and a Power Groove rail so the hoop refuses to fold when you really go through the ball. The Intelligent Balance System slides two 9 g rails from head to handle, letting you load it with inertia for attack or make it more manageable without changing the mould; an EVA Soft Performance core spares your arm, the Spin Blade Decal surface bites into the ball for spin and an NFC chip verifies authenticity. An expensive, demanding frame for advanced and professional players.",
   },
+  {
+    id: "head-speed-pro-x-2027-fran-guerrero",
+    sport: "padel",
+    brand: "Head",
+    model: "Speed Pro X 2027",
+    year: 2027,
+    price: 287.9,
+    image: "/images/rackets/head-speed-pro-x-2027-fran-guerrero.svg",
+    level: ["avanzado", "profesional"],
+    style: ["potencia", "polivalente"],
+    player: "Fran Guerrero",
+    padel: {
+      shape: "lagrima",
+      weight: "365 g",
+      balance: "medio",
+      core: "Power Foam",
+      faces: "Carbono 12K",
+      surface: "rugosa",
+      hardness: "media",
+    },
+    description:
+      "La Speed Pro X 2027 es la pala de Fran Guerrero y la más pesada de la serie Speed: 365 g en forma de lágrima con balance de 263 mm, el punto exacto para pegar de derecha sin perder la defensa. Monta caras de carbono 12K —tejido más cerrado, más rígido y con mejor transferencia— sobre núcleo Power Foam, la goma más reactiva de HEAD, y añade marco tubeless para llevar la goma hasta el borde y agrandar el punto dulce. Auxetic 2.0, superficie Spin Surface rugosa y puente Aero Shaft rematan una pala de torneo pensada para el x3 y el remate, pero con mango alargado que sube el punto dulce y evita que se te vaya de las manos en bloqueo.",
+    descriptionEn:
+      "The Speed Pro X 2027 is Fran Guerrero's racket and the heaviest in the Speed line: 365 g in a teardrop shape with a 263 mm balance — the sweet spot for hitting through the ball without giving up defence. It pairs 12K carbon faces (a tighter weave for more stiffness and better energy transfer) with a Power Foam core, HEAD's most reactive foam, plus a tubeless frame that pushes the foam to the rim and widens the sweet spot. Auxetic 2.0, a rough Spin Surface and the Aero Shaft bridge round out a tournament frame built for the x3 and the smash, while the extended handle raises the sweet spot and keeps it stable when you block.",
+  },
 ];
 
 export function getProduct(id: string) {
