@@ -147,6 +147,7 @@ import { metadata as finalsCuadros } from "@/content/noticias/premier-padel-fina
 import { metadata as finalsGuiaSesiones } from "@/content/noticias/premier-padel-finals-2026-guia-sesiones-horarios.mdx";
 import { metadata as rccPadelLebron } from "@/content/noticias/rcc-padel-league-lebron-augsburger-150000-euros.mdx";
 import { metadata as finalsDespedidas } from "@/content/noticias/finals-barcelona-2026-despedidas-brea-tello-arce.mdx";
+import { metadata as triayAquiles } from "@/content/noticias/triay-rotura-tendon-aquiles-finals-barcelona-2026.mdx";
 
 /**
  * Traducciones EN de los metadatos de cada artículo. Las ES vienen del propio
@@ -154,6 +155,21 @@ import { metadata as finalsDespedidas } from "@/content/noticias/finals-barcelon
  * original y centralizar el trabajo de traducción.
  */
 const EN_META: Record<string, { title: string; excerpt: string; tags: string[] }> = {
+  "triay-rotura-tendon-aquiles-finals-barcelona-2026": {
+    title:
+      "Triay ruptures her Achilles: both world number ones go under the knife and 2027 starts without a date",
+    excerpt:
+      "Scans confirm a rupture of Gemma Triay's right Achilles tendon after she went down at 3-2 against Araújo and Ortega in Salazar's final match. Brea has already had ankle surgery: the pair that finished 2026 as world number one starts the year in hospital.",
+    tags: [
+      "Premier Padel Finals",
+      "Barcelona",
+      "Gemma Triay",
+      "Alejandra Salazar",
+      "Injuries",
+      "Bullpadel",
+      "Siux",
+    ],
+  },
   "finals-barcelona-2026-despedidas-brea-tello-arce": {
     title:
       "The Finals of goodbyes: Brea goes under the knife and Tello and Arce play together one last time",
@@ -1044,6 +1060,7 @@ export const ARTICLES: Article[] = [
   localize({ slug: "premier-padel-finals-2026-guia-sesiones-horarios", ...finalsGuiaSesiones }),
   localize({ slug: "rcc-padel-league-lebron-augsburger-150000-euros", ...rccPadelLebron }),
   localize({ slug: "finals-barcelona-2026-despedidas-brea-tello-arce", ...finalsDespedidas }),
+  localize({ slug: "triay-rotura-tendon-aquiles-finals-barcelona-2026", ...triayAquiles }),
 ].sort((a, b) => b.date.localeCompare(a.date));
 
 export function getArticle(slug: string): Article | undefined {

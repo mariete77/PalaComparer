@@ -59,12 +59,45 @@ consultas, infiltraciones y desgaste mental; frase suya: «El dolor, a días, er
 Addict, 9-dic, citando sus redes). Con Triay cerró 2026 como **número uno por segundo año consecutivo**
 y con **siete títulos** (redbull.com). **Maxi Arce confirmó la separación de Juan Tello**: «El Máster
 Final será nuestro último torneo juntos», con agradecimiento público a Tello (Padel Addict, 9-dic).
-Su mejor resultado de 2026 juntos: **final del Major de Kuwait**, perdida ante Coello y Tapia, tras
+su mejor resultado de 2026 juntos: **final del Major de Kuwait**, perdida ante Coello y Tapia, tras
 sus primeras semifinales de la temporada. Escenario 2027 **sin anuncio oficial**: Arce apunta a Javi
-Leal y Tello a Fran Guerrero — no darlo por hecho. **Pendiente para la noche del 11 → 12**: resultados
-de los cuatro cuartos del jueves (13:00 Stupaczuk/Sanz-Yanguas/Guerrero y Josemaría/Bea-Alonso/Guinart;
-17:00 Coello/Tapia-Paquito/Di Nenno y Triay/Salazar-Araújo/Ortega), con marcadores verificados en
-premierpadel.com / padelscore / puntazospadel.
+Leal y Tello a Fran Guerrero — no darlo por hecho. **Resultados del jueves 10, verificados**: Coello/
+Tapia 6-1, 6-2 a Paquito/Di Nenno en 64 min; Stupaczuk/Sanz 6-2, 6-4 a Yanguas/Guerrero (1h48);
+Josemaría/Bea remontaron a Alonso/Guinart (6-0 y 6-2 tras ceder el primer set); Triay/Salazar se
+retiraron con 3-2 y **Triay, rotura del tendón de Aquiles derecho** (ver noche del 11 → 12).
+
+Hechos verificados a 2026-12-11 (para la noche del 11 → 12): **Gemma Triay rompió el tendón de Aquiles
+de la pierna derecha** en el partido de cuartos del jueves ante Araújo/Ortega, con **3-2** en el primer
+set y ~25 minutos jugados, al fallar el apoyo en una bandeja. Salió ayudada, volvió **con muletas** al
+homenaje de Salazar. Las pruebas (ecografía + resonancia) confirman la rotura —adelantado por
+@veintediezpadel y publicado por Padel Addict el 11-dic—; **operación en los próximos días y sin plazo
+oficial de recuperación**. Con Brea ya operada del tobillo derecho (9-dic), **las dos integrantes de la
+pareja número uno pasan por quirófano con días de diferencia**. Semifinales ya fijadas para el sábado
+12: Josemaría/Bea – Ortega/Araújo (F) y Coello/Tapia – Stupaczuk/Sanz (M). Cuartos del viernes 11:
+13:00 Icardo/Jensen – Sánchez/Ustero y Lebrón/Augsburger – Arce/Tello; 17:00 Calvo/Fernández –
+Osoro/Virseda y Alfonso/Libaak – Galán/Chingotto (vuelta de Galán tras la lesión de mano).
+**Pendiente para la noche del 12 → 13**: resultados de los cuatro cuartos del viernes y de las
+semifinales del sábado, con marcadores verificados (premierpadel.com / analistaspadel / sport.es).
+**No publicar rumores de parejas 2027** (hay piezas de «nuevas parejas» circulando): sin anuncio
+oficial, no entra.
+
+- [x] **Actualidad Premier Padel Finals — Triay rompe el Aquiles: las dos número uno, al quirófano
+  (2026-12-11)**: artículo ES+EN `triay-rotura-tendon-aquiles-finals-barcelona-2026` (kind novedad,
+  5 min, 4 relatedProducts: bullpadel-elite-02-2027, bullpadel-flow-2027, siux-valkiria-pro-2027,
+  adidas-crossit-light-2026). Ángulo propio y distinto de las cuatro piezas previas de Barcelona
+  (23-nov presentación/récord; 5-dic cuadros/palas; 9-dic guía de sesiones; 10-dic despedidas): el
+  **parte médico confirmado** y lo que significa —cómo se rompió (3-2, bandeja, muletas en el homenaje
+  de Salazar), las dos número uno operadas en la misma semana, los resultados verificados del jueves,
+  las dos semifinales ya fijadas, los cuatro cuartos del viernes y una tabla de las seis palas de los
+  que siguen. Verificación: `npm run build` OK; /es y /en a 200; 1 H1 + 6 H2 de contenido; 3 tablas de
+  342 px; `scrollWidth = clientWidth` a 390 px en ES y EN; 8 enlaces a `/producto/` (4 únicos) por
+  locale; 4/4 fotos de producto con 200 + image/png; sin componentes en crudo; /en sin fugas de texto
+  ES; artículo primero en `/es/noticias`. Screenshot `docs/screenshots/2026-12-11-triay-aquiles.png`
+  (1440×1000, 516 colores en muestra 80×60, 186 KB, fondo rgb(242,244,247)). Fuentes: Padel Addict
+  11-dic (diagnóstico y crónica), Analistas Padel 10-dic 21:39 (marcadores y semifinales), Sport
+  10-dic 21:37 (6-1/6-2 de Coello-Tapia en 64 min; 6-2/6-4 de Stupa-Sanz), Actu Padel 10-dic (horarios
+  y bajas). Ojo: **no citar el marcador exacto del primer set de Josemaría/Bea** — Actu Padel publica
+  «3-6» y Analistas «6-7» (desempate); en el artículo se cuenta solo la remontada con 6-0 y 6-2.
 
 - [x] **Actualidad Premier Padel Finals — las despedidas: Brea pasa por quirófano y Tello y Arce se
   separan (2026-12-10)**: artículo ES+EN `finals-barcelona-2026-despedidas-brea-tello-arce` (kind
