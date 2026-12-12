@@ -76,10 +76,36 @@ pareja número uno pasan por quirófano con días de diferencia**. Semifinales y
 12: Josemaría/Bea – Ortega/Araújo (F) y Coello/Tapia – Stupaczuk/Sanz (M). Cuartos del viernes 11:
 13:00 Icardo/Jensen – Sánchez/Ustero y Lebrón/Augsburger – Arce/Tello; 17:00 Calvo/Fernández –
 Osoro/Virseda y Alfonso/Libaak – Galán/Chingotto (vuelta de Galán tras la lesión de mano).
-**Pendiente para la noche del 12 → 13**: resultados de los cuatro cuartos del viernes y de las
-semifinales del sábado, con marcadores verificados (premierpadel.com / analistaspadel / sport.es).
+**Hecho en la noche del 12 → 13**: resultados verificados de los cuatro cuartos del viernes (Lebrón/
+Augsburger 6-4 7-6 a Arce/Tello en 1h39; Galán/Chingotto 6-0 6-2 a Alfonso/Libaak en 1h01; Icardo/
+Jensen 6-4 3-6 6-4 a Ari Sánchez/Ustero en 2h27; Calvo/Fernández 6-1 6-0 a Osoro/Virseda en 1h08) y
+previa de las cuatro semifinales con el orden de juego oficial → `premier-padel-finals-2026-semifinales-sabado`.
+**Pendiente para la noche del 13 → 14**: marcadores de las semifinales del sábado y de las finales del
+domingo, y si se bate el récord de 16.920 espectadores.
 **No publicar rumores de parejas 2027** (hay piezas de «nuevas parejas» circulando): sin anuncio
 oficial, no entra.
+
+- [x] **Actualidad Premier Padel Finals — semifinales del sábado: el 12-1 de Calvo/Fernández, la vuelta
+  de Galán y siete marcas en pista (2026-12-12)**: artículo ES+EN
+  `premier-padel-finals-2026-semifinales-sabado` (kind novedad, 6 min, 8 relatedProducts: head-coello-pro-2026,
+  nox-at10-genius-18k-2026, siux-electra-pro-it-26-2026, drop-shot-axion-attack-2-0-2026,
+  babolat-viper-3-1-2027-juan-lebron, siux-fenix-pro-black-2027, adidas-metalbone-2026,
+  bullpadel-neuron-02-edge-2027). Ángulo propio y distinto de las cinco piezas previas de Barcelona
+  (23-nov presentación/récord; 5-dic cuadros/palas; 9-dic guía; 10-dic despedidas; 11-dic Aquiles de
+  Triay): **la jornada de semifinales contada por el desgaste y el material** — los ocho cuartos con
+  marcador y minutos (64 / 1h48 / 1h39 / 1h01 y 2h27 / 1h08 / 「casi dos horas」 / 5 juegos), el 12-1 de
+  Calvo y Fernández frente al 147-68 de minutos con Icardo/Jensen, los dos sets sin ceder de Coello/Tapia
+  (12-3) y Galán/Chingotto (12-2), la vuelta de Galán a los dos meses con 6-0 6-2 en 61 min y racha de
+  siete puntos, y una tabla con las ocho palas de los semifinalistas (**siete marcas**: Head, Nox, Siux
+  ×2, Drop Shot, Babolat, Adidas, Bullpadel; **tres ya con colección 2027**). Verificación: `npm run build`
+  OK, `check:translations` OK (170 productos), /es y /en a 200, 1 H1 + 5 H2 de contenido, 4 tablas
+  (342 px, todas scrollWidth = clientWidth), `scrollWidth = clientWidth` a 390 px en ES y EN, 27 enlaces
+  a `/producto/`, 15/15 imágenes con naturalWidth > 0 tras scroll completo, artículo primero en
+  `/es/noticias`. Screenshot `docs/screenshots/2026-12-12-semifinales-finals.png` (1440×2600 → 1080 px,
+  614 KB). Fuentes: **orden de juego oficial FIP del sábado 12** (PDF, publicado 11-dic 21:00), AS
+  11-dic 18:07 (marcadores del viernes, 61 min de Galán, 2h27 de Icardo/Jensen, 1h08 de Calvo/Fernández,
+  16.920 → 17.000 espectadores), VibrandoPadel 11-dic (remontada de Josemaría/Bea, entrenamiento del
+  miércoles con Salazar/Triay, 64 min de Coello/Tapia vía nota del 10-dic).
 
 - [x] **Actualidad Premier Padel Finals — Triay rompe el Aquiles: las dos número uno, al quirófano
   (2026-12-11)**: artículo ES+EN `triay-rotura-tendon-aquiles-finals-barcelona-2026` (kind novedad,

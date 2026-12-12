@@ -148,6 +148,7 @@ import { metadata as finalsGuiaSesiones } from "@/content/noticias/premier-padel
 import { metadata as rccPadelLebron } from "@/content/noticias/rcc-padel-league-lebron-augsburger-150000-euros.mdx";
 import { metadata as finalsDespedidas } from "@/content/noticias/finals-barcelona-2026-despedidas-brea-tello-arce.mdx";
 import { metadata as triayAquiles } from "@/content/noticias/triay-rotura-tendon-aquiles-finals-barcelona-2026.mdx";
+import { metadata as finalsSemifinales } from "@/content/noticias/premier-padel-finals-2026-semifinales-sabado.mdx";
 
 /**
  * Traducciones EN de los metadatos de cada artículo. Las ES vienen del propio
@@ -155,6 +156,24 @@ import { metadata as triayAquiles } from "@/content/noticias/triay-rotura-tendon
  * original y centralizar el trabajo de traducción.
  */
 const EN_META: Record<string, { title: string; excerpt: string; tags: string[] }> = {
+  "premier-padel-finals-2026-semifinales-sabado": {
+    title:
+      "Finals semi-finals: a 12-1, Galán's comeback and seven brands on court",
+    excerpt:
+      "Four semi-finals this Saturday at the Palau Sant Jordi. Calvo and Fernández arrive off a 12-1 in the quarters, Coello and Tapia have not dropped a set, Galán is back after two months with a 6-0 6-2 in 61 minutes, and the men's draw puts seven different brands on court.",
+    tags: [
+      "Premier Padel Finals",
+      "Barcelona",
+      "Semi-finals",
+      "Palau Sant Jordi",
+      "Coello",
+      "Tapia",
+      "Galán",
+      "Lebrón",
+      "Calvo",
+      "Icardo",
+    ],
+  },
   "triay-rotura-tendon-aquiles-finals-barcelona-2026": {
     title:
       "Triay ruptures her Achilles: both world number ones go under the knife and 2027 starts without a date",
@@ -1061,6 +1080,7 @@ export const ARTICLES: Article[] = [
   localize({ slug: "rcc-padel-league-lebron-augsburger-150000-euros", ...rccPadelLebron }),
   localize({ slug: "finals-barcelona-2026-despedidas-brea-tello-arce", ...finalsDespedidas }),
   localize({ slug: "triay-rotura-tendon-aquiles-finals-barcelona-2026", ...triayAquiles }),
+  localize({ slug: "premier-padel-finals-2026-semifinales-sabado", ...finalsSemifinales }),
 ].sort((a, b) => b.date.localeCompare(a.date));
 
 export function getArticle(slug: string): Article | undefined {
