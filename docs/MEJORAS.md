@@ -80,10 +80,38 @@ Osoro/Virseda y Alfonso/Libaak – Galán/Chingotto (vuelta de Galán tras la le
 Augsburger 6-4 7-6 a Arce/Tello en 1h39; Galán/Chingotto 6-0 6-2 a Alfonso/Libaak en 1h01; Icardo/
 Jensen 6-4 3-6 6-4 a Ari Sánchez/Ustero en 2h27; Calvo/Fernández 6-1 6-0 a Osoro/Virseda en 1h08) y
 previa de las cuatro semifinales con el orden de juego oficial → `premier-padel-finals-2026-semifinales-sabado`.
-**Pendiente para la noche del 13 → 14**: marcadores de las semifinales del sábado y de las finales del
-domingo, y si se bate el récord de 16.920 espectadores.
+**Pendiente para la noche del 14 (01:00 UTC)**: campeones de las dos finales del domingo 13 (Perlamita –
+Calvo/Fernández, 16:15; Coello/Tapia – Lebrón/Augsburger, después) y si Coello/Tapia cierran con 15 títulos.
 **No publicar rumores de parejas 2027** (hay piezas de «nuevas parejas» circulando): sin anuncio
 oficial, no entra.
+
+- [x] **Actualidad Premier Padel Finals — la jornada de las finales: récord de 17.448, tres bolas de
+  partido y las ocho palas (2026-12-13)**: artículo ES+EN
+  `premier-padel-finals-2026-final-domingo-record-17448` (kind novedad, 6 min, 8 relatedProducts:
+  head-coello-pro-2026, nox-at10-genius-18k-2026, babolat-viper-3-1-2027-juan-lebron,
+  siux-fenix-pro-black-2027, head-extreme-motion-2026, bullpadel-pearl-2027, babolat-air-viper-2026,
+  bullpadel-wonder-2027). Ángulo propio y distinto de las seis piezas previas de Barcelona (23-nov
+  presentación/récord; 5-dic cuadros; 9-dic guía; 10-dic despedidas; 11-dic Aquiles de Triay; 12-dic
+  previa de semifinales): **el cierre del torneo contado desde el material de los ocho finalistas** —
+  resultados verificados de las cuatro semifinales (Coello/Tapia 7-5 3-6 7-5 con **tres bolas de partido
+  salvadas**; Lebrón/Augsburger 4-6 6-4 6-2 en 2h18, segunda remontada seguida a los nº2 tras el 0-6 de
+  Milán; Josemaría/Bea 7-5 6-1 en 1h38; Calvo/Fernández 6-3 6-3 en 1h40), el **récord de 17.448
+  espectadores en una jornada** (superaba los 16.920 de Buenos Aires), las dos finales con su contexto
+  (tercera final seguida Perlamita–Calvo/Fernández, 4-4 en el cara a cara 2026, 14.ª final del año y
+  empatadas a 7 títulos con Triay/Brea; Golden Boys–Leburger por 11.ª vez con 9-2 y 15 títulos si ganan)
+  y **cinco marcas y cuatro modelos 2027 entre los ocho finalistas**, con precios reales del catálogo
+  (240 € la Extreme Motion de Josemaría → 389,99 € el AT10 de Tapia). Además se añadió el campo `player`
+  a `head-extreme-motion-2026` (**Paula Josemaría**) y `babolat-air-viper-2026` (**Martina Calvo**): sus
+  páginas `/jugadores/paula-josemaria` y `/jugadores/martina-calvo` ya devuelven 200 (no existían y las
+  dos juegan la final). Palas asignadas con tres seguimientos independientes de material (StudyPadel,
+  Padel Addict, RankingPalas). Verificación: `npm run build` OK (728 páginas), `check:translations` OK
+  (170 productos), /es y /en a 200, 1 H1 + 7 H2 de contenido en los dos idiomas, 3 tablas (720 px en
+  escritorio, **342 px en móvil con scrollWidth = clientWidth** en ES y EN), 22 enlaces a `/producto/`,
+  15/15 imágenes con naturalWidth > 0 tras scroll completo, sin fugas de español en /en. Screenshots
+  `docs/screenshots/2026-12-13-final-domingo-finals.png` (1440×7011 → 1080×1950, 624 KB) y
+  `-movil.png` (540×1168, 276 KB). Fuentes: premierpadel.com (nota del 12-dic con los cuatro marcadores,
+  duraciones, 17.448 y el orden de juego del domingo), MARCA/Mundo Deportivo (7-5 3-6 7-5 y las tres
+  bolas de partido), actu-padel (cara a cara y contexto de las parejas).
 
 - [x] **Actualidad Premier Padel Finals — semifinales del sábado: el 12-1 de Calvo/Fernández, la vuelta
   de Galán y siete marcas en pista (2026-12-12)**: artículo ES+EN

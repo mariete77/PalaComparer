@@ -149,6 +149,7 @@ import { metadata as rccPadelLebron } from "@/content/noticias/rcc-padel-league-
 import { metadata as finalsDespedidas } from "@/content/noticias/finals-barcelona-2026-despedidas-brea-tello-arce.mdx";
 import { metadata as triayAquiles } from "@/content/noticias/triay-rotura-tendon-aquiles-finals-barcelona-2026.mdx";
 import { metadata as finalsSemifinales } from "@/content/noticias/premier-padel-finals-2026-semifinales-sabado.mdx";
+import { metadata as finalsFinalDomingo } from "@/content/noticias/premier-padel-finals-2026-final-domingo-record-17448.mdx";
 
 /**
  * Traducciones EN de los metadatos de cada artículo. Las ES vienen del propio
@@ -156,6 +157,24 @@ import { metadata as finalsSemifinales } from "@/content/noticias/premier-padel-
  * original y centralizar el trabajo de traducción.
  */
 const EN_META: Record<string, { title: string; excerpt: string; tags: string[] }> = {
+  "premier-padel-finals-2026-final-domingo-record-17448": {
+    title:
+      "Barcelona finals: 17,448 fans, three match points and eight rackets",
+    excerpt:
+      "Coello and Tapia saved three match points against Stupaczuk and Sanz, and Lebrón and Augsburger came back again against Galán and Chingotto. This Sunday brings two finals: Perlamita against Calvo and Fernández for the third time in a row, and the Golden Boys against Leburger for the 11th time this year.",
+    tags: [
+      "Premier Padel Finals",
+      "Barcelona",
+      "Final",
+      "Palau Sant Jordi",
+      "Coello",
+      "Tapia",
+      "Lebrón",
+      "Josemaría",
+      "Calvo",
+      "Record",
+    ],
+  },
   "premier-padel-finals-2026-semifinales-sabado": {
     title:
       "Finals semi-finals: a 12-1, Galán's comeback and seven brands on court",
@@ -1081,6 +1100,7 @@ export const ARTICLES: Article[] = [
   localize({ slug: "finals-barcelona-2026-despedidas-brea-tello-arce", ...finalsDespedidas }),
   localize({ slug: "triay-rotura-tendon-aquiles-finals-barcelona-2026", ...triayAquiles }),
   localize({ slug: "premier-padel-finals-2026-semifinales-sabado", ...finalsSemifinales }),
+  localize({ slug: "premier-padel-finals-2026-final-domingo-record-17448", ...finalsFinalDomingo }),
 ].sort((a, b) => b.date.localeCompare(a.date));
 
 export function getArticle(slug: string): Article | undefined {

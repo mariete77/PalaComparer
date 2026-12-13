@@ -1095,6 +1095,7 @@ export const PRODUCTS: Product[] = [
     image: "/images/rackets/babolat-air-viper-2026.svg",
     level: ["avanzado", "profesional"],
     style: ["potencia", "polivalente"],
+    player: "Martina Calvo",
     padel: {
       shape: "hibrida",
       weight: "355-365 g",
@@ -2864,6 +2865,7 @@ export const PRODUCTS: Product[] = [
     image: "/images/rackets/head-extreme-motion-2026.svg",
     level: ["intermedio", "avanzado"],
     style: ["potencia"],
+    player: "Paula Josemaría",
     padel: {
       shape: "diamante",
       weight: "365 g",
