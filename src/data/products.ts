@@ -3970,6 +3970,30 @@ export const PRODUCTS: Product[] = [
       "Oxdog's Ultimate Pro Light 2027 is the Swedish brand's smartest play: a diamond mould with high balance for finishing points, but at just 350 g — a weight you feel on every volley and every exit off the wall in an attacking frame. HES Carbon 8K faces sit on a Medium+ Foam core with a sandy finish, and the DSH double-size hole pattern keeps the response alive on off-centre hits while PowerRibs stiffen the frame. Four Vibradamp inserts under the grip cut vibration, and the RBS system adds a 6 g stainless-steel weight in the butt cap that you can fit or remove to shift the balance to your taste. An attacking racket for intermediate players who want punch without loading up their arm.",
   },
   {
+    id: "oxdog-ultimate-max-2027",
+    sport: "padel",
+    brand: "Oxdog",
+    model: "Ultimate MAX",
+    year: 2027,
+    price: 369,
+    image: "/images/rackets/oxdog-ultimate-max-2027.svg",
+    level: ["intermedio", "avanzado"],
+    style: ["potencia"],
+    padel: {
+      shape: "diamante",
+      weight: "365 g",
+      balance: "alto",
+      core: "Medium+ Foam",
+      faces: "Carbono HES",
+      surface: "rugosa",
+      hardness: "media",
+    },
+    description:
+      "La Oxdog Ultimate MAX 2027 es la nueva tope de gama de la serie Ultimate: molde de diamante de 365 g con balance alto, pensada para pegar de arriba abajo sin que la pala se te haga un ladrillo en la volea. Su novedad es Carbon Touch™, una textura rugosa integrada en el propio carbono en lugar de arena aplicada: da efecto y agarre desde el primer día y no se pule con las horas de juego. Monta HES Carbon, el carbono rígido y reactivo de la marca sueca, sobre goma Medium+, con los raíles PowerRibs en el marco, el patrón DSH de agujeros de doble tamaño para sostener los golpes descentrados y cuatro inserciones Vibradamp de silicona bajo el grip. Su tapón RBS lleva una pieza de acero de 6 g que puedes dejar o quitar para mover el balance y el cordón de muñeca es intercambiable. Pala de ataque para intermedios y avanzados con buena técnica.",
+    descriptionEn:
+      "The Oxdog Ultimate MAX 2027 is the new flagship of the Swedish brand's Ultimate series: a 365 g diamond mould with a high balance, built to hit down on the ball without turning into a brick at the net. Its headline feature is Carbon Touch™, a textured relief built into the carbon itself rather than sand applied on top, so the bite and spin stay put instead of polishing away with hours of play. HES Carbon — Oxdog's stiff, reactive carbon — sits on a Medium+ foam core, with PowerRibs rails in the frame, the DSH double-size hole pattern to keep off-centre hits alive and four silicone Vibradamp inserts under the grip. The RBS butt cap holds a 6 g stainless-steel weight you can leave in or take out to shift the balance, and the wrist cord is replaceable. An attacking racket for intermediate and advanced players with sound technique.",
+  },
+  {
     id: "vibor-a-black-mamba-radical-12k-3-0-2026",
     sport: "padel",
     brand: "Vibor-a",
