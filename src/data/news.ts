@@ -150,6 +150,7 @@ import { metadata as finalsDespedidas } from "@/content/noticias/finals-barcelon
 import { metadata as triayAquiles } from "@/content/noticias/triay-rotura-tendon-aquiles-finals-barcelona-2026.mdx";
 import { metadata as finalsSemifinales } from "@/content/noticias/premier-padel-finals-2026-semifinales-sabado.mdx";
 import { metadata as finalsFinalDomingo } from "@/content/noticias/premier-padel-finals-2026-final-domingo-record-17448.mdx";
+import { metadata as finalsCampeonesLebron } from "@/content/noticias/premier-padel-finals-2026-lebron-augsburger-campeones.mdx";
 
 /**
  * Traducciones EN de los metadatos de cada artículo. Las ES vienen del propio
@@ -157,6 +158,24 @@ import { metadata as finalsFinalDomingo } from "@/content/noticias/premier-padel
  * original y centralizar el trabajo de traducción.
  */
 const EN_META: Record<string, { title: string; excerpt: string; tags: string[] }> = {
+  "premier-padel-finals-2026-lebron-augsburger-campeones": {
+    title:
+      "Lebrón and Augsburger dethrone the Golden Boys on the last point of the year",
+    excerpt:
+      "Lebrón and Augsburger win the Finals (7-5, 6-7, 7-6 in 2h45) and leave Coello and Tapia on 14 titles, short of the record they were chasing. Josemaría and Bea close with their eighth trophy of the year, more than any women's pair.",
+    tags: [
+      "Premier Padel Finals",
+      "Barcelona",
+      "Lebrón",
+      "Augsburger",
+      "Coello",
+      "Tapia",
+      "Josemaría",
+      "Bea González",
+      "Record",
+      "Palau Sant Jordi",
+    ],
+  },
   "premier-padel-finals-2026-final-domingo-record-17448": {
     title:
       "Barcelona finals: 17,448 fans, three match points and eight rackets",
@@ -1101,6 +1120,7 @@ export const ARTICLES: Article[] = [
   localize({ slug: "triay-rotura-tendon-aquiles-finals-barcelona-2026", ...triayAquiles }),
   localize({ slug: "premier-padel-finals-2026-semifinales-sabado", ...finalsSemifinales }),
   localize({ slug: "premier-padel-finals-2026-final-domingo-record-17448", ...finalsFinalDomingo }),
+  localize({ slug: "premier-padel-finals-2026-lebron-augsburger-campeones", ...finalsCampeonesLebron }),
 ].sort((a, b) => b.date.localeCompare(a.date));
 
 export function getArticle(slug: string): Article | undefined {

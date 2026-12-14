@@ -85,6 +85,42 @@ Calvo/Fernández, 16:15; Coello/Tapia – Lebrón/Augsburger, después) y si Coe
 **No publicar rumores de parejas 2027** (hay piezas de «nuevas parejas» circulando): sin anuncio
 oficial, no entra.
 
+Hechos verificados a 2026-12-13 (finales del domingo, para la noche del 14 → 15 dic): **Lebrón/Augsburger
+ganan las Finals 7-5, 6-7 y 7-6 a Coello/Tapia en 2h45** (2h46 en La Vanguardia y El Nacional; sets 2 y 3
+sin breaks; Coello/Tapia salvaron bola de partido en el TB del segundo, que ganaron 8-6 —detalle de
+Flashscore—). **Josemaría/Bea 6-4 y 6-2 a Calvo/Fernández en 1h37**: octavo título del año, uno más que
+los siete de Triay/Brea, y cierran como segunda pareja del Tour. Bronce: **Galán/Chingotto 7-5 6-4 a
+Stupaczuk/Sanz** (despedida con victoria de su entrenador Jorge Martínez, Galán con molestias en el brazo
+derecho) e **Icardo/Jensen 6-3 6-1 a Ortega/Araújo**; los dos partidos, 91 min, y 600 puntos FIP para el
+tercero. **Augsburger, 22, el campeón más joven de unas Finals**; Lebrón, primer título de Finals de la
+era Tour y **43 títulos** (Bola Pádel; igualó los 42 de Sanyo tres semanas antes). **Coello/Tapia se quedan
+en 14 títulos** (no baten su récord de 2024) y reciben el **trofeo de nº1 del ranking FIP**. **56.000
+espectadores** en la semana (17.448 el sábado). Homenaje a Salazar. **Ojo**: la ficha «Campeones» de
+premierpadel.com/tournaments-detail/premier-padel-finals-3 muestra a Galán/Chingotto e Icardo/Jensen
+(terceros) — no usarla como marcador de campeones.
+
+- [x] **Actualidad Premier Padel Finals — la crónica de las finales: Lebrón y Augsburger destronan a los
+  número uno (2026-12-14)**: artículo ES+EN `premier-padel-finals-2026-lebron-augsburger-campeones` (kind
+  novedad, 6 min, 8 relatedProducts: babolat-viper-3-1-2027-juan-lebron, siux-fenix-pro-black-2027,
+  head-extreme-motion-2026, bullpadel-pearl-2027, head-coello-pro-2026, nox-at10-genius-18k-2026,
+  bullpadel-wonder-2027, babolat-air-viper-2026). Ángulo propio y distinto de las siete piezas previas de
+  Barcelona (23-nov presentación/récord; 5-dic cuadros; 9-dic guía; 10-dic despedidas; 11-dic Aquiles de
+  Triay; 12-dic previa de semifinales; 13-dic jornada de finales): **el cierre del curso contado por lo que
+  cambia en el palmarés** — los cuatro resultados del domingo con minutos, los dos desempates y los cero
+  breaks de los sets 2 y 3, el primer título de Finals de Lebrón (43 títulos, Bola Pádel), Augsburger como
+  campeón más joven con 22 y el cruce del Mundial de Doha cinco semanas antes, Coello/Tapia en 14 (sin
+  batir su récord) y con el trofeo de nº1 de la FIP, el octavo título de Perlamita por delante de
+  Triay/Brea, el bronce y la despedida de Jorge Martínez, y una tabla con **las cuatro palas de los
+  campeones** (cuatro marcas, 240-389,95 €). Verificación: `npm run build` OK, `check:translations` OK
+  (171 productos), /es y /en a 200, 1 H1 + 8 H2 de contenido, 2 tablas de 342 px, `scrollWidth =
+  clientWidth` a 390 px en ES y EN, 18 enlaces a `/producto/` por locale, 15/15 imágenes con
+  naturalWidth > 0 tras scroll completo, artículo primero en `/es/noticias`. Screenshots
+  `docs/screenshots/2026-12-14-campeones-finals.png` (1440×7259) y `-movil.png` (390×3200). Fuentes:
+  premierpadel.com (nota del 13-dic: marcadores, 2h45, citas de Lebrón y Augsburger, 14 títulos, 600
+  puntos, 56.000), Bola Pádel (43 títulos, las cinco finales del año y el cruce del Mundial), Flashscore
+  (TB del segundo set 8-6 y los 91 min de los dos bronces), La Vanguardia / El Nacional / Estadio Deportivo
+  (2h46, sin breaks en el segundo set y el detalle del brazo de Galán).
+
 - [x] **Actualidad Premier Padel Finals — la jornada de las finales: récord de 17.448, tres bolas de
   partido y las ocho palas (2026-12-13)**: artículo ES+EN
   `premier-padel-finals-2026-final-domingo-record-17448` (kind novedad, 6 min, 8 relatedProducts:
