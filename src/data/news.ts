@@ -151,6 +151,7 @@ import { metadata as triayAquiles } from "@/content/noticias/triay-rotura-tendon
 import { metadata as finalsSemifinales } from "@/content/noticias/premier-padel-finals-2026-semifinales-sabado.mdx";
 import { metadata as finalsFinalDomingo } from "@/content/noticias/premier-padel-finals-2026-final-domingo-record-17448.mdx";
 import { metadata as finalsCampeonesLebron } from "@/content/noticias/premier-padel-finals-2026-lebron-augsburger-campeones.mdx";
+import { metadata as ariJosemariaReunion } from "@/content/noticias/ari-sanchez-josemaria-vuelven-juntas-2027.mdx";
 
 /**
  * Traducciones EN de los metadatos de cada artículo. Las ES vienen del propio
@@ -984,6 +985,21 @@ const EN_META: Record<string, { title: string; excerpt: string; tags: string[] }
       "Out of the Kuwait Major, the World Cup and the Dubai P1 with a ligament tear in the fourth finger of his right hand, the Madrid native tells MARCA he will stay with Fede Chingotto in 2027 and that they are building a new structure. Surgery is still on the table and there is no timeline for his return.",
     tags: ["Premier Padel", "Ale Galán", "Chingotto", "Chingalán", "Injury", "World Cup", "Paris Major", "Barcelona Finals"],
   },
+  "ari-sanchez-josemaria-vuelven-juntas-2027": {
+    title: "Ari Sánchez and Paula Josemaría will play together again in 2027",
+    excerpt:
+      "MARCA reports the return of the most decorated pair in women's padel (44 titles, 74 finals, 334 wins) a year after their farewell at the Palau. Triay's Achilles rupture triggers four moves in five days: Ari leaves Ustero, Bea signs the Barcelona youngster and Josemaría is left without a partner.",
+    tags: [
+      "Premier Padel",
+      "Transfer market",
+      "Ari Sánchez",
+      "Paula Josemaría",
+      "Andrea Ustero",
+      "Bea González",
+      "Gemma Triay",
+      "2027",
+    ],
+  },
 };
 
 /**
@@ -1121,6 +1137,7 @@ export const ARTICLES: Article[] = [
   localize({ slug: "premier-padel-finals-2026-semifinales-sabado", ...finalsSemifinales }),
   localize({ slug: "premier-padel-finals-2026-final-domingo-record-17448", ...finalsFinalDomingo }),
   localize({ slug: "premier-padel-finals-2026-lebron-augsburger-campeones", ...finalsCampeonesLebron }),
+  localize({ slug: "ari-sanchez-josemaria-vuelven-juntas-2027", ...ariJosemariaReunion }),
 ].sort((a, b) => b.date.localeCompare(a.date));
 
 export function getArticle(slug: string): Article | undefined {
