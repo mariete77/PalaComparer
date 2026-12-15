@@ -6,6 +6,7 @@ import { PLAYERS, getPlayer } from "@/data/players";
 import { getBestPrice, formatPrice } from "@/data/offers";
 import { getProductImage } from "@/data/product-image";
 import { getRatings } from "@/data/ratings";
+import { getPlayerBio } from "@/data/player-bios";
 import { brandColors, withAlpha } from "@/data/brand-colors";
 import { LOCALES, isLocale, localePath, type Locale } from "@/i18n/locales";
 import { buildBreadcrumbSchema } from "@/data/schema";
@@ -61,6 +62,16 @@ const LEVEL: Record<string, { es: string; en: string }> = {
 
 function label(map: Record<string, { es: string; en: string }>, key: string, locale: Locale) {
   return map[key]?.[locale] ?? key;
+}
+
+/** `1999-07-24` → `24 jul 1999` / `24 Jul 1999`. Sin `Date`: el SSR no depende de la zona. */
+const MONTHS: Record<Locale, string[]> = {
+  es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+};
+function formatDay(iso: string, locale: Locale): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d} ${MONTHS[locale][m - 1]} ${y}`;
 }
 
 /**
@@ -246,6 +257,42 @@ export default async function JugadorPage({
   // titular no aporta nada y alarga la línea sin necesidad.
   const modeloCorto = actual.model.replace(/\s+by\s+.*$/i, "");
 
+  /* Ficha de identidad: solo si hay bio verificada (src/data/player-bios.ts). */
+  const bio = getPlayerBio(player.slug);
+  const bioFacts: [string, string][] = [];
+  if (bio) {
+    bioFacts.push([
+      en ? "Born" : "Nacimiento",
+      `${formatDay(bio.born, locale)} · ${bio.birthplace[locale]}`,
+    ]);
+    bioFacts.push([en ? "Height" : "Altura", `${bio.heightCm} cm`]);
+    if (bio.hand && bio.side) {
+      bioFacts.push([
+        en ? "Hand / side" : "Mano / lado",
+        `${bio.hand[locale]} · ${bio.side[locale].toLowerCase()}`,
+      ]);
+    }
+    if (bio.nickname) bioFacts.push([en ? "Nickname" : "Apodo", bio.nickname]);
+    if (bio.proSince) bioFacts.push([en ? "Pro since" : "Profesional desde", String(bio.proSince)]);
+    if (bio.coaches?.length) {
+      bioFacts.push([
+        en ? "Coach" : "Entrenador",
+        bio.coaches.join(en ? " & " : " y "),
+      ]);
+    }
+    if (bio.titlesPP != null) {
+      bioFacts.push([en ? "Premier Padel titles" : "Títulos Premier Padel", String(bio.titlesPP)]);
+    }
+    if (bio.record2026) {
+      bioFacts.push([
+        en ? "2026 record" : "Balance 2026",
+        bio.titles2026
+          ? `${bio.record2026} · ${bio.titles2026} ${en ? "titles" : "títulos"}`
+          : bio.record2026,
+      ]);
+    }
+  }
+
   /* Chips: todo sale de specs catalogadas del modelo en uso. */
   const chips: { text: string; brand?: boolean }[] = [
     { text: actual.brand, brand: true },
@@ -280,6 +327,14 @@ export default async function JugadorPage({
         ? "Jugador profesional de pádel"
         : "Jugador profesional de tenis",
     url: absoluteLocaleUrl(locale, `/jugadores/${player.slug}`),
+    ...(bio
+      ? {
+          birthDate: bio.born,
+          nationality: bio.country,
+          height: { "@type": "QuantitativeValue", value: bio.heightCm, unitCode: "CMT" },
+          description: bio.bio[locale],
+        }
+      : {}),
     // El vínculo jugador-producto es el dato que hace citable la página.
     owns: player.products.map((p) => ({
       "@type": "Product",
@@ -472,6 +527,96 @@ export default async function JugadorPage({
           </dl>
         </div>
       </section>
+
+      {/* ---------- Quién es: bio verificada + carné FIP ---------- */}
+      {bio && (
+        <section className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-7">
+            <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.24em] text-muted">
+              <span
+                aria-hidden
+                className="inline-block h-1.5 w-1.5 rounded-full"
+                style={{ backgroundColor: colors.primary }}
+              />
+              <span>{en ? "The player" : "El jugador"}</span>
+              <span aria-hidden className="h-px w-8 bg-overlay-20" />
+              <span>{en ? "Verified profile" : "Perfil verificado"}</span>
+            </div>
+            <h2 className="mt-3 font-display text-2xl sm:text-3xl font-bold tracking-tight">
+              {en ? `Who is ${player.name}?` : `Quién es ${player.name}`}
+            </h2>
+            <p className="mt-4 max-w-[62ch] text-[15px] leading-relaxed text-muted">
+              {bio.bio[locale]}
+            </p>
+            <p className="mt-4 text-[11px] leading-relaxed text-muted">
+              {en ? "Profile, ranking and career record: " : "Perfil, ranking y palmarés: "}
+              <a
+                href={bio.source}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-overlay-20 underline-offset-2 hover:text-foreground"
+              >
+                {en ? "official FIP profile" : "perfil oficial de la FIP"}
+              </a>
+              {` (${en ? "checked" : "consultado"} ${formatDay(bio.checked, locale)}).`}
+            </p>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="relative overflow-hidden rounded-[22px] border border-overlay-10 bg-surface-container-low p-5 sm:p-6">
+              <div
+                aria-hidden
+                className="absolute inset-x-0 top-0 h-[3px]"
+                style={{ background: `linear-gradient(90deg, ${colors.primary}, ${colors.accent})` }}
+              />
+              {bio.ranking && (
+                <div className="flex items-end justify-between gap-4">
+                  <div>
+                    <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted">
+                      {en ? "FIP ranking" : "Ranking FIP"}
+                    </div>
+                    <div className="mt-1.5 flex items-baseline gap-1">
+                      <span className="font-display text-5xl font-bold leading-none tabular-nums">
+                        {bio.ranking.position}
+                      </span>
+                      <span className="font-display text-2xl leading-none text-muted">º</span>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-display text-sm font-semibold tabular-nums">
+                      {bio.ranking.points.toLocaleString("es-ES")} {en ? "pts" : "puntos"}
+                    </div>
+                    <div className="mt-0.5 text-[10px] uppercase tracking-[0.14em] text-muted">
+                      {en ? `Week ${bio.ranking.week} · ${bio.ranking.season}` : `Semana ${bio.ranking.week} · ${bio.ranking.season}`}
+                    </div>
+                    {bio.bestRank && (
+                      <div className="mt-1 text-[11px] text-muted">
+                        {en ? `Career best: No. ${bio.bestRank}` : `Mejor histórico: nº ${bio.bestRank}`}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+              <dl
+                className={`grid gap-x-5 gap-y-3.5 sm:grid-cols-2 ${
+                  bio.ranking ? "mt-5 border-t border-overlay-10 pt-4" : ""
+                }`}
+              >
+                {bioFacts.map(([k, v]) => (
+                  <div key={k} className="min-w-0">
+                    <dt className="text-[9px] font-bold uppercase tracking-[0.18em] text-muted">
+                      {k}
+                    </dt>
+                    <dd className="mt-0.5 break-words text-[13px] font-semibold leading-snug tabular-nums">
+                      {v}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ---------- Armamento ---------- */}
       <section className="mt-12">

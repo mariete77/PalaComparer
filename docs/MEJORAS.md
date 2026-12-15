@@ -2698,10 +2698,23 @@ Galán causó baja por lesión el 30-oct y entró Javi Leal. Hoy jornada 2: Espa
 
 ### 🏸 Jugadores (info de jugador)
 
-11. [ ] **Fichas de jugador con bio real** — bio corta verificada (ranking actual,
+11. [x] **Fichas de jugador con bio real** — bio corta verificada (ranking actual,
     estilo de juego, pareja actual, títulos) en las páginas de jugador, con fuente
     citada. Empezar por los del catálogo: Tapia, Coello, Galán, Momo González, Javi
-    Garrido, J. Sanz, Lamperti, Bela... Verificar: web_search + build.
+    Garrido, J. Sanz, Lamperti, Bela... Verificar: web_search + build. — **HECHO
+    2026-12-15**: bloque «Quién es <jugador>» entre el dossier y el armamento, solo con
+    jugadores que tienen bio verificada en el nuevo `src/data/player-bios.ts` (8: Tapia,
+    Coello, Galán, Josemaría, Bea González, Stupaczuk, Jon Sanz, Di Nenno; sin entrada
+    → no se pinta nada). Dos columnas: bio redactada + enlace al perfil oficial de la FIP
+    con fecha de consulta (`checked`), y «carné» con el **ranking FIP** en grande (nº,
+    puntos, semana 51 · 2026, mejor histórico) + 8 filas etiqueta/valor (nacimiento,
+    altura, mano y lado de juego, apodo, profesional desde, entrenador, títulos Premier
+    Padel, balance 2026). Datos leídos de padelfip.com el 2026-12-15 (snapshot semana 51);
+    el JSON-LD `Person` gana birthDate, nationality, height y description. Verificado sin
+    visión: build OK, `check:translations` OK (171), ES y EN a 200, 0 overflow a
+    390/1280, claro/oscuro con contraste correcto (dd rgb(222,226,242) sobre card
+    rgb(23,27,39)), jugador sin bio (Alejandra Salazar) no pinta la sección. Capturas
+    `docs/screenshots/2026-12-15-jugador-bio{,-en,-movil}.png`.
 12. [x] 🔝 **PRIORIDAD ESTA SEMANA** — **"Jugador del día" en homepage** — módulo rotativo
     que destaca cada día a un jugador del catálogo con su pala y 3 datos verificados
     (mientras haya torneos en curso da vidilla a la portada y combina con la Regla 0).
@@ -2799,9 +2812,30 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
     prefijo (`/noticias/...`, `/jugadores/...`, etc.). Verificar con curl que cada enlace
     interno da 200. Los artículos nuevos ya nacen con el formato correcto.
 
+28. [ ] **Ampliar bios de jugador** — el bloque «Quién es» (item 11) solo cubre 8
+    jugadores de pádel. Siguiente tanda: raquetas de tenis del catálogo (Alcaraz,
+    Zverev, Djokovic, Rybakina, Shelton...) con fuente ATP/WTA citada, y más pádel
+    (Triay, Ari Sánchez, Lebrón, Augsburger...). Antes de escribir, comprobar que el
+    perfil oficial está actualizado (los de Chingotto/Lebrón/Augsburger servían un
+    snapshot viejo en padelfip.com: no se usaron sus cifras de 2026). Re-verificar el
+    ranking FIP cada trimestre tras la semana del último torneo.
+
 ---
 
 ## Notas (varias noches)
+
+- 2026-12-15 — **Bios de jugador (item 11)**. Sin torneo en curso (las Finals cerraron
+  el 13 y las tres crónicas salieron el 12-14) y la tabla de demanda real toda ✓ →
+  backlog. Fuente de datos: perfil oficial de cada jugador en **padelfip.com**, que
+  trae ranking, puntos, fecha y lugar de nacimiento, mano, lado, altura, entrenador,
+  apodo, palmarés y biografía deportiva. Ojo: ese perfil se cachea **por jugador** —
+  Tapia/Coello/Galán/Josemaría/Bea/Sanz/Stupaczuk/Di Nenno servían la semana 51 de 2026
+  o el 14-dic, pero Chingotto, Lebrón y Augsburger seguían en julio/agosto de 2026
+  (Chingotto con 17.394 pts y rank 3 a la vez que Galán con 12.580 y rank 3): sus cifras
+  de temporada no se usaron y esos tres quedaron fuera del bloque hasta que su perfil
+  se refresque. El `checked` de cada entrada es la fecha de lectura, no la del dato del
+  ranking. Próxima cita Regla 0: arranque de la temporada 2027 (calendario Premier Padel
+  y Open de Australia, enero).
 
 - 2026-12-08 — **Regla 0 aparcada a propósito hasta el jueves**. Las Premier Padel
   Finals (Palau Sant Jordi, 10-13 dic) son la historia de la semana, pero la previa con
