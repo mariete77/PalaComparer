@@ -4116,6 +4116,31 @@ export const PRODUCTS: Product[] = [
     descriptionEn:
       "The Speed Pro X 2027 is Fran Guerrero's racket and the heaviest in the Speed line: 365 g in a teardrop shape with a 263 mm balance — the sweet spot for hitting through the ball without giving up defence. It pairs 12K carbon faces (a tighter weave for more stiffness and better energy transfer) with a Power Foam core, HEAD's most reactive foam, plus a tubeless frame that pushes the foam to the rim and widens the sweet spot. Auxetic 2.0, a rough Spin Surface and the Aero Shaft bridge round out a tournament frame built for the x3 and the smash, while the extended handle raises the sweet spot and keeps it stable when you block.",
   },
+  {
+    id: "head-gravity-pro-2027-andrea-ustero",
+    sport: "padel",
+    brand: "Head",
+    model: "Gravity Pro 2027",
+    year: 2027,
+    price: 231.9,
+    image: "/images/rackets/head-gravity-pro-2027-andrea-ustero.svg",
+    level: ["avanzado", "profesional"],
+    style: ["control", "polivalente"],
+    player: "Andrea Ustero",
+    padel: {
+      shape: "redonda",
+      weight: "360 g",
+      balance: "medio",
+      core: "Control Foam",
+      faces: "Carbono híbrido",
+      surface: "rugosa",
+      hardness: "blanda",
+    },
+    description:
+      "La Gravity Pro 2027 es la pala de Andrea Ustero y la apuesta de HEAD por el control de torneo sin volverse un ladrillo: forma redonda, 360 g y un balance de 258 mm que se maneja fácil en la defensa y en la volea. Su cara de carbono híbrido —carbono para estabilidad y fibra de vidrio para tacto— sobre núcleo Control Foam amplía el punto dulce, y el marco tubeless lleva la goma hasta el borde para perdonar los golpes descentrados. Auxetic 2.0, superficie Spin Surface rugosa y un chasis de control con raíles que transmite la sensación del golpe a la mano: una pala de bandeja, chiquita y colocación más que de remate.",
+    descriptionEn:
+      "The Gravity Pro 2027 is Andrea Ustero's racket and HEAD's take on tournament control without turning into a brick: round shape, 360 g and a 258 mm balance that moves easily in defence and at the net. Its hybrid carbon face —carbon for stability, fibreglass for feel— sits over a Control Foam core to widen the sweet spot, while the tubeless frame pushes the foam to the rim so off-centre hits are forgiven. Auxetic 2.0, a rough Spin Surface and a Control Chassis with integrated rails that feed the feel of the shot back to your hand: a racket for the bandeja, the chiquita and placement rather than for the smash.",
+  },
 ];
 
 export function getProduct(id: string) {
