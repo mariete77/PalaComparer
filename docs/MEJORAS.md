@@ -2731,9 +2731,18 @@ Galán causó baja por lesión el 30-oct y entró Javi Leal. Hoy jornada 2: Espa
     docs/screenshots/2026-09-15-jugador-del-dia{,-dark,-mobile}.png. Archivos:
     src/data/daily-player.ts (nuevo), src/components/PlayerOfTheDay.tsx (nuevo),
     src/app/[locale]/page.tsx, src/i18n/locales.ts, globals.css (halos).
-13. [ ] **FAQ por jugador** — para los 5 jugadores top del catálogo: "¿Qué pala usa X?",
+13. [x] **FAQ por jugador** — para los 5 jugadores top del catálogo: "¿Qué pala usa X?",
     "¿Qué specs tiene?", "¿Por qué cambió de marca?" con respuestas basadas en fuentes
-    reales y enlaces. Verificar: contenido citado + build.
+    reales y enlaces. Verificar: contenido citado + build. — **HECHO 2026-12-16**:
+    `playerFaq()` en la ficha de jugador genera 3-4 preguntas por jugador (no solo 5:
+    vale para todas las fichas) con respuestas construidas SOLO con datos de la ficha
+    —modelo en uso y año, specs de fabricante, clasificación nivel/estilo, PVP y mejor
+    precio real verificado, y los otros modelos del jugador en el catálogo— más
+    `FAQPage` JSON-LD (`buildFaqSchema` en `src/data/schema.ts`). Acordeón nativo
+    `<details>/<summary>` en dos columnas (rail editorial + lista numerada 01-04, la
+    primera abierta), sin JS. «¿Por qué cambió de marca?» queda fuera: ningún jugador
+    del catálogo tiene dos marcas catalogadas salvo Hurkacz (Yonex + HEAD, sin fuente
+    que explique el cambio) → pendiente de fuentes para una v2. Ver Notas.
 14. [ ] **Cerrar gaps de jugadores** — revisar qué jugadores destacados del circuito
     (ej. Paquito Navarro, Chingotto, Stupa, Ale Alonso, Sanyo...) usan palas presentes
     en el catálogo y enlazar sus páginas; añadir campo `player` donde falte. SÓLO con
@@ -2823,6 +2832,28 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
 ---
 
 ## Notas (varias noches)
+
+- 2026-12-16 — **FAQ por jugador (item 13)**. Sin torneo en curso: las Finals cerraron
+  el 13 y la temporada Premier Padel 2026 ya está completa (la próxima cita es el
+  arranque de 2027); la tabla de demanda real sigue toda ✓ → backlog. Se añadió
+  `playerFaq()` a la ficha de jugador (`src/app/[locale]/jugadores/[slug]/page.tsx`) con
+  4 preguntas que salen de datos ya verificados: qué pala/raqueta usa, specs de
+  fabricante + estilo/nivel, PVP y mejor precio real, y otros modelos suyos en el
+  catálogo. Aplicado a las **66 fichas de jugador** (40 pádel, 26 tenis); 18 tienen más
+  de un modelo y llevan la cuarta pregunta. `FAQPage` JSON-LD vía `buildFaqSchema`
+  (`src/data/schema.ts`). En el texto EN se localizan balance (low/mid/high) y los
+  materiales de caras con nombres en español («Carbono»→Carbon, «Fibra de vidrio»→
+  Glass fibre) solo dentro del FAQ: la tabla de specs EN sigue sirviendo esos valores
+  tal cual están en `products.ts` — hueco para el cron de palas si quiere cerrarlo.
+  Verificado: build OK, `check:translations` OK (172), ES/EN a 200 con 4 `<details>`,
+  `scrollWidth === clientWidth` a 390 y 1440, contraste medido en claro y oscuro
+  (6,86 / 15,64 / 5,07 en claro; 10,88 / 14,39 / 14,38 en oscuro), sin errores de
+  consola salvo los 404 esperados de `_vercel/insights` en local. Capturas:
+  `docs/screenshots/2026-12-16-faq-jugador{,-movil,-en}.png`.
+  **Pendiente para v2**: la pregunta «¿Por qué cambió de marca?» no se pinta porque no
+  hay fuente: solo Hurkacz tiene dos marcas catalogadas (Yonex y HEAD) y no hay
+  declaración pública que explique el cambio. Necesita una tabla por jugador con
+  fuente citada (estilo `player-bios.ts`) antes de publicarla.
 
 - 2026-12-15 — **Bios de jugador (item 11)**. Sin torneo en curso (las Finals cerraron
   el 13 y las tres crónicas salieron el 12-14) y la tabla de demanda real toda ✓ →

@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PRODUCTS, type Product } from "@/data/products";
-import { PLAYERS, getPlayer } from "@/data/players";
+import { PLAYERS, getPlayer, type Player } from "@/data/players";
 import { getBestPrice, formatPrice } from "@/data/offers";
 import { getProductImage } from "@/data/product-image";
 import { getRatings } from "@/data/ratings";
 import { getPlayerBio } from "@/data/player-bios";
 import { brandColors, withAlpha } from "@/data/brand-colors";
 import { LOCALES, isLocale, localePath, type Locale } from "@/i18n/locales";
-import { buildBreadcrumbSchema } from "@/data/schema";
+import { buildBreadcrumbSchema, buildFaqSchema } from "@/data/schema";
 import { absoluteLocaleUrl } from "@/data/site";
 import JsonLd from "@/components/JsonLd";
 import ProductCard from "@/components/ProductCard";
@@ -229,6 +229,179 @@ export async function generateMetadata({
 }
 
 /* ------------------------------------------------------------------ */
+/* FAQ del jugador                                                    */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Preguntas frecuentes del jugador. Cada respuesta se construye SOLO con datos
+ * que ya están en la ficha: modelo en uso, specs de fabricante, clasificación
+ * nivel/estilo del catálogo, mejor precio real de las tiendas y el resto de
+ * modelos del jugador. Nada se redacta a mano ni se inventa; si un dato falta
+ * (sin ofertas, sin clasificación, un único modelo) la pregunta no se pinta.
+ * Alimenta también el JSON-LD FAQPage, que es lo que citan los buscadores y
+ * los asistentes de IA.
+ */
+interface PlayerFaqItem {
+  q: string;
+  a: string;
+  link?: { label: string; href: string };
+}
+
+/** Balance corto y localizado («alto» → «high») solo para el texto del FAQ. */
+const FAQ_BALANCE: Record<string, { es: string; en: string }> = {
+  bajo: { es: "bajo", en: "low" },
+  medio: { es: "medio", en: "mid" },
+  alto: { es: "alto", en: "high" },
+};
+
+/** Specs de fabricante en pares etiqueta: valor, sin duplicar el año en el modelo. */
+function faqSpecs(p: Product, locale: Locale): string[] {
+  const en = locale === "en";
+  if (p.padel) {
+    return [
+      `${en ? "Shape" : "Forma"}: ${label(SHAPE, p.padel.shape, locale)}`,
+      `${en ? "Weight" : "Peso"}: ${p.padel.weight}`,
+      `${en ? "Balance" : "Balance"}: ${FAQ_BALANCE[p.padel.balance]?.[locale] ?? p.padel.balance}`,
+      `${en ? "Core" : "Núcleo"}: ${p.padel.core}`,
+      `${en ? "Faces" : "Caras"}: ${en ? facesEn(p.padel.faces) : p.padel.faces}`,
+      `${en ? "Foam" : "Goma"}: ${label(HARDNESS, p.padel.hardness, locale)}`,
+    ];
+  }
+  if (p.tenis) {
+    return [
+      `${en ? "Head size" : "Tamiz"}: ${p.tenis.headSize} in²`,
+      `${en ? "Strung weight" : "Peso con cuerdas"}: ${p.tenis.weightStrung} g`,
+      `${en ? "Pattern" : "Patrón"}: ${p.tenis.stringPattern}`,
+      `${en ? "Stiffness (RA)" : "Rigidez (RA)"}: ${p.tenis.stiffness}`,
+      `${en ? "Length" : "Longitud"}: ${p.tenis.length} cm`,
+      `${en ? "Swingweight" : "Swingweight"}: ${p.tenis.swingweight}`,
+    ];
+  }
+  return [];
+}
+
+/** Materiales de caras que el catálogo guarda en español, para el texto inglés. */
+function facesEn(v: string): string {
+  return v
+    .replace(/\bCarbono\b/g, "Carbon")
+    .replace(/Fibra de vidrio/gi, "Glass fibre")
+    .replace(/fibra de vidrio/gi, "glass fibre")
+    .replace(/Aluminizado/g, "Aluminised")
+    .replace(/aluminizada/g, "aluminised")
+    .replace(/híbrido/g, "hybrid")
+    .replace(/fibra \+ carbono/g, "fibre + carbon");
+}
+
+/** «Nivel intermedio» → «intermedio» (ES) / «Intermediate level» → «intermediate» (EN). */
+function shortLevel(v: string, locale: Locale): string {
+  return locale === "en"
+    ? v.toLowerCase().replace(/ level$/, "")
+    : v.toLowerCase().replace(/^nivel /, "");
+}
+
+/** «Nox AT10 Pro Cup Hard 2027» ya lleva el año: no se repite como «(2027)». */
+function conAno(marca: string, modelo: string, year: number): string {
+  return modelo.includes(String(year)) ? `${marca} ${modelo}` : `${marca} ${modelo} (${year})`;
+}
+
+function playerFaq(player: Player, actual: Product, locale: Locale): PlayerFaqItem[] {
+  const en = locale === "en";
+  const esPadel = player.sport === "padel";
+  const cosa = en ? (esPadel ? "paddle" : "racket") : esPadel ? "pala" : "raqueta";
+  const corto = (p: Product) => p.model.replace(/\s+by\s+.*$/i, "");
+  const modelo = corto(actual);
+  const faq: PlayerFaqItem[] = [];
+
+  /* 1 — qué pala/raqueta usa */
+  const latestYear = player.products[0].year;
+  const enElAño = player.products.filter((p) => p.year === latestYear).length;
+  const resto = en
+    ? player.products.length > 1
+      ? enElAño > 1
+        ? ` It is one of the ${latestYear} models in our catalogue.`
+        : " It is the most recent model in our catalogue."
+      : ""
+    : player.products.length > 1
+      ? enElAño > 1
+        ? ` Es uno de sus modelos de ${latestYear} en el catálogo.`
+        : " Es su modelo más reciente en el catálogo."
+      : "";
+  faq.push({
+    q: en ? `What ${cosa} does ${player.name} use?` : `¿Qué ${cosa} usa ${player.name}?`,
+    a: en
+      ? `${player.name} plays with the ${conAno(actual.brand, modelo, actual.year)}.${resto}`
+      : `${player.name} juega con la ${conAno(actual.brand, modelo, actual.year)}.${resto}`,
+    link: {
+      label: en ? `Specs and price: ${actual.brand} ${modelo}` : `Ficha y precio: ${actual.brand} ${modelo}`,
+      href: `/producto/${actual.id}`,
+    },
+  });
+
+  /* 2 — specs de fabricante + clasificación del catálogo */
+  const specs = faqSpecs(actual, locale).join(" · ");
+  const estilos = actual.style.map((s) => label(STYLE, s, locale).toLowerCase());
+  const niveles = actual.level.map((l) => shortLevel(label(LEVEL, l, locale), locale));
+  const join = (arr: string[]) =>
+    arr.length > 1
+      ? `${arr.slice(0, -1).join(", ")} ${en ? "and" : "y"} ${arr[arr.length - 1]}`
+      : arr[0];
+  const clasificacion =
+    estilos.length || niveles.length
+      ? en
+        ? `${estilos.length ? ` Style: ${join(estilos)}.` : ""}${niveles.length ? ` Level: ${join(niveles)}.` : ""}`
+        : `${estilos.length ? ` Estilo: ${join(estilos)}.` : ""}${niveles.length ? ` Nivel: ${join(niveles)}.` : ""}`
+      : "";
+  faq.push({
+    q: en
+      ? `What are the specs of the ${actual.brand} ${modelo}?`
+      : `¿Qué especificaciones tiene la ${actual.brand} ${modelo}?`,
+    a: en ? `Manufacturer specs — ${specs}.${clasificacion}` : `Ficha de fabricante — ${specs}.${clasificacion}`,
+  });
+
+  /* 3 — precio real: PVP y mejor oferta verificada */
+  const best = getBestPrice(actual.id);
+  const precio = formatPrice(actual.price);
+  faq.push({
+    q: en ? `How much does the ${actual.brand} ${modelo} cost?` : `¿Cuánto cuesta la ${actual.brand} ${modelo}?`,
+    a:
+      best != null
+        ? en
+          ? `Its list price is ${precio}; the best price verified in stores right now is ${formatPrice(best)}.`
+          : `Su PVP es ${precio}; el mejor precio verificado hoy en tiendas es ${formatPrice(best)}.`
+        : en
+          ? `Its list price is ${precio}. We have not verified store offers for this model yet.`
+          : `Su PVP es ${precio}. Todavía no tenemos ofertas de tiendas verificadas para este modelo.`,
+    link: {
+      label: en ? "Compare current prices" : "Comparar precios actuales",
+      href: `/producto/${actual.id}`,
+    },
+  });
+
+  /* 4 — otros modelos del jugador en el catálogo */
+  const otros = player.products.filter((p) => p.id !== actual.id);
+  if (otros.length > 0) {
+    const listados = otros
+      .slice(0, 4)
+      .map((p) => conAno(p.brand, corto(p), p.year))
+      .join(", ");
+    const mas =
+      otros.length > 4
+        ? en
+          ? ` and ${otros.length - 4} more`
+          : ` y ${otros.length - 4} más`
+        : "";
+    faq.push({
+      q: en ? `What other ${cosa}s has ${player.name} used?` : `¿Qué otras ${cosa}s ha usado ${player.name}?`,
+      a: en
+        ? `Besides the ${modelo}, our catalogue lists: ${listados}${mas}.`
+        : `Además de la ${modelo}, el catálogo recoge: ${listados}${mas}.`,
+    });
+  }
+
+  return faq;
+}
+
+/* ------------------------------------------------------------------ */
 /* Página                                                             */
 /* ------------------------------------------------------------------ */
 
@@ -259,6 +432,7 @@ export default async function JugadorPage({
 
   /* Ficha de identidad: solo si hay bio verificada (src/data/player-bios.ts). */
   const bio = getPlayerBio(player.slug);
+  const faq = playerFaq(player, actual, locale);
   const bioFacts: [string, string][] = [];
   if (bio) {
     bioFacts.push([
@@ -346,6 +520,7 @@ export default async function JugadorPage({
   return (
     <div className="max-w-6xl mx-auto px-6 py-10">
       <JsonLd data={personSchema} />
+      <JsonLd data={buildFaqSchema(faq)} />
       <JsonLd
         data={buildBreadcrumbSchema(
           [
@@ -613,6 +788,75 @@ export default async function JugadorPage({
                   </div>
                 ))}
               </dl>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ---------- Preguntas frecuentes (respuestas con datos de la ficha) ---------- */}
+      {faq.length > 0 && (
+        <section className="mt-12">
+          <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-4">
+              <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.24em] text-muted">
+                <span
+                  aria-hidden
+                  className="inline-block h-1.5 w-1.5 rounded-full"
+                  style={{ backgroundColor: colors.primary }}
+                />
+                <span>{en ? "FAQ" : "Preguntas frecuentes"}</span>
+                <span aria-hidden className="h-px w-8 bg-overlay-20" />
+                <span>{en ? "Straight answers" : "Respuesta directa"}</span>
+              </div>
+              <h2 className="mt-3 font-display text-2xl sm:text-3xl font-bold tracking-tight">
+                {en
+                  ? `Questions about ${player.name}'s ${esPadel ? "paddle" : "racket"}`
+                  : `Dudas sobre la ${esPadel ? "pala" : "raqueta"} de ${player.name}`}
+              </h2>
+              <p className="mt-3 max-w-[46ch] text-[13px] leading-relaxed text-muted">
+                {en
+                  ? "Answers built from the manufacturer specs on file and the best price verified in stores — no opinions, no guesses."
+                  : "Respuestas construidas con las specs de fabricante de la ficha y el mejor precio verificado en tiendas. Sin opiniones ni inventos."}
+              </p>
+            </div>
+
+            <div className="lg:col-span-8">
+              <div className="border-t border-overlay-10">
+                {faq.map((item, i) => (
+                  <details
+                    key={item.q}
+                    className="group border-b border-overlay-10"
+                    open={i === 0}
+                  >
+                    <summary className="flex cursor-pointer list-none items-start gap-4 py-4 [&::-webkit-details-marker]:hidden">
+                      <span className="mt-0.5 font-display text-[11px] font-bold tabular-nums text-muted transition-colors group-open:text-primary-strong">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="flex-1 font-display text-base sm:text-[17px] font-semibold leading-snug tracking-tight">
+                        {item.q}
+                      </h3>
+                      <span
+                        aria-hidden
+                        className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border border-overlay-20 text-sm leading-none text-muted transition-transform duration-200 group-open:rotate-45"
+                      >
+                        +
+                      </span>
+                    </summary>
+                    <div className="pb-5 pl-8 pr-2 sm:pr-10">
+                      <p className="max-w-[70ch] text-sm leading-relaxed text-muted">{item.a}</p>
+                      {item.link && (
+                        <Link
+                          href={lp(item.link.href)}
+                          className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-foreground transition-colors hover:text-primary-strong"
+                        >
+                          {item.link.label}
+                          <span aria-hidden>→</span>
+                        </Link>
+                      )}
+                    </div>
+                  </details>
+                ))}
+              </div>
             </div>
           </div>
         </section>
