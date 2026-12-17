@@ -152,6 +152,7 @@ import { metadata as finalsSemifinales } from "@/content/noticias/premier-padel-
 import { metadata as finalsFinalDomingo } from "@/content/noticias/premier-padel-finals-2026-final-domingo-record-17448.mdx";
 import { metadata as finalsCampeonesLebron } from "@/content/noticias/premier-padel-finals-2026-lebron-augsburger-campeones.mdx";
 import { metadata as ariJosemariaReunion } from "@/content/noticias/ari-sanchez-josemaria-vuelven-juntas-2027.mdx";
+import { metadata as reglasRanking2027 } from "@/content/noticias/premier-padel-2027-reglas-ranking-21-torneos.mdx";
 
 /**
  * Traducciones EN de los metadatos de cada artículo. Las ES vienen del propio
@@ -1000,6 +1001,19 @@ const EN_META: Record<string, { title: string; excerpt: string; tags: string[] }
       "2027",
     ],
   },
+  "premier-padel-2027-reglas-ranking-21-torneos": {
+    title:
+      "The FIP ranking will count 21 tournaments in 2027: five new rules and a season of 788 players",
+    excerpt:
+      "Premier Padel and the FIP have ratified in Barcelona the 2027 rule package — from 22 to 21 counting tournaments, more points in the early rounds and limits on the CUPRA FIP Tour — and wrapped 2026 with 25 tournaments, 788 players from 50 countries and 3 billion views.",
+    tags: [
+      "Premier Padel",
+      "FIP",
+      "FIP Ranking",
+      "2027 Season",
+      "Rules",
+    ],
+  },
 };
 
 /**
@@ -1138,6 +1152,7 @@ export const ARTICLES: Article[] = [
   localize({ slug: "premier-padel-finals-2026-final-domingo-record-17448", ...finalsFinalDomingo }),
   localize({ slug: "premier-padel-finals-2026-lebron-augsburger-campeones", ...finalsCampeonesLebron }),
   localize({ slug: "ari-sanchez-josemaria-vuelven-juntas-2027", ...ariJosemariaReunion }),
+  localize({ slug: "premier-padel-2027-reglas-ranking-21-torneos", ...reglasRanking2027 }),
 ].sort((a, b) => b.date.localeCompare(a.date));
 
 export function getArticle(slug: string): Article | undefined {

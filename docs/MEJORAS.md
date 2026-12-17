@@ -99,6 +99,40 @@ espectadores** en la semana (17.448 el sábado). Homenaje a Salazar. **Ojo**: la
 premierpadel.com/tournaments-detail/premier-padel-finals-3 muestra a Galán/Chingotto e Icardo/Jensen
 (terceros) — no usarla como marcador de campeones.
 
+Hechos verificados a 2026-12-17 (para la noche del 17 → 18 dic): **Premier Padel y la FIP ratificaron
+el 11 de diciembre en Torre Melina (Barcelona)** el paquete de reglas para 2027 acordado en Roma en
+junio, que entra en vigor el **1 de enero de 2027** (nota oficial padelfip.com, 11-dic): el FIP Ranking
+pasa de **22 a 21 torneos computables**; **suben los puntos FIP en las primeras rondas** de Major, P1 y
+P2; los **cuadros de clasificación masculinos se igualan a los femeninos**; nuevos **límites en el CUPRA
+FIP Tour** (Gold: top 4 fuera y del 5.º al 16.º solo con wild card; Silver: top 24 masc. / top 20 fem.;
+Bronze: top 50 masc. / top 40 fem.) y solo se podrán jugar **dos torneos FIP la misma semana con la misma
+pareja** (puntos = media). Temporada 2026: **25 torneos, más de 2.300 partidos, 788 jugadores de 50
+países**, >3.000 M de visualizaciones en redes, >4 M de seguidores, 26 M de visitas web, primeros torneos
+en Londres, Pretoria y Valencia, exhibiciones en Singapur y la Ópera de Sídney, **~1,7 M € a jugadoras**;
+2027: **derechos audiovisuales propios**, Red Bull TV a Francia/Bélgica/Países Bajos/Polonia,
+**calendario sin publicar** («próximamente»), 115 federaciones y grupo de trabajo FIP-jugadores (premios,
+calendario, logotipos). Sin torneo en curso: la temporada Premier Padel cerró el 13-dic y el Next Gen ATP
+Finals el mismo día (Landaluce campeón).
+
+- [x] **Actualidad pádel 2027 — las cinco reglas que estrena el ranking FIP (2026-12-17)**: artículo
+  ES+EN `premier-padel-2027-reglas-ranking-21-torneos` (kind novedad, 6 min, 8 relatedProducts:
+  babolat-viper-3-1-2027-juan-lebron, siux-fenix-pro-black-2027, bullpadel-neuron-02-edge-2027,
+  bullpadel-vertex-05-2027, head-speed-pro-x-2027-fran-guerrero, head-gravity-pro-2027-andrea-ustero,
+  nox-ventus-attack-12k-xtrem-aimar-goni-2027, adidas-arrow-hit-2027). Ángulo propio: la ratificación de
+  Barcelona contada como **aritmética del ranking y puertas de acceso** — las cinco medidas (21 torneos,
+  puntos en primeras rondas, cuadros previos igualados, tabla de límites del CUPRA FIP Tour, doble
+  inscripción solo con la misma pareja) + la temporada 2026 en cifras + 2027 (derechos audiovisuales
+  propios, Red Bull TV, calendario aún sin publicar) + camino olímpico + sección de catálogo con las
+  **36 palas 2027 del catálogo (20 con jugador, de 124,90 € a 399,90 €)** y ocho modelos con precio real.
+  Sin cifras de puntos detalladas: la tabla oficial de puntos 2027 no se pudo leer limpia → no se cita.
+  Verificación: `npm run build` OK, `check:translations` OK (172 productos), /es y /en a 200, 1 H1 + 6 H2
+  de contenido, 3 tablas de 720 px en escritorio y 342 px en móvil, `scrollWidth = clientWidth` a 390 y
+  1440 en ES y EN, 22 enlaces a `/producto/`, 15/15 imágenes con naturalWidth > 0 tras scroll completo,
+  0 errores de consola, JSON-LD Article + BreadcrumbList. Screenshots
+  `docs/screenshots/2026-12-17-reglas-2027-{es,en,movil}.png`. Fuentes: padelfip.com nota del 11-dic
+  (ratificación, cifras 2026, 2027, citas de Maxi Sánchez Agüero, Morel y Gruber-Gil Lopez),
+  premierpadel.com nota de Roma (10-jun, detalle de límites FIP Tour y regla de doble inscripción).
+
 - [x] **Actualidad Premier Padel Finals — la crónica de las finales: Lebrón y Augsburger destronan a los
   número uno (2026-12-14)**: artículo ES+EN `premier-padel-finals-2026-lebron-augsburger-campeones` (kind
   novedad, 6 min, 8 relatedProducts: babolat-viper-3-1-2027-juan-lebron, siux-fenix-pro-black-2027,
@@ -2832,6 +2866,15 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
 ---
 
 ## Notas (varias noches)
+
+- 2026-12-17 — **Regla 0: reglas 2027 ratificadas el 11-dic**. El único hecho grande de la semana (la
+  temporada de pádel cerró el 13 y el Next Gen ATP Finals el mismo día) era la ratificación de Barcelona,
+  contada como aritmética del ranking y acceso al CUPRA FIP Tour. La tabla oficial de puntos 2027 de
+  premierpadel.com sale ilegible al extraerla (celdas mezcladas), así que la pieza solo dice que «suben
+  los puntos en las primeras rondas», sin cifras inventadas. El calendario 2027 no está publicado: el
+  artículo lo deja explícito. La tabla del CUPRA FIP Tour (Gold/Silver/Bronze) sale de la nota oficial de
+  Roma (10-jun) y es la única parte con detalle numérico. Próxima noche: backlog — item 14 (cerrar gaps
+  de jugadores) o, si hay noticia oficial de parejas/calendario, Regla 0.
 
 - 2026-12-16 — **FAQ por jugador (item 13)**. Sin torneo en curso: las Finals cerraron
   el 13 y la temporada Premier Padel 2026 ya está completa (la próxima cita es el
