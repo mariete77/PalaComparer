@@ -4141,6 +4141,31 @@ export const PRODUCTS: Product[] = [
     descriptionEn:
       "The Gravity Pro 2027 is Andrea Ustero's racket and HEAD's take on tournament control without turning into a brick: round shape, 360 g and a 258 mm balance that moves easily in defence and at the net. Its hybrid carbon face —carbon for stability, fibreglass for feel— sits over a Control Foam core to widen the sweet spot, while the tubeless frame pushes the foam to the rim so off-centre hits are forgiven. Auxetic 2.0, a rough Spin Surface and a Control Chassis with integrated rails that feed the feel of the shot back to your hand: a racket for the bandeja, the chiquita and placement rather than for the smash.",
   },
+  {
+    id: "bullpadel-neuron-02-2027",
+    sport: "padel",
+    brand: "Bullpadel",
+    model: "Neuron 02 2027",
+    year: 2027,
+    price: 339.99,
+    image: "/images/rackets/bullpadel-neuron-02-2027.svg",
+    level: ["avanzado", "profesional"],
+    style: ["control", "polivalente"],
+    player: "Federico Chingotto",
+    padel: {
+      shape: "hibrida",
+      weight: "365-375 g",
+      balance: "medio",
+      core: "MultiEVA",
+      faces: "X-Tend Carbon 3K",
+      surface: "rugosa",
+      hardness: "dura",
+    },
+    description:
+      "La Neuron 02 2027 es la versión de control de la gama Neuron: formato híbrido, 365-375 g y balance medio de unos 25,5 cm para dirigir el juego con seguridad y acelerar solo cuando toca. Mantiene el corazón Neuron Core con PrismLock y Hexacore, añade caras X-Tend Carbon 3K sobre núcleo MultiEVA (HardEVA) y un tacto duro con textura 3D Grain que agarra la bola para el efecto. Frente a la Neuron 02 Edge, más ofensiva, esta variante prioriza la manejabilidad en defensa y la precisión en la bandeja y la volea.",
+    descriptionEn:
+      "The Neuron 02 2027 is the control version of the Neuron line: hybrid shape, 365-375 g and a medium balance around 25.5 cm to steer the game safely and accelerate only when needed. It keeps the Neuron Core heart with PrismLock and Hexacore, adds X-Tend Carbon 3K faces over a MultiEVA (HardEVA) core and a hard feel with a 3D Grain texture that grips the ball for spin. Compared with the more offensive Neuron 02 Edge, this version prioritises manoeuvrability in defence and precision on the bandeja and volley.",
+  },
 ];
 
 export function getProduct(id: string) {
