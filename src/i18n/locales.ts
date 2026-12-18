@@ -289,6 +289,9 @@ const es = {
   product: {
     ilustracionOrientativa: "Ilustración orientativa",
     eleccionDe: "La elección de",
+    jugadorDetras: "El jugador detrás",
+    quePalaUsaJugador: "¿Qué pala usa {nombre}?",
+    queRaquetaUsaJugador: "¿Qué raqueta usa {nombre}?",
     mejorPrecioTiendas: "Mejor precio entre {n} {tiendas} · PVP {pvp}",
     minimoHistorico: "↓ Mínimo histórico",
     pvpOrientativo: "PVP orientativo",
@@ -652,6 +655,9 @@ const en = {
   product: {
     ilustracionOrientativa: "Illustrative image",
     eleccionDe: "Choice of",
+    jugadorDetras: "The player behind it",
+    quePalaUsaJugador: "What paddle does {nombre} use?",
+    queRaquetaUsaJugador: "What racket does {nombre} use?",
     mejorPrecioTiendas: "Best price across {n} {tiendas} · RRP {pvp}",
     minimoHistorico: "↓ All-time low",
     pvpOrientativo: "Approx. RRP",

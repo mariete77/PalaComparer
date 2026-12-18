@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct, getDescription, PRODUCTS } from "@/data/products";
+import { productPlayers } from "@/data/players";
 import { getProductImage } from "@/data/product-image";
 import {
   formatPrice,
@@ -86,6 +87,7 @@ export default async function ProductPage({
   const accentVar = p.sport === "padel" ? "var(--accent-padel)" : "var(--accent-tenis)";
 
   const image = getProductImage(p);
+  const playerLinks = productPlayers(p);
   const summary = getPriceSummary(p.id);
   const offers = getOffers(p.id);
   const history = getPriceHistory(p.id);
@@ -203,7 +205,7 @@ export default async function ProductPage({
               className="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-[0.16em] px-2.5 py-1 rounded-full text-black"
               style={{ background: accentVar }}
             >
-              {p.sport === "padel" ? "Pádel" : "Tenis"}
+              {p.sport === "padel" ? t("common.padel") : t("common.tenis")}
             </span>
           </div>
           {image.credit && (
@@ -232,10 +234,32 @@ export default async function ProductPage({
           <h1 className="font-display text-4xl font-bold mt-2 leading-tight text-balance">
             {p.model}
           </h1>
-          {p.player && (
-            <p className="mt-2 text-sm text-muted">
-              🏆 {t("product.eleccionDe")} <span className="text-foreground font-medium">{p.player}</span>
-            </p>
+          {playerLinks.length > 0 && (
+            <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm">
+              <span className="text-muted">🏆 {t("product.eleccionDe")}</span>
+              {playerLinks.map((pl) => (
+                <Link
+                  key={pl.slug}
+                  href={lp(`/jugadores/${pl.slug}`)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-overlay-10 bg-overlay-5 px-3 py-1 text-xs font-medium text-foreground transition-colors hover:border-primary-strong hover:text-primary-strong"
+                >
+                  {pl.name}
+                  <svg
+                    aria-hidden
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M9 6l6 6-6 6" />
+                  </svg>
+                </Link>
+              ))}
+            </div>
           )}
 
           {/* Precio */}
@@ -521,6 +545,40 @@ export default async function ProductPage({
                 )}
               </div>
             )}
+          </div>
+        </section>
+      )}
+
+      {/* Ficha del jugador: cierre del cluster "¿Qué pala usa X?" desde la ficha. */}
+      {playerLinks.length > 0 && (
+        <section className="mb-16">
+          <div className="rounded-2xl border border-overlay-10 bg-overlay-2 p-6 sm:p-8">
+            <p className={`text-[10px] font-bold uppercase tracking-[0.18em] ${accentText}`}>
+              {t("product.jugadorDetras")}
+            </p>
+            <ul className="mt-4 border-t border-overlay-5">
+              {playerLinks.map((pl) => (
+                <li key={pl.slug} className="border-b border-overlay-5">
+                  <Link
+                    href={lp(`/jugadores/${pl.slug}`)}
+                    className="group flex items-center justify-between gap-4 py-3.5"
+                  >
+                    <span className="font-display text-lg font-semibold leading-snug transition-colors group-hover:text-primary-strong">
+                      {t(
+                        p.sport === "padel" ? "product.quePalaUsaJugador" : "product.queRaquetaUsaJugador",
+                        { nombre: pl.name }
+                      )}
+                    </span>
+                    <span
+                      aria-hidden
+                      className="shrink-0 text-muted transition-all group-hover:translate-x-1 group-hover:text-primary-strong"
+                    >
+                      →
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}

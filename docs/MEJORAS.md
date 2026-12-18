@@ -2777,10 +2777,29 @@ Galán causó baja por lesión el 30-oct y entró Javi Leal. Hoy jornada 2: Espa
     primera abierta), sin JS. «¿Por qué cambió de marca?» queda fuera: ningún jugador
     del catálogo tiene dos marcas catalogadas salvo Hurkacz (Yonex + HEAD, sin fuente
     que explique el cambio) → pendiente de fuentes para una v2. Ver Notas.
-14. [ ] **Cerrar gaps de jugadores** — revisar qué jugadores destacados del circuito
+14. [x] **Cerrar gaps de jugadores** — revisar qué jugadores destacados del circuito
     (ej. Paquito Navarro, Chingotto, Stupa, Ale Alonso, Sanyo...) usan palas presentes
     en el catálogo y enlazar sus páginas; añadir campo `player` donde falte. SÓLO con
-    datos verificados. Verificar: coherencia de jugadores + build.
+    datos verificados. Verificar: coherencia de jugadores + build. — **HECHO 2026-12-18**:
+    auditoría primero: los 66 jugadores con página y los 87 productos con `player` ya
+    estaban coherentes (nombres compartidos divididos, alias Tello/Coello/Galán/Tapia/
+    Lamperti/Bela, anotaciones entre paréntesis limpiadas) y no quedaba ninguna pala
+    de pádel del catálogo con jugador verificable sin `player` → el hueco real era el
+    enlace de vuelta: **ninguna ficha de producto enlazaba a la página del jugador**
+    (solo texto plano, y el nombre en bruto del campo `player`, con los "/" y los
+    paréntesis incluidos). Ahora `productPlayers()` (en `src/data/players.ts`, mismas
+    reglas de limpieza que `PLAYERS`) resuelve cada ficha a sus páginas y la ficha
+    pinta (1) el «La elección de» como chips enlazados bajo el H1 y (2) una banda
+    «El jugador detrás» antes de las noticias relacionadas con las preguntas
+    «¿Qué pala usa X? / ¿Qué raqueta usa X?» (EN: «What paddle/racket does X use?»)
+    como anclas hacia `/jugadores/<slug>`. Extra: la cinta de deporte de la foto
+    decía «Pádel» también en la versión inglesa → ahora sale del diccionario
+    (`common.padel` / `common.tenis`). Claves nuevas: `product.jugadorDetras`,
+    `product.quePalaUsaJugador`, `product.queRaquetaUsaJugador` (ES+EN). Ver Notas.
+    Gaps que quedan (no se pueden cerrar sin palas nuevas, es del cron de palas):
+    Mike Yanguas, Coki Nieto, Gonzalo Alfonso, Maxi Arce, Lucas Campagnolo,
+    Claudia Jensen, Iñigo Jofre y Vero Virseda no tienen ningún producto en el
+    catálogo → sin página de jugador.
 
 ### 🏸 Jugadores — demanda real (Search Console, sep 2026)
 
@@ -2866,6 +2885,27 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
 ---
 
 ## Notas (varias noches)
+
+- 2026-12-18 — **Gaps de jugadores (item 14)**: el catálogo ya estaba bien de datos; el hueco
+  era el enlace de vuelta ficha → jugador. `productPlayers()` en `src/data/players.ts` usa
+  las mismas reglas que `PLAYERS` (`canonicalNames` + `playerSlug`), así que un producto con
+  «Hurkacz / Rybakina» o «Djokovic (línea Speed)» enlaza a las páginas reales y no a slugs
+  inventados. Dos piezas en `src/app/[locale]/producto/[id]/page.tsx`: chips enlazados en el
+  «La elección de» bajo el H1 y banda «El jugador detrás» (una fila por jugador, ancla
+  «¿Qué pala/raqueta usa X?») antes de las noticias relacionadas. Verificado sin visión y con
+  visión: build OK, `check:translations` OK (173), ES/EN a 200, `scrollWidth === clientWidth`
+  a 390 y 1280, 0 overflow, enlaces a `/es|/en/jugadores/<slug>` a 200, contraste medido
+  (chip rgb(22,27,38) sobre 7 % en claro; rgb(222,226,242) sobre 5 % en oscuro). Capturas:
+  `docs/screenshots/2026-12-18-jugador-enlace-ficha*.png`. Coste de build: ninguno (la página
+  sigue siendo server component estático).
+  **Pendiente / avisos**: (1) ocho jugadores que salen mucho en las crónicas (Yanguas, Coki
+  Nieto, Gonza Alfonso, Maxi Arce, Lucas Campagnolo, Claudia Jensen, Iñigo Jofre, Vero
+  Virseda) no tienen producto en el catálogo → no hay página que enlazar; depende del cron de
+  palas. (2) Varias crónicas de oct-nov dicen «siguen sin ficha en el catálogo» de jugadores
+  que ya la tienen (Martina Calvo, Ustero, Josemaría, Goñi, Javi Leal, Fran Guerrero, Leo
+  Augsburger): es del cron de noticias o de una pasada de corrección. (3) `ProductCard` de
+  `/palas` y `/raquetas` sigue sin decir de quién es la pala; los chips solo están en la
+  ficha. (4) Próxima noche si no hay Regla 0: item 15 (Finder v2).
 
 - 2026-12-17 — **Regla 0: reglas 2027 ratificadas el 11-dic**. El único hecho grande de la semana (la
   temporada de pádel cerró el 13 y el Next Gen ATP Finals el mismo día) era la ratificación de Barcelona,
