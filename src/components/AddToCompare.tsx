@@ -45,7 +45,7 @@ export default function AddToCompare({ productId }: { productId: string }) {
         onClick={toggle}
         disabled={!selected && isFull}
         aria-pressed={selected}
-        className={`px-6 py-3 rounded-xl font-semibold transition-all duration-200 active:scale-[0.97] ${
+        className={`px-6 py-3 rounded-xl font-semibold transition-[color,background-color,border-color,scale] duration-150 ease-out active:scale-[0.97] ${
           selected
             ? "bg-padel text-black shadow-[0_6px_20px_-8px_rgba(195,244,0,0.55)]"
             : isFull

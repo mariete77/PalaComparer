@@ -102,7 +102,7 @@ export default function Nav() {
           sus hijos `fixed` y recortaría el drawer. */}
       <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-4">
         <div className="max-w-[1280px] mx-auto flex items-center gap-4">
-          <Link href={lp("/")} className="shrink-0 flex items-center gap-3 group transition-transform duration-300 hover:scale-[1.03]">
+          <Link href={lp("/")} className="shrink-0 flex items-center gap-3">
             <Image
               src="/logo-icon.png"
               alt=""

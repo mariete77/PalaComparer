@@ -499,7 +499,7 @@ function Progress({ step }: { step: Step }) {
       {steps.map((s, i) => (
         <div
           key={s}
-          className={`h-1.5 rounded-full transition-all ${
+          className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ease-out ${
             i <= idx ? "w-10 bg-padel" : "w-6 bg-overlay-10"
           }`}
         />

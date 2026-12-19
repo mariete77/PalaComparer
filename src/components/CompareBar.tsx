@@ -57,7 +57,7 @@ export default function CompareBar() {
           </button>
           <Link
             href={lp(`/comparar?ids=${ids.join(",")}`)}
-            className={`px-4 py-2 rounded-lg font-bold text-xs uppercase tracking-widest transition-all flex items-center gap-2 ${
+            className={`px-4 py-2 rounded-lg font-bold text-xs uppercase tracking-widest transition-colors flex items-center gap-2 ${
               ids.length >= 2
                 ? "btn-primary"
                 : "bg-overlay-10 text-muted cursor-not-allowed pointer-events-none"
