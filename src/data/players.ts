@@ -88,6 +88,26 @@ function buildPlayers(): Player[] {
 
 export const PLAYERS: Player[] = buildPlayers();
 
+/**
+ * Jugadores que firman una ficha, ya resueltos a su página `/jugadores/<slug>`.
+ *
+ * Un mismo producto puede llevar varios nombres ("Hurkacz / Rybakina") o una
+ * anotación entre paréntesis ("Djokovic (línea Speed)"): se limpia con las
+ * mismas reglas que `PLAYERS` para no enlazar un slug que no existe.
+ */
+export function productPlayers(product: Product): { name: string; slug: string }[] {
+  if (!product.player) return [];
+  const seen = new Set<string>();
+  const out: { name: string; slug: string }[] = [];
+  for (const name of canonicalNames(product.player)) {
+    const slug = playerSlug(name);
+    if (seen.has(slug)) continue;
+    seen.add(slug);
+    out.push({ name, slug });
+  }
+  return out;
+}
+
 export function getPlayer(slug: string): Player | undefined {
   return PLAYERS.find((p) => p.slug === slug);
 }

@@ -1,6 +1,42 @@
 {
   "$comment": "Manifiesto de fotos reales. Lo escribe `npm run import:images` a partir de scripts/image-sources.json. Clave = id de producto.",
   "images": {
+    "nox-ventus-attack-12k-xtrem-aimar-goni-2027": {
+      "src": "/images/rackets/real/nox-ventus-attack-12k-xtrem-aimar-goni-2027.png",
+      "credit": "© NOX",
+      "source": "https://noxsport.com/products/ventus-attack-12k-xtrem-aimar-goni-2027",
+      "licence": "pendiente"
+    },
+    "nox-equation-hard-advanced-2027": {
+      "src": "/images/rackets/real/nox-equation-hard-advanced-2027.png",
+      "credit": "© NOX",
+      "source": "https://noxsport.com/products/equation-hard-advanced-2027",
+      "licence": "pendiente"
+    },
+    "joma-blast-pro-soft-2027": {
+      "src": "/images/rackets/real/joma-blast-pro-soft-2027.png",
+      "credit": "© Joma / PadelPROShop",
+      "source": "https://www.joma-sport.com/es_ES/pala-de-padel-blast-pro-soft-burdeos-beige/402061.671.html",
+      "licence": "pendiente"
+    },
+    "adidas-crossit-light-2026": {
+      "src": "/images/rackets/real/adidas-crossit-light-2026.png",
+      "credit": "© Adidas / PadelPROShop",
+      "source": "https://padelproshop.com/products/pala-adidas-crossit-light-2026",
+      "licence": "pendiente"
+    },
+    "starvie-shade-2027": {
+      "src": "/images/rackets/real/starvie-shade-2027.png",
+      "credit": "© StarVie / PadelPROShop",
+      "source": "https://padelproshop.com/products/pala-starvie-shade-2027",
+      "licence": "pendiente"
+    },
+    "starvie-phantom-2027": {
+      "src": "/images/rackets/real/starvie-phantom-2027.png",
+      "credit": "© StarVie / PadelPROShop",
+      "source": "https://padelproshop.com/products/pala-starvie-phantom-2027",
+      "licence": "pendiente"
+    },
     "adidas-drive-2024": {
       "src": "/images/rackets/real/adidas-drive-2024.jpg",
       "credit": "© Amazon ES",
@@ -41,6 +77,12 @@
       "src": "/images/rackets/real/black-crown-piton-14-2026.jpg",
       "credit": "© Black Crown",
       "source": "https://blackcrown.es/product/pala-pdel-black-crown-piton-14",
+      "licence": "pendiente"
+    },
+    "black-crown-hurricane-pro-4-0-2026": {
+      "src": "/images/rackets/real/black-crown-hurricane-pro-4-0-2026.jpg",
+      "credit": "© Black Crown",
+      "source": "https://blackcrown.es/product/pala-pdel-black-crown-hurricane-pro-4-0/",
       "licence": "pendiente"
     },
     "bullpadel-flow-2024": {
@@ -91,6 +133,12 @@
       "source": "https://www.bullpadel.com/es/5677-pala-bullpadel-vertex-05.html",
       "licence": "pendiente"
     },
+    "bullpadel-vertex-05-2027": {
+      "src": "/images/rackets/real/bullpadel-vertex-05-2027.png",
+      "credit": "© PadelPROShop",
+      "source": "https://padelproshop.com/products/pala-bullpadel-vertex-05-2027",
+      "licence": "pendiente"
+    },
     "bullpadel-vertex-05-woman-2026": {
       "src": "/images/rackets/real/bullpadel-vertex-05-woman-2026.jpg",
       "credit": "Padel Nuestro",
@@ -107,6 +155,12 @@
       "src": "/images/rackets/real/dunlop-aero-star-pro-2024.jpg",
       "credit": "© Amazon ES",
       "source": "https://www.amazon.es/s?k=dunlop+aero+star+pro+2024",
+      "licence": "pendiente"
+    },
+    "dunlop-galactica-pro-2025": {
+      "src": "/images/rackets/real/dunlop-galactica-pro-2025.png",
+      "credit": "© PadelProShop / Dunlop",
+      "source": "https://padelproshop.com/products/pala-dunlop-galactica-pro",
       "licence": "pendiente"
     },
     "head-bolt-2026": {
@@ -187,10 +241,28 @@
       "source": "https://noxsport.com/products/pala-at10-pro-cup-soft-2026-by-agustin-tapia",
       "licence": "pendiente"
     },
+    "nox-at10-pro-cup-hard-2026": {
+      "src": "/images/rackets/real/nox-at10-pro-cup-hard-2026.png",
+      "credit": "© NOX Sport",
+      "source": "https://noxsport.com/products/pala-at10-pro-cup-hard-2026-by-agustin-tapia",
+      "licence": "pendiente"
+    },
+    "nox-at10-pro-cup-hard-2027": {
+      "src": "/images/rackets/real/nox-at10-pro-cup-hard-2027.png",
+      "credit": "© PadelPROShop / NOX",
+      "source": "https://padelproshop.com/products/pala-nox-at10-pro-cup-hard-by-agustin-tapia-2027",
+      "licence": "pendiente"
+    },
     "nox-x-one-2026": {
       "src": "/images/rackets/real/nox-x-one-2026.png",
       "credit": "© NOX Sport",
       "source": "https://noxsport.com/en/products/pala-x-one",
+      "licence": "pendiente"
+    },
+    "nox-vk10-ventus-control-12k-2026": {
+      "src": "/images/rackets/real/nox-vk10-ventus-control-12k-2026.png",
+      "credit": "© NOX Sport",
+      "source": "https://noxsport.com/en/products/pala-vk10-ventus-12k-by-aranzazu-osoro",
       "licence": "pendiente"
     },
     "siux-diablo-pro-2026": {
@@ -199,8 +271,14 @@
       "source": "https://www.siuxpadel.com/products/siux-diablo-pro-2026-royal-blue",
       "licence": "pendiente"
     },
+    "starvie-black-titan-blue-2027": {
+      "src": "/images/rackets/real/starvie-black-titan-blue-2027.png",
+      "credit": "© StarVie",
+      "source": "https://starvie.com/en/products/padel-racket-black-titan-blue",
+      "licence": "pendiente"
+    },
     "starvie-raptor-2026": {
-      "src": "/images/rackets/real/starvie-raptor-2026.png",
+      "src": "/images/rackets/real/starvie-raptor-2026.jpg",
       "credit": "© StarVie",
       "source": "https://starvie.com/products/raptor",
       "licence": "pendiente"
@@ -212,9 +290,9 @@
       "licence": "pendiente"
     },
     "wilson-bela-v3-2026": {
-      "src": "/images/rackets/real/wilson-bela-v3-2026.jpg",
+      "src": "/images/rackets/real/wilson-bela-v3-2026.png",
       "credit": "© Wilson Sporting Goods",
-      "source": "https://www.wilson.com/es-es/product/bela-v3-padel-wr18650",
+      "source": "https://padelproshop.com/products/pala-wilson-be-la-v3",
       "licence": "pendiente"
     },
     "wilson-endure-pro-v1-2026": {
@@ -460,6 +538,12 @@
       "source": "https://padelproshop.com/products/pala-babolat-viper-3-0-2026-j-lebron",
       "licence": "pendiente"
     },
+    "babolat-viper-3-1-2027-juan-lebron": {
+      "src": "/images/rackets/real/babolat-viper-3-1-2027-juan-lebron.png",
+      "credit": "© Babolat / PadelProShop",
+      "source": "https://padelproshop.com/products/pala-babolat-viper-3-1-2027-j-lebron",
+      "licence": "pendiente"
+    },
     "drop-shot-canyon-pro-10-pablo-lima-2025": {
       "src": "/images/rackets/real/drop-shot-canyon-pro-10-pablo-lima-2025.png",
       "credit": "© PadelProShop",
@@ -490,6 +574,12 @@
       "source": "https://padelproshop.com/products/pala-siux-electra-pro-st4-2025-f-stupaczuk",
       "licence": "pendiente"
     },
+    "siux-fenix-pro-black-2027": {
+      "src": "/images/rackets/real/siux-fenix-pro-black-2027.png",
+      "credit": "© PadelProShop",
+      "source": "https://padelproshop.com/products/pala-siux-fenix-pro-black-2027-leo-augsburger",
+      "licence": "pendiente"
+    },
     "siux-fenix-pro-5-2025": {
       "src": "/images/rackets/real/siux-fenix-pro-5-2025.png",
       "credit": "© PadelProShop",
@@ -518,6 +608,12 @@
       "src": "/images/rackets/real/bullpadel-xplo-premier-padel-2026.png",
       "credit": "© PadelProShop",
       "source": "https://padelproshop.com/products/pala-bullpadel-xplo-premier-padel-2026",
+      "licence": "pendiente"
+    },
+    "bullpadel-xplo-02-2027": {
+      "src": "/images/rackets/real/bullpadel-xplo-02-2027.jpg",
+      "credit": "Padel Nuestro",
+      "source": "https://www.padelnuestro.com/pala-bullpadel-xplo-27-497244-160644-p",
       "licence": "pendiente"
     },
     "bullpadel-vertex-05-geo-premier-padel-2026": {
@@ -628,6 +724,12 @@
       "source": "https://www.amazon.es/s?k=kombat+osorno+2025",
       "licence": "pendiente"
     },
+    "joma-blast-pro-hard-2027": {
+      "src": "/images/rackets/real/joma-blast-pro-hard-2027.jpg",
+      "credit": "© Joma",
+      "source": "https://www.joma-sport.com/en_IE/padel-racket-blast-pro-hard-beige/402057.001.html",
+      "licence": "pendiente"
+    },
     "royal-padel-whip-extreme-2026": {
       "src": "/images/rackets/real/royal-padel-whip-extreme-2026.jpg",
       "credit": "© Amazon ES",
@@ -694,6 +796,12 @@
       "source": "https://www.padelnuestro.com/head-radical-pro-2026",
       "licence": "pendiente"
     },
+    "head-radical-motion-2026": {
+      "src": "/images/rackets/real/head-radical-motion-2026.webp",
+      "credit": "© HEAD",
+      "source": "https://www.head.com/es_ES/product/radical-motion-2026-222046",
+      "licence": "prensa"
+    },
     "wilson-endure-v1-2026": {
       "src": "/images/rackets/real/wilson-endure-v1-2026.png",
       "credit": "© PadelProShop",
@@ -742,10 +850,160 @@
       "source": "https://padelproshop.com/products/pala-starvie-triton-power-2027",
       "licence": "pendiente"
     },
+    "starvie-eternal-2027": {
+      "src": "/images/rackets/real/starvie-eternal-2027.png",
+      "credit": "© PadelPROShop",
+      "source": "https://padelproshop.com/products/pala-starvie-eternal-2027",
+      "licence": "pendiente"
+    },
+    "starvie-metheora-plus-2027": {
+      "src": "/images/rackets/real/starvie-metheora-plus-2027.png",
+      "credit": "© StarVie",
+      "source": "https://starvie.com/en/products/padel-racket-metheora",
+      "licence": "pendiente"
+    },
+    "starvie-triton-balance-2027": {
+      "src": "/images/rackets/real/starvie-triton-balance-2027.png",
+      "credit": "© StarVie",
+      "source": "https://starvie.com/products/triton-balance",
+      "licence": "pendiente"
+    },
     "bullpadel-elite-02-2027": {
       "src": "/images/rackets/real/bullpadel-elite-02-2027.png",
       "credit": "© PadelPROShop",
       "source": "https://padelproshop.com/products/pala-bullpadel-elite-02-2027",
+      "licence": "pendiente"
+    },
+    "bullpadel-flow-2027": {
+      "src": "/images/rackets/real/bullpadel-flow-2027.png",
+      "credit": "© PadelPROShop",
+      "source": "https://padelproshop.com/products/pala-bullpadel-flow-2027",
+      "licence": "pendiente"
+    },
+    "siux-pegasus-pro-2026-lava-orange": {
+      "src": "/images/rackets/real/siux-pegasus-pro-2026-lava-orange.png",
+      "credit": "© PadelProShop",
+      "source": "https://padelproshop.com/products/pala-siux-pegasus-pro-2026-lava-orange",
+      "licence": "pendiente"
+    },
+    "bullpadel-wonder-2027": {
+      "src": "/images/rackets/real/bullpadel-wonder-2027.png",
+      "credit": "© PadelPROShop",
+      "source": "https://padelproshop.com/products/pala-bullpadel-wonder-2027",
+      "licence": "pendiente"
+    },
+    "adidas-metalbone-zz-carbon-2026": {
+      "src": "/images/rackets/real/adidas-metalbone-zz-carbon-2026.png",
+      "credit": "© Adidas / PadelPROShop",
+      "source": "https://padelproshop.com/products/pala-adidas-metalbone-zz-carbon-2026",
+      "licence": "pendiente"
+    },
+    "bullpadel-hack-05-comfort-2027": {
+      "src": "/images/rackets/real/bullpadel-hack-05-comfort-2027.png",
+      "credit": "© PadelPROShop",
+      "source": "https://padelproshop.com/products/pala-bullpadel-hack-05-comfort-2027",
+      "licence": "pendiente"
+    },
+    "siux-obsidian-pro-black-2027": {
+      "src": "/images/rackets/real/siux-obsidian-pro-black-2027.png",
+      "credit": "© PadelPROShop",
+      "source": "https://padelproshop.com/products/pala-siux-obsidian-pro-black-2027",
+      "licence": "pendiente"
+    },
+    "starvie-triton-t-one-2027": {
+      "src": "/images/rackets/real/starvie-triton-t-one-2027.png",
+      "credit": "© PadelPROShop",
+      "source": "https://padelproshop.com/products/pala-starvie-triton-t-one-tamara-icardo-2027",
+      "licence": "pendiente"
+    },
+    "bullpadel-pearl-2027": {
+      "src": "/images/rackets/real/bullpadel-pearl-2027.png",
+      "credit": "© PadelProShop",
+      "source": "https://padelproshop.com/products/pala-bullpadel-pearl-bea-gonzalez-2027",
+      "licence": "pendiente"
+    },
+    "starvie-astrum-2027": {
+      "src": "/images/rackets/real/starvie-astrum-2027.png",
+      "credit": "© PadelPROShop",
+      "source": "https://padelproshop.com/products/pala-starvie-astrum-black-2027",
+      "licence": "pendiente"
+    },
+    "bullpadel-hack-05-hybrid-2027": {
+      "src": "/images/rackets/real/bullpadel-hack-05-hybrid-2027.png",
+      "credit": "© PadelPROShop",
+      "source": "https://padelproshop.com/products/pala-bullpadel-hack-05-hybrid-2027",
+      "licence": "pendiente"
+    },
+    "siux-valkiria-pro-2027": {
+      "src": "/images/rackets/real/siux-valkiria-pro-2027.png",
+      "credit": "© Siux / PadelPROShop",
+      "source": "https://padelproshop.com/products/pala-siux-valkiria-pro-2027-sofia-araujo",
+      "licence": "pendiente"
+    },
+    "starvie-drax-2027": {
+      "src": "/images/rackets/real/starvie-drax-2027.png",
+      "credit": "© StarVie",
+      "source": "https://starvie.com/products/drax",
+      "licence": "pendiente"
+    },
+    "nox-ventus-hybrid-12k-lite-2027": {
+      "src": "/images/rackets/real/nox-ventus-hybrid-12k-lite-2027.png",
+      "credit": "© PadelPROShop",
+      "source": "https://padelproshop.com/products/pala-nox-ventus-hybrid-12k-lite-2027-marina-guinart",
+      "licence": "pendiente"
+    },
+    "oxdog-ultimate-pro-light-2027": {
+      "src": "/images/rackets/real/oxdog-ultimate-pro-light-2027.png",
+      "credit": "© Oxdog / PadelPROShop",
+      "source": "https://padelproshop.com/products/pala-oxdog-ultimate-pro-light-2027",
+      "licence": "pendiente"
+    },
+    "vibor-a-black-mamba-radical-12k-3-0-2026": {
+      "src": "/images/rackets/real/vibor-a-black-mamba-radical-12k-3-0-2026.png",
+      "credit": "© Vibor-A / PadelPROShop",
+      "source": "https://padelproshop.com/products/pala-vibor-a-black-mamba-radical-12k-3-226",
+      "licence": "pendiente"
+    },
+    "wilson-defy-pro-v2-2027": {
+      "src": "/images/rackets/real/wilson-defy-pro-v2-2027.png",
+      "credit": "© Wilson / PadelPROShop",
+      "source": "https://padelproshop.com/products/pala-wilson-defy-pro-v2-go-2-2027",
+      "licence": "pendiente"
+    },
+    "adidas-arrow-hit-2027": {
+      "src": "/images/rackets/real/adidas-arrow-hit-2027.png",
+      "credit": "© adidas / PadelPROShop",
+      "source": "https://padelproshop.com/products/pala-adidas-arrow-hit-2027",
+      "licence": "pendiente"
+    },
+    "head-speed-pro-x-2027-fran-guerrero": {
+      "src": "/images/rackets/real/head-speed-pro-x-2027-fran-guerrero.png",
+      "credit": "© HEAD / PadelPROShop",
+      "source": "https://padelproshop.com/products/pala-head-speed-pro-x-2027-fran-guerrero",
+      "licence": "pendiente"
+    },
+    "oxdog-ultimate-max-2027": {
+      "src": "/images/rackets/real/oxdog-ultimate-max-2027.png",
+      "credit": "© Oxdog",
+      "source": "https://oxdogpadel.com/products/ultimate-max",
+      "licence": "pendiente"
+    },
+    "head-gravity-pro-2027-andrea-ustero": {
+      "src": "/images/rackets/real/head-gravity-pro-2027-andrea-ustero.png",
+      "credit": "© HEAD / PadelPROShop",
+      "source": "https://padelproshop.com/products/pala-head-gravity-pro-2027-andrea-ustero",
+      "licence": "pendiente"
+    },
+    "bullpadel-neuron-02-2027": {
+      "src": "/images/rackets/real/bullpadel-neuron-02-2027.png",
+      "credit": "© Bullpadel / PadelPROShop",
+      "source": "https://padelproshop.com/products/pala-bullpadel-neuron-02-2027",
+      "licence": "pendiente"
+    },
+    "siux-diablo-elite-2027": {
+      "src": "/images/rackets/real/siux-diablo-elite-2027.png",
+      "credit": "© Siux / PadelPROShop",
+      "source": "https://padelproshop.com/products/pala-siux-diablo-elite-2027",
       "licence": "pendiente"
     }
   }

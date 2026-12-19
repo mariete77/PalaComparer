@@ -202,6 +202,18 @@ export function buildItemListSchema(
   };
 }
 
+export function buildFaqSchema(faq: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  };
+}
+
 export function buildOrganizationSchema(locale: Locale = "es") {
   return {
     "@context": "https://schema.org",

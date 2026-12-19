@@ -60,8 +60,9 @@ o `transition-[…]` con las propiedades concretas. La barra de progreso del fin
 sigue animando `width` (es su función), con 300 ms ease-out.
 
 ## 008 — Drawer móvil
-Panel `translateX(100%) → 0` en 300 ms y overlay en fade de 200 ms (solo con
-no-preference). La salida sigue siendo instantánea, que es más rápida que la entrada.
+Sustituido al mergear `main`: ya traía entrada **y salida** del drawer (`drawer-panel-in/out`,
+estado `closing`), mejor que la mía, que solo animaba la entrada. Me quedo con la de `main` y paso su entrada
+a `var(--ease-out)`.
 
 ## 009 — Limpiezas
 - Logo del nav: fuera `hover:scale-[1.03]`; está siempre a la vista, así que el hover era ruido.

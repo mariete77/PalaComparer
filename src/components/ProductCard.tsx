@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,6 +11,7 @@ import { formatPrice } from "@/data/offers";
 import { getRealBestPrice, realDiscountPct } from "@/data/real-best-price";
 import { getRatings } from "@/data/ratings";
 import RatingBar from "@/components/RatingBar";
+import ProductImage from "@/components/ProductImage";
 import { useCompare } from "@/components/CompareContext";
 import { useLocale } from "@/i18n/LocaleContext";
 
@@ -102,7 +102,7 @@ export default function ProductCard({
           )}
           <div ref={revealRef} className="h-full w-full">
             <div className="relative h-full w-full transition-transform duration-300 ease-out group-hover:scale-[1.06]">
-              <Image
+              <ProductImage
                 src={image.src}
                 unoptimized={image.unoptimized}
                 alt={`${product.brand} ${product.model}`}
@@ -177,6 +177,8 @@ export default function ProductCard({
       <button
         onClick={() => (selected ? remove(product.id) : add(product.id))}
         disabled={!selected && isFull}
+        aria-pressed={selected}
+        aria-label={selected ? t("common.quitarComparador") : t("common.anadirComparador")}
         className={`absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-[color,background-color,border-color,scale] duration-150 ease-out active:scale-95 z-10 border ${
           selected
             ? "bg-primary-container text-on-primary border-primary-container scale-110"
@@ -186,7 +188,9 @@ export default function ProductCard({
         }`}
         title={selected ? t("common.quitarComparador") : t("common.anadirComparador")}
       >
-        {selected ? "\u2713" : "+"}
+        <span key={selected ? "on" : "off"} className={selected ? "cmp-check-pop leading-none" : "leading-none"}>
+          {selected ? "\u2713" : "+"}
+        </span>
       </button>
     </div>
   );
