@@ -13,7 +13,7 @@ export default function AddToCompare({ productId }: { productId: string }) {
       <button
         onClick={() => (selected ? remove(productId) : add(productId))}
         disabled={!selected && isFull}
-        className={`px-6 py-3 rounded-xl font-semibold transition-all ${
+        className={`px-6 py-3 rounded-xl font-semibold transition-[color,background-color,border-color,scale] duration-150 ease-out active:scale-[0.97] ${
           selected
             ? "bg-padel text-black"
             : isFull

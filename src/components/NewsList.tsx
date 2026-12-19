@@ -140,7 +140,7 @@ function Chip({
   return (
     <button
       onClick={onClick}
-      className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
+      className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
         active
           ? "bg-padel text-black"
           : "bg-overlay-5 border border-overlay-10 hover:bg-overlay-10"

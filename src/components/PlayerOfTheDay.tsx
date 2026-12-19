@@ -63,11 +63,10 @@ export default function PlayerOfTheDay({
   return (
     <section className="max-w-7xl mx-auto px-6 mb-20 md:mb-28">
       <div className="relative overflow-hidden rounded-2xl border border-overlay-10 bg-surface-container-low">
-        {/* Halo del color del deporte, anclado abajo; casi imperceptible en
-            reposo y crece al hover como el resto de cards de la web. */}
+        {/* Halo del color del deporte, anclado abajo y estático. */}
         <div
           aria-hidden
-          className={`pointer-events-none absolute inset-x-0 bottom-0 h-2/3 transition-opacity duration-500 ${
+          className={`pointer-events-none absolute inset-x-0 bottom-0 h-2/3 ${
             esPadel ? "player-halo-padel" : "player-halo-tenis"
           }`}
         />

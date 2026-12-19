@@ -48,11 +48,12 @@ export default function ProductCard({
 
     gsap.fromTo(
       revealRef.current,
-      { y: 18, opacity: 0, willChange: "transform, opacity" },
+      { y: 12, opacity: 0, willChange: "transform, opacity" },
       {
         y: 0,
         opacity: 1,
-        duration: 0.7,
+        // Se ve en cada listado (catálogo, ofertas, home): corto y discreto.
+        duration: 0.45,
         ease: "power3.out",
         clearProps: "willChange",
         scrollTrigger: {
@@ -176,7 +177,7 @@ export default function ProductCard({
       <button
         onClick={() => (selected ? remove(product.id) : add(product.id))}
         disabled={!selected && isFull}
-        className={`absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-all z-10 border ${
+        className={`absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-[color,background-color,border-color,scale] duration-150 ease-out active:scale-95 z-10 border ${
           selected
             ? "bg-primary-container text-on-primary border-primary-container scale-110"
             : isFull

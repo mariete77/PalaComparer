@@ -74,7 +74,7 @@ export default function OfferTable({ offers, locale }: { offers: Offer[]; locale
                 href={offer.url}
                 target="_blank"
                 rel="noopener noreferrer nofollow sponsored"
-                className={`mt-3 block text-center px-4 py-2 rounded-lg font-bold text-xs uppercase tracking-widest transition-all ${isBest ? "btn-primary" : "border border-outline-variant text-on-surface-variant hover:bg-overlay-5"}`}
+                className={`mt-3 block text-center px-4 py-2 rounded-lg font-bold text-xs uppercase tracking-widest transition-[color,background-color,transform] ${isBest ? "btn-primary" : "border border-outline-variant text-on-surface-variant hover:bg-overlay-5"}`}
               >
                 {t("offers.verTienda")}
               </a>
@@ -145,7 +145,7 @@ export default function OfferTable({ offers, locale }: { offers: Offer[]; locale
                     href={offer.url}
                     target="_blank"
                     rel="noopener noreferrer nofollow sponsored"
-                    className={`inline-block px-4 py-2 rounded-lg font-bold text-xs uppercase tracking-widest transition-all whitespace-nowrap ${
+                    className={`inline-block px-4 py-2 rounded-lg font-bold text-xs uppercase tracking-widest transition-[color,background-color,transform] whitespace-nowrap ${
                       isBest
                         ? "btn-primary"
                         : "border border-outline-variant text-on-surface-variant hover:bg-overlay-5"

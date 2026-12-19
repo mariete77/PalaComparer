@@ -53,7 +53,7 @@ export default function Nav() {
           sus hijos `fixed` y recortaría el drawer. */}
       <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-4">
         <div className="max-w-[1280px] mx-auto flex items-center gap-4">
-          <Link href={lp("/")} className="shrink-0 flex items-center gap-3 group transition-transform duration-300 hover:scale-[1.03]">
+          <Link href={lp("/")} className="shrink-0 flex items-center gap-3">
             <Image
               src="/logo-icon.png"
               alt=""
@@ -114,7 +114,7 @@ export default function Nav() {
             className="drawer-overlay absolute inset-0"
             onClick={() => setOpen(false)}
           />
-          <div className="absolute top-0 right-0 w-72 h-full bg-surface-container border-l border-overlay-8 flex flex-col">
+          <div className="drawer-panel absolute top-0 right-0 w-72 h-full bg-surface-container border-l border-overlay-8 flex flex-col">
             <div className="flex items-center justify-between px-6 h-[72px] border-b border-overlay-8">
               <span className="font-display font-extrabold text-lg text-primary-strong">
                 {t("nav.menu")}
