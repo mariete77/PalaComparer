@@ -4166,6 +4166,31 @@ export const PRODUCTS: Product[] = [
     descriptionEn:
       "The Neuron 02 2027 is the control version of the Neuron line: hybrid shape, 365-375 g and a medium balance around 25.5 cm to steer the game safely and accelerate only when needed. It keeps the Neuron Core heart with PrismLock and Hexacore, adds X-Tend Carbon 3K faces over a MultiEVA (HardEVA) core and a hard feel with a 3D Grain texture that grips the ball for spin. Compared with the more offensive Neuron 02 Edge, this version prioritises manoeuvrability in defence and precision on the bandeja and volley.",
   },
+  {
+    id: "siux-diablo-elite-2027",
+    sport: "padel",
+    brand: "Siux",
+    model: "Diablo Elite 2027",
+    year: 2027,
+    price: 189.9,
+    image: "/images/rackets/siux-diablo-elite-2027.svg",
+    level: ["avanzado"],
+    style: ["polivalente"],
+    player: "Tino Libaak",
+    padel: {
+      shape: "lagrima",
+      weight: "355-375 g",
+      balance: "medio",
+      core: "EVA Mid",
+      faces: "Carbono 3K SC Comfort",
+      surface: "rugosa",
+      hardness: "media",
+    },
+    description:
+      "La Diablo Elite 2027 es la versión más cómoda de la familia Diablo firmada por Tino Libaak: mantiene la forma de lágrima y el balance medio, pero suma algo más de tolerancia que la Diablo Pro con un tacto de 6,5/10. Sus caras de carbono 3K SC Comfort sobre núcleo EVA Mid y su peso de 355-375 g equilibran estabilidad y manejabilidad para defender, construir y atacar sin que ninguna fase del juego domine. Acabado satinado y una base azul grisácea con el gran isotipo rojo de Siux: una polivalente para jugadores avanzados que quieren una sola pala para todo.",
+    descriptionEn:
+      "The Diablo Elite 2027 is the most comfortable take on the Diablo family signed by Tino Libaak: it keeps the teardrop shape and medium balance but adds a little more tolerance than the Diablo Pro with a 6.5/10 feel. Its 3K Carbon SC Comfort faces over an EVA Mid core and its 355-375 g weight balance stability and manoeuvrability to defend, build and attack without any phase of the game taking over. Satin finish and a blue-grey base with Siux's large red logo: an all-round racket for advanced players who want one racket for everything.",
+  },
 ];
 
 export function getProduct(id: string) {
