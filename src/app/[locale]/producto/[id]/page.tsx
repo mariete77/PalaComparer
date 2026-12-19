@@ -310,7 +310,7 @@ export default async function ProductPage({
           </div>
 
           <div className="flex flex-col lg:grid lg:grid-cols-[1fr_380px] gap-8 items-start">
-            <OfferTable offers={offers} locale={locale} />
+            <OfferTable offers={offers} locale={locale} productId={p.id} />
 
             {history.length > 1 && (
               <div className="rounded-2xl bg-overlay-2 border border-overlay-5 p-5">

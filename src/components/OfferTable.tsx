@@ -17,7 +17,16 @@ function checkedLabel(days: number, t: Translator): string {
   return t("offers.haceDias", { n: days });
 }
 
-export default function OfferTable({ offers, locale }: { offers: Offer[]; locale: Locale }) {
+export default function OfferTable({
+  offers,
+  locale,
+  productId,
+}: {
+  offers: Offer[];
+  locale: Locale;
+  /** Para la medición de clics a tienda (OutboundTracker). */
+  productId?: string;
+}) {
   const t: Translator = (key, params) => translate(locale, key, params);
 
   if (offers.length === 0) {
@@ -74,6 +83,12 @@ export default function OfferTable({ offers, locale }: { offers: Offer[]; locale
                 href={offer.url}
                 target="_blank"
                 rel="noopener noreferrer nofollow sponsored"
+                data-outbound="store"
+                data-store={offer.storeId}
+                data-product={productId}
+                data-price={offer.total}
+                data-best={isBest}
+                data-placement="offer-card"
                 className={`mt-3 block text-center px-4 py-2 rounded-lg font-bold text-xs uppercase tracking-widest transition-[color,background-color,transform] ${isBest ? "btn-primary" : "border border-outline-variant text-on-surface-variant hover:bg-overlay-5"}`}
               >
                 {t("offers.verTienda")}
@@ -145,6 +160,12 @@ export default function OfferTable({ offers, locale }: { offers: Offer[]; locale
                     href={offer.url}
                     target="_blank"
                     rel="noopener noreferrer nofollow sponsored"
+                    data-outbound="store"
+                    data-store={offer.storeId}
+                    data-product={productId}
+                    data-price={offer.total}
+                    data-best={isBest}
+                    data-placement="offer-table"
                     className={`inline-block px-4 py-2 rounded-lg font-bold text-xs uppercase tracking-widest transition-[color,background-color,transform] whitespace-nowrap ${
                       isBest
                         ? "btn-primary"

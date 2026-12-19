@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Space_Grotesk, Hanken_Grotesk } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import OutboundTracker from "@/components/OutboundTracker";
 import { Analytics } from "@vercel/analytics/next";
 import { CompareProvider } from "@/components/CompareContext";
 import { LocaleProvider } from "@/i18n/LocaleContext";
@@ -130,6 +131,7 @@ export default async function RootLayout({
           </CompareProvider>
           <Footer />
           {GA_ID ? <GoogleAnalytics gaId={GA_ID} /> : null}
+          {GA_ID ? <OutboundTracker /> : null}
           {/* Vercel Analytics: visitas y páginas vistas. Solo recoge datos en el
             despliegue de Vercel; en local no envía nada. */}
           <Analytics />
