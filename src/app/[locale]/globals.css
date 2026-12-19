@@ -325,6 +325,12 @@ html[data-theme="light"] .prose-invert {
   border-top: 1px solid var(--hairline);
 }
 
+/* Finder: la tarjeta va pegada a su panel «Por qué esta pala». Anulamos el
+   salto al hover para que tarjeta y razones se lean como una sola pieza. */
+.finder-result .card-split:hover {
+  transform: none;
+}
+
 /* Badge de descuento real: entra con un "pop" elástico la primera vez que
    el card entra en viewport. El @media evita animarlo con motion reduce. */
 @keyframes deal-pop {

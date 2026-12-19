@@ -2824,9 +2824,16 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
 
 ### 🎯 Recomendaciones
 
-15. [ ] **Finder v2** — ampliar el quiz con presupuesto máximo y frecuencia de juego, y
+15. [x] **Finder v2** — ampliar el quiz con presupuesto máximo y frecuencia de juego, y
     mostrar "por qué esta pala" (3 razones basadas en specs → ratings). Verificar:
-    build + screenshot del resultado del finder.
+    build + screenshot del resultado del finder. — **HECHO 2026-12-19**: paso nuevo
+    «¿Cuántos días juegas a la semana?» (1 día o menos / 2-3 / 4+), motor en
+    `src/data/finder.ts` (encaje 0–99: estilo 30 · nivel 20 · prioridad 15 ·
+    frecuencia 15 · año 10 · margen de precio 10), panel «Por qué esta pala» en cada
+    resultado con 3 razones sacadas de specs y ratings 1–10 de `ratings.ts`, badge de
+    encaje (★ el primero) y resumen de respuestas en la cabecera. En tenis las razones
+    citan specs duras (tamiz, RA, peso, swingweight) porque los ratings de tenis se
+    mueven en 2–5 y leer «control 3/10» en una raqueta de control confundía. ES+EN.
 16. [ ] **"Parecidas a esta"** — en cada ficha, 3 palas con mayor similitud (scoring
     self-hosted por forma/peso/balance/núcleo/caras/nivel) explicando el parecido.
     Verificar: build + screenshot de ficha.
@@ -2885,6 +2892,25 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
 ---
 
 ## Notas (varias noches)
+
+- 2026-12-19 — **Finder v2 (item 15)**. Sin torneo en curso (la temporada Premier Padel cerró
+  el 13-dic y el tenis está en parón): tocaba backlog. El quiz pasa a 6 pasos con
+  **frecuencia de juego** (ocasional / habitual / intenso) y el resultado enseña **por qué
+  cada pala** con 3 razones + % de encaje. Lógica fuera del componente en
+  `src/data/finder.ts` (reutilizable): `recommend()` filtra deporte+nivel+estilo+tope y
+  ordena por encaje; `buildReasons()` encadena estilo↔forma/balance→rating de potencia o
+  control, prioridad↔peso/balance/punto dulce, frecuencia↔dureza/rígidez y, si la
+  frecuencia no encaja ≥0.7, precio bajo tope. Filtros duros sin cambios (nivel y estilo
+  siguen siendo obligatorios) y el estado vacío con «lo más cerca» sigue igual. En tenis
+  las razones no citan ratings numéricos: `ratings.ts` da valores 2–5 en raquetas (RA/peso
+  comprimen la escala) y «perfil de control (3/10)» quedaba raro; se citan tamiz, RA, peso y
+  swingweight. OJO futuro: si se recalibra `tennisRatings()` (base 3 y deltas pequeños),
+  revisar las barras compactas de las fichas de tenis. Verificado: `check:translations` OK
+  (173), build OK, Playwright ES/EN/móvil: 6 resultados × 3 razones, sin `{placeholders}`,
+  `scrollWidth === clientWidth` a 390 y 1280, 6/6 imágenes cargadas, estado vacío OK (3
+  «lo más cerca»). Capturas: `docs/screenshots/2026-12-19-finder-v2{,-en,-movil}.png`.
+  Orden: item 15 hecho; siguiente sin marcar = **item 16 («Parecidas a esta»)**.
+  - `llms.txt`: descripción del Finder actualizada con frecuencia y razones.
 
 - 2026-12-18 — **Gaps de jugadores (item 14)**: el catálogo ya estaba bien de datos; el hueco
   era el enlace de vuelta ficha → jugador. `productPlayers()` en `src/data/players.ts` usa

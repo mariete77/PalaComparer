@@ -199,6 +199,48 @@ const es = {
     prioridadEstabilidad: "Estabilidad y pegada",
     prioridadEstabilidadDesc: "Para empujar la bola, jugar agresivo y dar más peso a los golpes de ataque.",
     preguntaPresupuesto: "¿Cuál es tu presupuesto máximo?",
+    preguntaFrecuencia: "¿Cuántos días juegas a la semana?",
+    frecuencia: {
+      ocasional: "1 día o menos",
+      habitual: "2 o 3 días",
+      intenso: "4 días o más",
+    },
+    frecuenciaOcasionalDesc: "Juego de vez en cuando o solo los fines de semana.",
+    frecuenciaHabitualDesc: "Partidos cada semana, sin una rutina fija de entreno.",
+    frecuenciaIntensoDesc: "Entreno o compito varias veces por semana.",
+    prioridad: {
+      manejo: "Manejabilidad",
+      equilibrio: "Equilibrio",
+      estabilidad: "Estabilidad",
+    },
+    porQue: "Por qué esta {arma}",
+    encaje: "{pct} % de encaje",
+    razonEstiloPotencia:
+      "{forma} y balance {balance}: perfil de potencia ({potencia}/10) para rematar y jugar hacia adelante.",
+    razonEstiloControl:
+      "{forma} y balance {balance}: perfil de control ({control}/10) para defender y colocar.",
+    razonEstiloPolivalente:
+      "{forma} y balance {balance}: {potencia}/10 en potencia y {control}/10 en control.",
+    razonEstiloPotenciaTenis:
+      "Tamiz de {cabeza} in² y {rigidez} RA: las dos specs que más suman en potencia y saque.",
+    razonEstiloControlTenis:
+      "Tamiz de {cabeza} in² y {rigidez} RA: las dos specs que más pesan en control y dirección.",
+    razonEstiloPolivalenteTenis:
+      "Tamiz de {cabeza} in² y {rigidez} RA: equilibrio entre control y potencia.",
+    razonPrioridadManejo: "Balance {balance} y {peso}: {manejo}/10 en manejabilidad.",
+    razonPrioridadManejoTenis:
+      "{peso} g y {swing} de swingweight: los números que mandan en manejabilidad.",
+    razonPrioridadEquilibrio:
+      "Punto dulce {dulce}/10 y control {control}/10: perdona sin renunciar al golpe.",
+    razonPrioridadEquilibrioTenis:
+      "{peso} g y {swing} de swingweight: equilibrio entre estabilidad y manejo.",
+    razonPrioridadEstabilidad:
+      "Potencia {potencia}/10 y punto dulce {dulce}/10: pegada con margen de error.",
+    razonPrioridadEstabilidadTenis:
+      "{peso} g y {swing} de swingweight: peso y swingweight para golpear estable.",
+    razonFrecuencia: "Núcleo {nucleo} con dureza {dureza}: encaja con tu ritmo ({frecuencia}).",
+    razonFrecuenciaTenis: "Rigidez {rigidez} RA: encaja con tu ritmo ({frecuencia}).",
+    razonPrecio: "Mejor precio {precio}, dentro de tu tope de {tope} €.",
     atras: "Atrás",
     verRecomendaciones: "Ver recomendaciones",
     tusRecomendaciones: "Tus recomendaciones",
@@ -566,6 +608,48 @@ const en = {
     prioridadEstabilidad: "Stability and punch",
     prioridadEstabilidadDesc: "For driving the ball, playing aggressively and adding weight to attacking shots.",
     preguntaPresupuesto: "What's your maximum budget?",
+    preguntaFrecuencia: "How many days a week do you play?",
+    frecuencia: {
+      ocasional: "1 day or less",
+      habitual: "2 or 3 days",
+      intenso: "4 days or more",
+    },
+    frecuenciaOcasionalDesc: "I play now and then or only at weekends.",
+    frecuenciaHabitualDesc: "Weekly matches, no fixed training routine.",
+    frecuenciaIntensoDesc: "I train or compete several times a week.",
+    prioridad: {
+      manejo: "Maneuverability",
+      equilibrio: "Balance",
+      estabilidad: "Stability",
+    },
+    porQue: "Why this {arma}",
+    encaje: "{pct}% match",
+    razonEstiloPotencia:
+      "{forma} shape, {balance} balance: power profile ({potencia}/10) for smashing and playing forward.",
+    razonEstiloControl:
+      "{forma} shape, {balance} balance: control profile ({control}/10) for defending and placing the ball.",
+    razonEstiloPolivalente:
+      "{forma} shape, {balance} balance: {potencia}/10 power and {control}/10 control.",
+    razonEstiloPotenciaTenis:
+      "{cabeza} in² head and {rigidez} RA: the two specs that add most power and serve speed.",
+    razonEstiloControlTenis:
+      "{cabeza} in² head and {rigidez} RA: the two specs that matter most for control and direction.",
+    razonEstiloPolivalenteTenis:
+      "{cabeza} in² head and {rigidez} RA: balanced between control and power.",
+    razonPrioridadManejo: "{peso} and {balance} balance: {manejo}/10 maneuverability.",
+    razonPrioridadManejoTenis:
+      "{peso} g and {swing} swingweight: the numbers that drive maneuverability.",
+    razonPrioridadEquilibrio:
+      "{dulce}/10 sweet spot and {control}/10 control: forgiving without giving up punch.",
+    razonPrioridadEquilibrioTenis:
+      "{peso} g and {swing} swingweight: balance between stability and maneuverability.",
+    razonPrioridadEstabilidad:
+      "{potencia}/10 power and {dulce}/10 sweet spot: punch with room for error.",
+    razonPrioridadEstabilidadTenis:
+      "{peso} g and {swing} swingweight: weight and swingweight for a stable hit.",
+    razonFrecuencia: "{nucleo} core, {dureza} hardness: fits your schedule ({frecuencia}).",
+    razonFrecuenciaTenis: "{rigidez} RA stiffness: fits your schedule ({frecuencia}).",
+    razonPrecio: "Best price {precio}, within your {tope} € cap.",
     atras: "Back",
     verRecomendaciones: "See recommendations",
     tusRecomendaciones: "Your recommendations",

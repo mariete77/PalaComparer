@@ -1,18 +1,23 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import Link from "next/link";
 import { PRODUCTS, Sport, Level, PlayStyle, type Product } from "@/data/products";
 import { getBestPrice, formatPrice } from "@/data/offers";
 import { getProductImage } from "@/data/product-image";
+import {
+  recommend,
+  type FinderRecommendation,
+  type Frequency,
+  type HandPriority,
+} from "@/data/finder";
 import ProductCard from "@/components/ProductCard";
 import ProductImage from "@/components/ProductImage";
 import { PadelIcon, TennisIcon } from "@/components/icons";
 import { useLocale } from "@/i18n/LocaleContext";
 import { translate, type TranslationKey } from "@/i18n/locales";
 
-type Step = "sport" | "level" | "style" | "priority" | "budget" | "results";
-type HandPriority = "manejo" | "equilibrio" | "estabilidad";
+type Step = "sport" | "level" | "frequency" | "style" | "priority" | "budget" | "results";
 
 export default function FinderPage() {
   const { locale, lp, t } = useLocale();
@@ -20,38 +25,21 @@ export default function FinderPage() {
   const [step, setStep] = useState<Step>("sport");
   const [sport, setSport] = useState<Sport | null>(null);
   const [level, setLevel] = useState<Level | null>(null);
+  const [frequency, setFrequency] = useState<Frequency | null>(null);
   const [style, setStyle] = useState<PlayStyle | null>(null);
   const [priority, setPriority] = useState<HandPriority | null>(null);
   const [budget, setBudget] = useState<number>(350);
 
-  const recommendations = useMemo(() => {
-    if (!sport) return [];
-    // El presupuesto se compara contra el mejor precio de tienda, no contra el
-    // PVP: es lo que el usuario va a pagar de verdad.
-    const priceOf = (id: string, pvp: number) => getBestPrice(id) ?? pvp;
+  // Traduce etiquetas del catálogo (forma, balance, dureza…) para las razones.
+  const term = useCallback(
+    (key: string) => translate(locale, key as TranslationKey),
+    [locale]
+  );
 
-    let pool = PRODUCTS.filter(
-      (p) => p.sport === sport && priceOf(p.id, p.price) <= budget
-    );
-    if (level) pool = pool.filter((p) => p.level.includes(level));
-    if (style) pool = pool.filter((p) => p.style.includes(style));
-    // Score: exact style match first, then year desc, then price asc
-    return pool
-      .sort((a, b) => {
-        const scoreA =
-          (style && a.style.includes(style) ? 10 : 0) +
-          preferenceScore(a, priority) +
-          (a.year >= 2024 ? 5 : 0) -
-          priceOf(a.id, a.price) / 100;
-        const scoreB =
-          (style && b.style.includes(style) ? 10 : 0) +
-          preferenceScore(b, priority) +
-          (b.year >= 2024 ? 5 : 0) -
-          priceOf(b.id, b.price) / 100;
-        return scoreB - scoreA;
-      })
-      .slice(0, 6);
-  }, [sport, level, style, priority, budget]);
+  const recommendations = useMemo(() => {
+    if (!sport || !level || !frequency || !style || !priority) return [];
+    return recommend({ sport, level, frequency, style, priority, budget }, term);
+  }, [sport, level, frequency, style, priority, budget, term]);
 
   // Sin resultados, el filtro de presupuesto es casi siempre el culpable: el
   // catálogo rara vez se queda corto de palas del nivel/estilo pedido, pero sí
@@ -99,6 +87,7 @@ export default function FinderPage() {
     setStep("sport");
     setSport(null);
     setLevel(null);
+    setFrequency(null);
     setStyle(null);
     setPriority(null);
     setBudget(350);
@@ -143,9 +132,25 @@ export default function FinderPage() {
               ]}
               onSelect={(v) => {
                 setLevel(v as Level);
-                setStep("style");
+                setStep("frequency");
               }}
               onBack={() => setStep("sport")}
+            />
+          )}
+
+          {step === "frequency" && (
+            <QuestionStep
+              question={t("finder.preguntaFrecuencia")}
+              options={[
+                { value: "ocasional", label: t("finder.frecuencia.ocasional"), desc: t("finder.frecuenciaOcasionalDesc") },
+                { value: "habitual", label: t("finder.frecuencia.habitual"), desc: t("finder.frecuenciaHabitualDesc") },
+                { value: "intenso", label: t("finder.frecuencia.intenso"), desc: t("finder.frecuenciaIntensoDesc") },
+              ]}
+              onSelect={(v) => {
+                setFrequency(v as Frequency);
+                setStep("style");
+              }}
+              onBack={() => setStep("level")}
             />
           )}
 
@@ -161,7 +166,7 @@ export default function FinderPage() {
                 setStyle(v as PlayStyle);
                 setStep("priority");
               }}
-              onBack={() => setStep("level")}
+              onBack={() => setStep("frequency")}
             />
           )}
 
@@ -197,6 +202,7 @@ export default function FinderPage() {
                 value={budget}
                 onChange={(e) => setBudget(Number(e.target.value))}
                 className="w-full max-w-md accent-lime-400 mb-10"
+                aria-label={t("finder.preguntaPresupuesto")}
               />
               <div className="flex items-center justify-center gap-3">
                 <button
@@ -229,15 +235,17 @@ export default function FinderPage() {
             <p className="text-muted mt-3">
               {level && translate(locale, `catalog.nivel.${level}`)} ·{" "}
               {style && translate(locale, `catalog.estilo.${style}`)} ·{" "}
+              {priority && t(`finder.prioridad.${priority}` as TranslationKey)} ·{" "}
+              {frequency && t(`finder.frecuencia.${frequency}` as TranslationKey)} ·{" "}
               {t("finder.hasta")} {budget} €
             </p>
           </div>
 
           {recommendations.length > 0 ? (
             <>
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-10">
-                {recommendations.map((p) => (
-                  <ProductCard key={p.id} product={p} bestPrice={getBestPrice(p.id)} />
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+                {recommendations.map((rec, i) => (
+                  <FinderResultCard key={rec.product.id} rec={rec} best={i === 0} />
                 ))}
               </div>
               <div className="text-center">
@@ -267,6 +275,63 @@ export default function FinderPage() {
         </div>
       )}
     </div>
+  );
+}
+
+/**
+ * Tarjeta de resultado: ProductCard + panel "Por qué esta pala" con el
+ * porcentaje de encaje y tres razones sacadas de specs y valoraciones 1–10.
+ */
+function FinderResultCard({
+  rec,
+  best,
+}: {
+  rec: FinderRecommendation;
+  best: boolean;
+}) {
+  const { t } = useLocale();
+  const product = rec.product;
+  const arma = product.sport === "tenis" ? t("common.tenisLower") : t("common.padelLower");
+
+  return (
+    <article className="finder-result flex flex-col">
+      <div className="flex flex-1 flex-col">
+        <ProductCard product={product} bestPrice={getBestPrice(product.id)} />
+      </div>
+      <div
+        className={`relative mt-2 flex flex-1 flex-col rounded-2xl border p-3.5 transition-colors ${
+          best
+            ? "border-primary-container/40 bg-primary-container/[0.06]"
+            : "border-overlay-10 bg-surface-container-low/60"
+        }`}
+      >
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-padel-strong">
+            {t("finder.porQue", { arma })}
+          </p>
+          <span
+            className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums ${
+              best
+                ? "bg-primary-container text-on-primary"
+                : "bg-overlay-5 text-on-surface"
+            }`}
+          >
+            {best ? "★ " : ""}
+            {t("finder.encaje", { pct: rec.score })}
+          </span>
+        </div>
+        <ul className="mt-2.5 space-y-1.5">
+          {rec.reasons.map((r, i) => (
+            <li key={i} className="flex gap-2 text-xs leading-snug text-muted">
+              <span aria-hidden="true" className="mt-px shrink-0 font-bold text-primary-strong">
+                ✓
+              </span>
+              <span>{t(r.key, r.params)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
   );
 }
 
@@ -427,7 +492,7 @@ function EmptyResults({
 }
 
 function Progress({ step }: { step: Step }) {
-  const steps = ["sport", "level", "style", "priority", "budget"];
+  const steps = ["sport", "level", "frequency", "style", "priority", "budget"];
   const idx = steps.indexOf(step);
   return (
     <div className="flex items-center justify-center gap-2 mt-6">
@@ -441,23 +506,6 @@ function Progress({ step }: { step: Step }) {
       ))}
     </div>
   );
-}
-
-function preferenceScore(product: (typeof PRODUCTS)[number], priority: HandPriority | null) {
-  if (!priority) return 0;
-
-  if (product.padel) {
-    const weights = product.padel.weight.match(/\d+/g)?.map(Number) ?? [];
-    const weight = weights.length > 1 ? (weights[0] + weights[1]) / 2 : weights[0] ?? 0;
-    if (priority === "manejo") return (product.padel.balance === "bajo" ? 4 : 0) + (weight <= 365 ? 2 : 0);
-    if (priority === "equilibrio") return (product.padel.balance === "medio" ? 4 : 0) + (product.style.includes("polivalente") ? 2 : 0);
-    return (product.padel.balance === "alto" ? 4 : 0) + (weight >= 365 ? 2 : 0);
-  }
-
-  const weight = product.tenis?.weightStrung ?? 0;
-  if (priority === "manejo") return weight <= 300 ? 4 : 0;
-  if (priority === "equilibrio") return weight >= 300 && weight <= 315 ? 4 : 0;
-  return weight >= 315 ? 4 : 0;
 }
 
 function QuestionStep({
