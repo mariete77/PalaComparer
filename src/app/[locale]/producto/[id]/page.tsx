@@ -5,7 +5,6 @@ import { productPlayers } from "@/data/players";
 import { getProductImage } from "@/data/product-image";
 import {
   formatPrice,
-  getBestPrice,
   getOffers,
   getPriceHistory,
   getPriceSummary,
@@ -16,7 +15,7 @@ import { buildProductSchema, buildBreadcrumbSchema } from "@/data/schema";
 import { getVerdict } from "@/data/verdict";
 import JsonLd from "@/components/JsonLd";
 import AddToCompare from "@/components/AddToCompare";
-import ProductCard from "@/components/ProductCard";
+import SimilarProducts from "@/components/SimilarProducts";
 import OfferTable from "@/components/OfferTable";
 import PriceHistoryChart from "@/components/PriceHistoryChart";
 import type { Metadata } from "next";
@@ -141,13 +140,6 @@ export default async function ProductPage({
             },
           ]
         : [];
-
-  const similares = PRODUCTS.filter(
-    (x) =>
-      x.id !== p.id &&
-      x.sport === p.sport &&
-      (x.style.some((s) => p.style.includes(s)) || x.brand === p.brand)
-  ).slice(0, 4);
 
   const listado = p.sport === "padel" ? "/palas" : "/raquetas";
 
@@ -612,23 +604,8 @@ export default async function ProductPage({
         </section>
       )}
 
-      {/* Similares */}
-      {similares.length > 0 && (
-        <section>
-          <h2 className="font-display text-2xl font-bold mb-6">
-            {t("product.tambienInteresa")}
-          </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {similares.map((s) => (
-              <ProductCard
-                key={s.id}
-                product={s}
-                bestPrice={getBestPrice(s.id)}
-              />
-            ))}
-          </div>
-        </section>
-      )}
+      {/* Parecidas a esta — similitud por specs, con el porqué */}
+      <SimilarProducts product={p} locale={locale} />
     </div>
   );
 }

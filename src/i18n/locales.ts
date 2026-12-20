@@ -328,6 +328,21 @@ const es = {
       dura: "Dura",
     },
   },
+  similar: {
+    mismaForma: "Misma forma ({forma})",
+    mismoBalance: "Mismo balance ({balance})",
+    pesoCasiIgual: "Peso casi idéntico ({peso})",
+    mismoNucleo: "Mismo núcleo ({nucleo})",
+    mismaCara: "Misma cara ({caras})",
+    mismaDureza: "Misma dureza ({dureza})",
+    mismoNivel: "Mismo nivel ({nivel})",
+    mismoEstilo: "Mismo estilo ({estilo})",
+    mismoTamiz: "Mismo tamiz ({tamiz} in²)",
+    pesoEncordada: "Peso encordada casi igual ({peso} g)",
+    mismoPatron: "Mismo patrón ({patron})",
+    rigidezCasiIgual: "Rigidez casi igual (RA {ra})",
+    swingweightParecido: "Swingweight parecido ({sw})",
+  },
   product: {
     ilustracionOrientativa: "Ilustración orientativa",
     eleccionDe: "La elección de",
@@ -348,6 +363,14 @@ const es = {
     hablamosPala: "Hablamos de esta pala",
     hablamosRaqueta: "Hablamos de esta raqueta",
     tambienInteresa: "También te puede interesar",
+    parecidasEyebrow: "Similitud de specs",
+    parecidasTitulo: "Parecidas a esta",
+    parecidasSubPala:
+      "Las tres palas del catálogo con las especificaciones más cercanas — y por qué se parecen.",
+    parecidasSubRaqueta:
+      "Las tres raquetas del catálogo con las especificaciones más cercanas — y por qué se parecen.",
+    parecidasPorQue: "Por qué se parece",
+    parecidasAfinidad: "{pct}% afinidad",
     inicio: "Inicio",
     // Ficha v2
     verTiendas: "Ver {n} tiendas",
@@ -736,6 +759,21 @@ const en = {
       dura: "Hard",
     },
   },
+  similar: {
+    mismaForma: "Same shape ({forma})",
+    mismoBalance: "Same balance ({balance})",
+    pesoCasiIgual: "Nearly identical weight ({peso})",
+    mismoNucleo: "Same core ({nucleo})",
+    mismaCara: "Same face material ({caras})",
+    mismaDureza: "Same hardness ({dureza})",
+    mismoNivel: "Same level ({nivel})",
+    mismoEstilo: "Same play style ({estilo})",
+    mismoTamiz: "Same head size ({tamiz} in²)",
+    pesoEncordada: "Nearly identical strung weight ({peso} g)",
+    mismoPatron: "Same string pattern ({patron})",
+    rigidezCasiIgual: "Nearly identical stiffness (RA {ra})",
+    swingweightParecido: "Similar swingweight ({sw})",
+  },
   product: {
     ilustracionOrientativa: "Illustrative image",
     eleccionDe: "Choice of",
@@ -756,6 +794,14 @@ const en = {
     hablamosPala: "About this paddle",
     hablamosRaqueta: "About this racket",
     tambienInteresa: "You may also like",
+    parecidasEyebrow: "Spec similarity",
+    parecidasTitulo: "Similar to this one",
+    parecidasSubPala:
+      "The three paddles in the catalogue with the closest specs — and why they match.",
+    parecidasSubRaqueta:
+      "The three rackets in the catalogue with the closest specs — and why they match.",
+    parecidasPorQue: "Why it is close",
+    parecidasAfinidad: "{pct}% match",
     inicio: "Home",
     // Ficha v2
     verTiendas: "See {n} stores",

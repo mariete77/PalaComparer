@@ -2834,9 +2834,24 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
     encaje (★ el primero) y resumen de respuestas en la cabecera. En tenis las razones
     citan specs duras (tamiz, RA, peso, swingweight) porque los ratings de tenis se
     mueven en 2–5 y leer «control 3/10» en una raqueta de control confundía. ES+EN.
-16. [ ] **"Parecidas a esta"** — en cada ficha, 3 palas con mayor similitud (scoring
+16. [x] **"Parecidas a esta"** — en cada ficha, 3 palas con mayor similitud (scoring
     self-hosted por forma/peso/balance/núcleo/caras/nivel) explicando el parecido.
-    Verificar: build + screenshot de ficha.
+    Verificar: build + screenshot de ficha. — **HECHO 2026-12-20**: motor propio
+    `src/data/similar.ts` (scoring 0–100 con specs reales: pádel → forma 20 · peso 14 ·
+    balance 12 · núcleo 12 · caras 10 · dureza 8 · superficie 4 · nivel 10 · estilo 10;
+    tenis → tamiz 22 · peso encordada 16 · patrón 14 · rigidez 14 · balance 10 ·
+    swingweight 10 · nivel 8 · estilo 6; umbral mínimo 45 y familias normalizadas de
+    núcleo EVA/carbono para que «EVA Soft Performance» y «EVA Soft» cuenten como el
+    mismo material). Bloque nuevo `src/components/SimilarProducts.tsx` sustituye a la
+    rejilla genérica «También te puede interesar»: 3 tarjetas con badge de afinidad
+    (★ la primera), barra de progreso y hasta 3 razones traducidas ES+EN con los
+    criterios que más han sumado (p. ej. «Misma forma (diamante)», «Peso casi idéntico
+    (365-375 g)», «Mismo tamiz (98 in²)»). Claves `similar.*` y `product.parecidas*` en
+    `src/i18n/locales.ts`. Verificación: build OK + check:translations OK (174
+    productos); 0 de 174 fichas se quedan sin 3 parecidas (top mínimo 62%); DOM
+    comprobado en ES (pala), EN (raqueta) y móvil 390 px (sin overflow horizontal,
+    grid a 1 columna); screenshots `docs/screenshots/2026-12-20-parecidas-es-pala.png`,
+    `-en-tenis.png` y `-mobile.png`.
 17. [ ] **Matchmaking por jugador** — en la página de cada jugador: "¿Te gusta el estilo
     de X? Prueba estas palas" (similitud con la suya). Verificar: build + screenshot.
 18. [ ] **Listas curadas** — "Mejores palas por nivel" (principiante/intermedio/
@@ -3615,4 +3630,8 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
   nació de las búsquedas de Search Console que pasó Mario.
 
 _(Aquí el agente nocturno apunta huecos detectados: palas que faltan, noticias
-importantes, ideas nuevas, mejoras pendientes de una tarea marcada.)_
+importantes, ideas nuevas, mejoras pendientes de una tarea marcada.)_- 2026-12-20 — Temporada de pádel cerrada (Finals de Barcelona, 13-dic) y tenis de
+  vacaciones: sin torneo en curso → protocolo normal, item 16. El motor
+  `getSimilarProducts(product, locale, limit)` de `src/data/similar.ts` sirve tal cual
+  para el item 17 (matchmaking por jugador: basta pasarle la pala del jugador y filtrar
+  el resultado para quitar su propia ficha).
