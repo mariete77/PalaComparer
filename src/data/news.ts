@@ -153,6 +153,7 @@ import { metadata as finalsFinalDomingo } from "@/content/noticias/premier-padel
 import { metadata as finalsCampeonesLebron } from "@/content/noticias/premier-padel-finals-2026-lebron-augsburger-campeones.mdx";
 import { metadata as ariJosemariaReunion } from "@/content/noticias/ari-sanchez-josemaria-vuelven-juntas-2027.mdx";
 import { metadata as reglasRanking2027 } from "@/content/noticias/premier-padel-2027-reglas-ranking-21-torneos.mdx";
+import { metadata as padelBrisbane2032 } from "@/content/noticias/padel-brisbane-2032-coi-fuera-listas-abril-2027.mdx";
 
 /**
  * Traducciones EN de los metadatos de cada artículo. Las ES vienen del propio
@@ -1014,6 +1015,19 @@ const EN_META: Record<string, { title: string; excerpt: string; tags: string[] }
       "Rules",
     ],
   },
+  "padel-brisbane-2032-coi-fuera-listas-abril-2027": {
+    title:
+      "The IOC leaves padel off its Brisbane 2032 lists, but one door stays open: April 2027",
+    excerpt:
+      "The IOC Executive Board recommends 38 disciplines and sends 18 more to a comparison for nine places; padel is on neither list. The FIP responds that its route is the four extra sports the Australian organisers can propose, to be decided at the 147th IOC Session (28 April–1 May 2027).",
+    tags: [
+      "Brisbane 2032",
+      "IOC",
+      "FIP",
+      "Olympic Games",
+      "Olympic padel",
+    ],
+  },
 };
 
 /**
@@ -1153,6 +1167,7 @@ export const ARTICLES: Article[] = [
   localize({ slug: "premier-padel-finals-2026-lebron-augsburger-campeones", ...finalsCampeonesLebron }),
   localize({ slug: "ari-sanchez-josemaria-vuelven-juntas-2027", ...ariJosemariaReunion }),
   localize({ slug: "premier-padel-2027-reglas-ranking-21-torneos", ...reglasRanking2027 }),
+  localize({ slug: "padel-brisbane-2032-coi-fuera-listas-abril-2027", ...padelBrisbane2032 }),
 ].sort((a, b) => b.date.localeCompare(a.date));
 
 export function getArticle(slug: string): Article | undefined {
