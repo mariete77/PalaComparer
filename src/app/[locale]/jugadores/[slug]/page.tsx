@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PRODUCTS, type Product } from "@/data/products";
+import { type Product } from "@/data/products";
 import { PLAYERS, getPlayer, type Player } from "@/data/players";
 import { getBestPrice, formatPrice } from "@/data/offers";
 import { getProductImage } from "@/data/product-image";
@@ -12,7 +12,7 @@ import { LOCALES, isLocale, localePath, type Locale } from "@/i18n/locales";
 import { buildBreadcrumbSchema, buildFaqSchema } from "@/data/schema";
 import { absoluteLocaleUrl } from "@/data/site";
 import JsonLd from "@/components/JsonLd";
-import ProductCard from "@/components/ProductCard";
+import SimilarProducts from "@/components/SimilarProducts";
 import RatingBar from "@/components/RatingBar";
 import ProductImage from "@/components/ProductImage";
 
@@ -136,55 +136,6 @@ function rowSpecs(p: Product, locale: Locale): string {
     }`;
   }
   return "";
-}
-
-/**
- * Similitud honesta entre dos modelos del mismo deporte: se calcula solo con
- * specs verificadas (forma, balance, goma, tamiz, peso, patrón, rigidez) y con
- * el estilo de juego catalogado. Nunca con opiniones ni con el precio como
- * criterio principal.
- */
-function similarityScore(base: Product, cand: Product): number {
-  if (cand.id === base.id || cand.sport !== base.sport) return -1;
-  let score = 0;
-
-  if (base.padel && cand.padel) {
-    if (cand.padel.shape === base.padel.shape) score += 3;
-    if (cand.padel.balance === base.padel.balance) score += 2;
-    if (cand.padel.hardness === base.padel.hardness) score += 2;
-    if (cand.padel.core === base.padel.core) score += 0.5;
-  }
-  if (base.tenis && cand.tenis) {
-    if (Math.abs(cand.tenis.headSize - base.tenis.headSize) <= 5) score += 3;
-    if (Math.abs(cand.tenis.weightStrung - base.tenis.weightStrung) <= 10) score += 2;
-    if (cand.tenis.stringPattern === base.tenis.stringPattern) score += 1.5;
-    if (Math.abs(cand.tenis.stiffness - base.tenis.stiffness) <= 5) score += 1;
-  }
-
-  score += cand.style.filter((s) => base.style.includes(s)).length * 2;
-  if (cand.brand === base.brand) score += 1;
-  if (base.price > 0) {
-    const ratio = cand.price / base.price;
-    if (ratio >= 0.7 && ratio <= 1.3) score += 1;
-  }
-  return score;
-}
-
-function similarProducts(base: Product, own: Product[], limit = 4): Product[] {
-  const ownIds = new Set(own.map((p) => p.id));
-  return PRODUCTS.map((cand) => ({
-    cand,
-    score: ownIds.has(cand.id) ? -1 : similarityScore(base, cand),
-  }))
-    .filter((x) => x.score > 0)
-    .sort((a, b) => {
-      if (b.score !== a.score) return b.score - a.score;
-      const ra = getProductImage(a.cand).isReal ? 1 : 0;
-      const rb = getProductImage(b.cand).isReal ? 1 : 0;
-      return rb - ra;
-    })
-    .slice(0, limit)
-    .map((x) => x.cand);
 }
 
 /* ------------------------------------------------------------------ */
@@ -424,11 +375,7 @@ export default async function JugadorPage({
   const mejorPrecio = getBestPrice(actual.id);
   const ratings = getRatings(actual);
   const specs = technicalSpecs(actual, locale);
-  const similares = similarProducts(actual, player.products);
   const listado = esPadel ? "/palas" : "/raquetas";
-  // Los modelos del catálogo llevan a veces "by <jugador>" en el nombre; en un
-  // titular no aporta nada y alarga la línea sin necesidad.
-  const modeloCorto = actual.model.replace(/\s+by\s+.*$/i, "");
 
   /* Ficha de identidad: solo si hay bio verificada (src/data/player-bios.ts). */
   const bio = getPlayerBio(player.slug);
@@ -945,24 +892,16 @@ export default async function JugadorPage({
         </ul>
       </section>
 
-      {/* ---------- Parecidas ---------- */}
-      {similares.length > 0 && (
-        <section className="mt-14">
-          <h2 className="font-display text-2xl font-bold">
-            {en ? `Similar build to the ${modeloCorto}` : `Con el ADN de la ${modeloCorto}`}
-          </h2>
-          <p className="mt-1.5 max-w-[62ch] text-sm text-muted">
-            {en
-              ? "Chosen by shape, balance, foam, head size and playing style from the catalogue — not by price. Every model keeps its own verified specs."
-              : "Elegidas por forma, balance, goma, tamiz y estilo de juego del catálogo, no por precio. Cada modelo conserva sus specs verificadas."}
-          </p>
-          <div className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-4">
-            {similares.map((s) => (
-              <ProductCard key={s.id} product={s} bestPrice={getBestPrice(s.id)} />
-            ))}
-          </div>
-        </section>
-      )}
+      {/* ---------- Matchmaking: palas/raquetas con el ADN de la suya ---------- */}
+      <div className="mt-14">
+        <SimilarProducts
+          product={actual}
+          locale={locale}
+          exclude={player.products.map((p) => p.id)}
+          variant="jugador"
+          playerName={player.name}
+        />
+      </div>
 
       {/* ---------- Salida al catálogo ---------- */}
       <div className="mt-12 flex flex-wrap items-center gap-4 border-t border-overlay-10 pt-6">

@@ -2852,8 +2852,22 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
     comprobado en ES (pala), EN (raqueta) y móvil 390 px (sin overflow horizontal,
     grid a 1 columna); screenshots `docs/screenshots/2026-12-20-parecidas-es-pala.png`,
     `-en-tenis.png` y `-mobile.png`.
-17. [ ] **Matchmaking por jugador** — en la página de cada jugador: "¿Te gusta el estilo
-    de X? Prueba estas palas" (similitud con la suya). Verificar: build + screenshot.
+17. [x] **Matchmaking por jugador** — en la página de cada jugador: "¿Juega como X?
+    Prueba estas palas" (similitud con la suya). Verificar: build + screenshot.
+    — **HECHO 2026-12-21**: la página de jugador ya no usa su viejo scorer local
+    (`similarityScore`, solo forma/balance/goma) sino el motor compartido
+    `getSimilarProducts` de `src/data/similar.ts` (mismo que la ficha). Bloque
+    «¿Juegas como {jugador}?» (ES) / «Do you play like {jugador}?» (EN) con eyebrow
+    «Matchmaking por specs», 3 tarjetas con badge de afinidad (★ la primera), barra
+    de % y hasta 3 razones traducidas, excluyendo TODOS los modelos del jugador
+    (`exclude`), no solo el que usa. `SimilarProducts.tsx` pasa a aceptar
+    `variant="ficha" | "jugador"`, `exclude`, `limit` y `playerName`; se borraron
+    de `jugadores/[slug]/page.tsx` el scorer duplicado, el import `ProductCard` y
+    `modeloCorto`. CTA al test de 6 preguntas (`/finder`) y al listado. Verificación:
+    build OK + check:translations OK; DOM comprobado en ES/EN de Tapia (pádel) y
+    Alcaraz (tenis) — 3 tarjetas, afinidades 74/74/70 y 96/80/76, razones correctas,
+    sin overflow a 390 px; screenshots `docs/screenshots/2026-12-21-matchmaking-jugador-es.png`
+    y `-mobile.png`.
 18. [ ] **Listas curadas** — "Mejores palas por nivel" (principiante/intermedio/
     avanzado/profesional) y "Mejores por menos de 150€" con veredicto razonado y precios
     reales. Verificar: precios verificados + build.
@@ -3635,3 +3649,23 @@ importantes, ideas nuevas, mejoras pendientes de una tarea marcada.)_- 2026-12-2
   `getSimilarProducts(product, locale, limit)` de `src/data/similar.ts` sirve tal cual
   para el item 17 (matchmaking por jugador: basta pasarle la pala del jugador y filtrar
   el resultado para quitar su propia ficha).
+
+
+- 2026-12-21 — **Matchmaking por jugador (item 17)**. Regla 0 revisada: temporada Premier
+  Padel cerrada (Finals, 13-dic) y tenis en parón (el Open de Australia arranca el 17-ene),
+  sin torneo en marcha. Lo que sí hay es mercado 2027, pero las piezas de «nuevas parejas»
+  siguen siendo rumores (Araújo/Jensen, Icardo/Ortega: Padel Magazine, 20-dic, «ninguno
+  de los cuatro ha confirmado»). Lo único oficial de los últimos días: **Yanguas–Goñi**
+  (post conjunto en Instagram, 15-dic; Puntazos Padel 16-dic) y **Arce–Leal** (anunciado
+  por Arce), más el **calendario 2027 sin publicar** pero con sedes que ya dieron fechas
+  (Gijón P2 1-7 mar, Miami P1 22-28 mar, Bruselas P2 18-25 abr, Roma Major 30 may-6 jun,
+  Burdeos P2 14-20 jun, Múnich P2 18-25 jul en SAP Garden, Madrid P1 semis 4 / final 5 sep,
+  París Major 5-12 sep según la FFT, Rotterdam 26 sep-3 oct; Padel Magazine y Radio Mitre
+  coinciden). → HUECO para el cron de noticias o para una pieza de actualidad cuando
+  Premier Padel publique el calendario completo; hoy no se escribe para no pisar rumores.
+  Tarea de la noche: item 17, el bloque «¿Juegas como X?» de la página de jugador ahora
+  usa el motor `getSimilarProducts` (afinidad % + razones + exclusión de todos los modelos
+  del jugador) en vez del scorer viejo local; `SimilarProducts.tsx` sirve para ficha y
+  jugador (`variant`, `exclude`, `limit`, `playerName`). Nota técnica: el modelo del
+  catálogo suele llevar «by <jugador>», así que la referencia del texto se limpia con
+  `replace(/\s+by\s+.*$/i, "")` para no leer «…by Agustín Tapia de Agustín Tapia».
