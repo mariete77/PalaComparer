@@ -4191,6 +4191,30 @@ export const PRODUCTS: Product[] = [
     descriptionEn:
       "The Diablo Elite 2027 is the most comfortable take on the Diablo family signed by Tino Libaak: it keeps the teardrop shape and medium balance but adds a little more tolerance than the Diablo Pro with a 6.5/10 feel. Its 3K Carbon SC Comfort faces over an EVA Mid core and its 355-375 g weight balance stability and manoeuvrability to defend, build and attack without any phase of the game taking over. Satin finish and a blue-grey base with Siux's large red logo: an all-round racket for advanced players who want one racket for everything.",
   },
+  {
+    id: "head-gravity-motion-2027",
+    sport: "padel",
+    brand: "Head",
+    model: "Gravity Motion 2027",
+    year: 2027,
+    price: 220,
+    image: "/images/rackets/head-gravity-motion-2027.svg",
+    level: ["intermedio"],
+    style: ["control"],
+    padel: {
+      shape: "redonda",
+      weight: "360 g",
+      balance: "bajo",
+      core: "Control Foam",
+      faces: "Hybrid Woven (carbono + fibra de vidrio)",
+      surface: "rugosa",
+      hardness: "blanda",
+    },
+    description:
+      "La Gravity Motion 2027 es la pala con el balance más bajo de todo el catálogo de pádel de HEAD —250 mm— y la más fácil de mover en defensa y en la volea. Forma redonda, 360 g y cara Hybrid Woven que alterna capas de carbono y fibra de vidrio: el carbono sostiene los golpes rápidos y el vidrio da tacto y control en la colocación. Su núcleo Control Foam amplía el punto dulce y absorbe vibraciones, mientras el marco tubeless lleva la goma hasta el borde, Auxetic 2.0 uniforma la respuesta en toda la cara y la superficie Spin Surface rugosa ayuda a imprimir efecto en bandejas y víboras. Pensada para jugadores intermedios en progresión que construyen el punto con paciencia.",
+    descriptionEn:
+      "The Gravity Motion 2027 has the lowest balance point in HEAD's entire padel range —250 mm— and is the easiest to swing in defence and at the net. Round shape, 360 g and a Hybrid Woven face that layers carbon with fibreglass: carbon holds up on fast shots while glass adds feel and control for placement. Its Control Foam core widens the sweet spot and absorbs vibrations, while the tubeless frame pushes the foam to the rim, Auxetic 2.0 evens out the response across the whole face and the rough Spin Surface finish helps bite spin on bandejas and víboras. Built for intermediate players on the rise who build points with patience.",
+  },
 ];
 
 export function getProduct(id: string) {
