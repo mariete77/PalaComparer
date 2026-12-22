@@ -50,6 +50,9 @@ export default function Footer() {
               <Link href={lp("/comparar")} className="text-sm text-muted hover:text-primary-strong transition-colors">
                 {t("footer.comparador")}
               </Link>
+              <Link href={lp("/mejores")} className="text-sm text-muted hover:text-primary-strong transition-colors">
+                {t("listas.eyebrow")}
+              </Link>
             </nav>
           </div>
           <div>

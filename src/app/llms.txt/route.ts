@@ -31,6 +31,7 @@ export function GET() {
     `- [Tennis racket catalogue](${absoluteLocaleUrl("en", "/raquetas")}): Filterable catalogue with racket specifications, player level, style and price comparisons.`,
     `- [Finder](${absoluteLocaleUrl("en", "/finder")}): Guided recommendations based on sport, level, play frequency, style, priorities and budget, with a match score and the reasons behind each pick.`,
     `- [Comparator](${absoluteLocaleUrl("en", "/comparar")}): Side-by-side comparison of up to three paddles or rackets.`,
+    `- [Curated lists](${absoluteLocaleUrl("en", "/mejores")}): Ranked padel paddle lists by level (beginner, intermediate, advanced, pro) and under €150, ordered on manufacturer specs with the weights published.`,
     `- [Guides](${absoluteLocaleUrl("en", "/guias")}): Editorial explainers about shapes, carbon grades, string patterns and choosing a model.`,
     `- [Methodology](${absoluteLocaleUrl("en", "/metodologia")}): Explains how manufacturer specifications, retailer prices, stock and weekly snapshots are collected.`,
     "",

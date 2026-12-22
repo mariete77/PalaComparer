@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { PRODUCTS } from "@/data/products";
 import { ARTICLES, isGuide } from "@/data/news";
 import { PLAYERS } from "@/data/players";
+import { CURATED_LISTS } from "@/data/lists";
 import { absoluteLocaleUrl } from "@/data/site";
 import type { Locale } from "@/i18n/locales";
 import latestPriceDate from "@/data/price-history/latest-date.json";
@@ -41,6 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { internalPath: "/palas", lastModified: priceDataLastModified, changeFrequency: "daily", priority: 0.9 },
     { internalPath: "/raquetas", lastModified: priceDataLastModified, changeFrequency: "daily", priority: 0.9 },
     { internalPath: "/finder", lastModified: priceDataLastModified, changeFrequency: "monthly", priority: 0.8 },
+    { internalPath: "/mejores", lastModified: priceDataLastModified, changeFrequency: "weekly", priority: 0.8 },
     { internalPath: "/comparar", lastModified: priceDataLastModified, changeFrequency: "monthly", priority: 0.6 },
     { internalPath: "/noticias", lastModified: priceDataLastModified, changeFrequency: "weekly", priority: 0.7 },
     { internalPath: "/guias", lastModified: priceDataLastModified, changeFrequency: "weekly", priority: 0.7 },
@@ -66,6 +68,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "weekly",
     priority: 0.8,
   });
+  for (const l of CURATED_LISTS) {
+    entries.push({
+      internalPath: `/mejores/${l.slug}`,
+      lastModified: priceDataLastModified,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    });
+  }
+
   for (const p of PLAYERS) {
     entries.push({
       internalPath: `/jugadores/${p.slug}`,

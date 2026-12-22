@@ -173,6 +173,33 @@ const es = {
     subtitulo:
       "Cómo leer una ficha técnica y qué cambia de verdad en la pista. Si una guía recomienda un modelo, puedes abrir su ficha y comprobar los números.",
   },
+  listas: {
+    metaTitle: "Mejores palas de pádel por nivel y presupuesto — PalaComparer",
+    metaDesc:
+      "Cinco listas curadas de palas de pádel —por nivel (principiante, intermedio, avanzado, profesional) y por menos de 150 €— ordenadas con las specs del fabricante y el precio real de tienda.",
+    eyebrow: "Listas curadas",
+    titulo: "Las mejores palas de pádel, lista a lista",
+    subtitulo:
+      "Cuatro listas por nivel y una por presupuesto. Cada puesto se calcula con las specs que publica el fabricante y con el precio real de tienda; cada pala lleva su motivo y la aritmética es la misma que ves en su ficha.",
+    comoSeOrdena: "Cómo se ordena esta lista",
+    laLista: "La lista",
+    lidera: "Lidera la lista",
+    notaOrden: "Orden por specs",
+    precioVerificado: "Mejor precio verificado en tienda",
+    pvpFabricante: "PVP del fabricante",
+    verFicha: "Ver ficha y ofertas",
+    otrasListas: "Otras listas",
+    verLista: "Ver la lista",
+    palas: "{n} palas",
+    catalogo: "Ver las {n} palas de pádel del catálogo",
+    dudas: "¿Prefieres que te lo pregunte?",
+    dudasTexto:
+      "El test de 6 preguntas cruza deporte, nivel, estilo, prioridad, frecuencia y presupuesto y te devuelve tres palas con su porcentaje de encaje y el porqué.",
+    dudasCta: "Hacer el test",
+    metodo: "Cómo calculamos precios y specs",
+    aviso:
+      "El orden no es publicidad ni una prueba en pista: sale de las specs publicadas por el fabricante y del precio de tienda.",
+  },
   finder: {
     etiqueta: "Finder",
     titulo: "Encuentra tu {arma} ideal",
@@ -604,6 +631,33 @@ const en = {
     titulo: "Guides to choose well",
     subtitulo:
       "How to read a spec sheet and what actually changes on court. If a guide recommends a model, you can open its page and check the numbers.",
+  },
+  listas: {
+    metaTitle: "Best padel paddles by level and budget — PalaComparer",
+    metaDesc:
+      "Five curated padel paddle lists —by level (beginner, intermediate, advanced, pro) and under €150— ranked on manufacturer specs and real store prices.",
+    eyebrow: "Curated lists",
+    titulo: "The best padel paddles, list by list",
+    subtitulo:
+      "Four lists by level and one by budget. Every spot is computed from the specs the manufacturer publishes and the real store price; each paddle carries its reason and the maths is the same you see on its product page.",
+    comoSeOrdena: "How this list is ordered",
+    laLista: "The list",
+    lidera: "Leads the list",
+    notaOrden: "Ranked on specs",
+    precioVerificado: "Best verified store price",
+    pvpFabricante: "Manufacturer RRP",
+    verFicha: "See product page and offers",
+    otrasListas: "Other lists",
+    verLista: "See the list",
+    palas: "{n} paddles",
+    catalogo: "Browse all {n} padel paddles",
+    dudas: "Rather be asked?",
+    dudasTexto:
+      "The 6-question test crosses sport, level, style, priority, frequency and budget, and returns three paddles with a match percentage and the why.",
+    dudasCta: "Take the test",
+    metodo: "How we calculate prices and specs",
+    aviso:
+      "The order is neither advertising nor an on-court test: it comes from manufacturer specs and store prices.",
   },
   finder: {
     etiqueta: "Finder",

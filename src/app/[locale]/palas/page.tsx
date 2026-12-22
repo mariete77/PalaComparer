@@ -1,10 +1,11 @@
+import Link from "next/link";
 import Catalog from "@/components/Catalog";
 import { bySport } from "@/data/products";
 import { buildPriceIndex } from "@/data/offers";
 import JsonLd from "@/components/JsonLd";
 import { buildItemListSchema } from "@/data/schema";
 import type { Metadata } from "next";
-import { isLocale, type Locale } from "@/i18n/locales";
+import { isLocale, localePath, type Locale } from "@/i18n/locales";
 import { translate } from "@/i18n/locales";
 
 export async function generateMetadata({
@@ -62,6 +63,13 @@ export default async function PalasPage({
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
           {t("palas.intro")}
         </p>
+        <Link
+          href={localePath(locale, "/mejores")}
+          className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-padel-strong hover:underline"
+        >
+          {t("listas.titulo")}
+          <span aria-hidden="true">→</span>
+        </Link>
       </header>
       <Catalog products={products} sport="padel" priceIndex={priceIndex} />
     </div>

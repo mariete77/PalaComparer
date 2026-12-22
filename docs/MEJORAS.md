@@ -2868,9 +2868,19 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
     Alcaraz (tenis) — 3 tarjetas, afinidades 74/74/70 y 96/80/76, razones correctas,
     sin overflow a 390 px; screenshots `docs/screenshots/2026-12-21-matchmaking-jugador-es.png`
     y `-mobile.png`.
-18. [ ] **Listas curadas** — "Mejores palas por nivel" (principiante/intermedio/
+18. [x] **Listas curadas** — "Mejores palas por nivel" (principiante/intermedio/
     avanzado/profesional) y "Mejores por menos de 150€" con veredicto razonado y precios
-    reales. Verificar: precios verificados + build.
+    reales. Verificar: precios verificados + build. — **HECHO 2026-12-22**: hub
+    `/mejores` + 5 listas (`/mejores/palas-principiante|intermedio|avanzado|profesional|
+    menos-de-150`) con motor `src/data/lists.ts` (encaje 70 % con las notas 1–10 de
+    `ratings.ts` y los pesos de cada nivel publicados en la página · precio 20 % · vigencia
+    10 %; precio = `getRealBestPrice` y PVP si no hay oferta real). Cada pala lleva 2–3
+    razones sacadas de specs y precio; la nº 1 va destacada con ficha de 6 specs y el resto
+    en filas. Enlaces en footer, cabecera de `/palas`, sitemap y llms.txt. Verificado:
+    build OK, check:translations OK, 12 páginas (10 listas + hub, ES/EN) a 200, 0 overflow
+    a 390 y 1440, 0 imágenes rotas, 0 placeholders `{...}`, 0 dobles prefijos, 0 errores de
+    consola (salvo `_vercel/insights` local). Capturas
+    `docs/screenshots/2026-12-22-listas-{curadas,curadas-movil,hub}.png`.
 19. [ ] **Widget "Tu pala ideal" en homepage** — mini-finder de 2 pasos (nivel + estilo)
     → top 3 con enlaces a fichas. Verificar: build + screenshot.
 
@@ -2921,6 +2931,25 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
 ---
 
 ## Notas (varias noches)
+
+- 2026-12-22 — **Listas curadas (item 18)**. Sin torneo en curso (temporada Premier Padel cerrada
+  el 13-dic; el tenis está en parón y el calendario 2027 sigue sin publicar — solo hay fechas
+  sueltas de organizadores, así que no hay Regla 0 sólida) y tabla de demanda real toda ✓ →
+  backlog. `src/data/lists.ts` define las 5 listas y su puntuación: encaje 70 % (notas 1–10 de
+  `ratings.ts` + forma/goma/balance/carbono con pesos por nivel), precio 20 % (relativo al pool:
+  la más barata suma, la más cara resta) y vigencia 10 % (2027 > 2026 > 2025 > anterior). El
+  precio que se publica y con el que se filtra el tope de 150 € es `getRealBestPrice` o el PVP si
+  no hay oferta real verificada: **no** `getBestPrice`, porque ese pool mezcla ofertas sintéticas.
+  Ojo si se tocan los pesos: están copiados en el texto de `criteria` de cada lista (se publican
+  en la página) y hay que moverlos a la vez. La página lleva la nº 1 como tarjeta propia (imagen
+  + caja de precio + razones + 6 celdas de spec) en vez de `ProductCard`, que a 300 px de ancho
+  dejaba 250 px de hueco vacío en la columna derecha. `displayModel()` quita el año suelto del
+  nombre («AT10 Genius Ultra Light 2026 by Agustín Tapia» → sin «2026») porque el año ya se pinta
+  en la fila. Las filas 02–N muestran `reasons[1]` (en la lista de presupuesto, `reasons[0]`) para
+  no repetir la frase de precio que ya va en la columna derecha. Próximo sin marcar: **item 19
+  («Tu pala ideal» en homepage)**. Ojo: existe la guía `mejores-palas-calidad-precio-2026`
+  (calidad/precio con Amazon) — la lista de <150 € es otra cosa (tope fijo + media de specs),
+  pero conviene no cruzar los angulos en noticias futuras.
 
 - 2026-12-19 — **Finder v2 (item 15)**. Sin torneo en curso (la temporada Premier Padel cerró
   el 13-dic y el tenis está en parón): tocaba backlog. El quiz pasa a 6 pasos con
