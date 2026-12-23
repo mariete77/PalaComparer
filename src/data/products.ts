@@ -3970,6 +3970,30 @@ export const PRODUCTS: Product[] = [
       "Oxdog's Ultimate Pro Light 2027 is the Swedish brand's smartest play: a diamond mould with high balance for finishing points, but at just 350 g — a weight you feel on every volley and every exit off the wall in an attacking frame. HES Carbon 8K faces sit on a Medium+ Foam core with a sandy finish, and the DSH double-size hole pattern keeps the response alive on off-centre hits while PowerRibs stiffen the frame. Four Vibradamp inserts under the grip cut vibration, and the RBS system adds a 6 g stainless-steel weight in the butt cap that you can fit or remove to shift the balance to your taste. An attacking racket for intermediate players who want punch without loading up their arm.",
   },
   {
+    id: "oxdog-pure-pro-plus-2027",
+    sport: "padel",
+    brand: "Oxdog",
+    model: "Pure Pro+",
+    year: 2027,
+    price: 299,
+    image: "/images/rackets/oxdog-pure-pro-plus-2027.svg",
+    level: ["intermedio", "avanzado"],
+    style: ["potencia"],
+    padel: {
+      shape: "hibrida",
+      weight: "370 g",
+      balance: "alto",
+      core: "EVA dura",
+      faces: "Carbono HES",
+      surface: "rugosa",
+      hardness: "dura",
+    },
+    description:
+      "La Oxdog Pure Pro+ 2027 es la propuesta de potencia de la marca sueca con molde híbrido: 370 g, balance alto y goma dura para pegar con firmeza sin perder el punto dulce que da la forma híbrida. Monta caras de HES Carbon, el carbono rígido y reactivo de Oxdog, con superficie arenosa para rascar efecto, raíles PowerRibs en el marco y el patrón DSH de agujeros de doble tamaño que mantiene viva la respuesta en impactos descentrados. Cuatro inserciones Vibradamp bajo el grip de doble capa cortan vibraciones, y el tapón RBS 2027 incorpora una pesa de acero inoxidable de 6 g extraíble que integra el cordón de muñeca intercambiable Light Cord. Es una pala de ataque para intermedios y avanzados que quieren potencia con algo más de margen que un diamante puro.",
+    descriptionEn:
+      "The Oxdog Pure Pro+ 2027 is the Swedish brand's power option in a hybrid mould: 370 g, high balance and a hard foam core for firm striking without losing the sweet spot a hybrid shape provides. HES Carbon — Oxdog's stiff, reactive carbon — sits under a sandy surface that bites for spin, with PowerRibs rails in the frame and the DSH double-size hole pattern keeping off-centre hits alive. Four Vibradamp inserts under the double-layer grip cut vibration, and the RBS 2027 butt cap carries a removable 6 g stainless-steel weight built around the interchangeable Light Cord wrist strap. An attacking racket for intermediate and advanced players who want power with a bit more margin than a pure diamond.",
+  },
+  {
     id: "oxdog-ultimate-max-2027",
     sport: "padel",
     brand: "Oxdog",
