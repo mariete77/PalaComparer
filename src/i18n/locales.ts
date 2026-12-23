@@ -108,6 +108,16 @@ const es = {
     jugadorDiaVerFicha: "Ver su ficha completa",
     jugadorDiaVerProducto: "Ver la {arma} al detalle",
     jugadorDiaNota: "Datos verificados el {fecha}. Cada día destacamos a un jugador distinto.",
+    palaIdealEyebrow: "Encuentra la tuya",
+    palaIdealTitulo: "Dos respuestas, tres candidatas",
+    palaIdealSub:
+      "Nivel y estilo bastan para ordenar el catálogo por specs reales: forma, peso, balance y las valoraciones de la ficha. Cambia una respuesta y la lista se recalcula.",
+    palaIdealPaso1: "Tu nivel",
+    palaIdealPaso2: "Tu estilo",
+    palaIdealRelaxed:
+      "No hay tres {armas} de {estilo} para nivel {nivel}: estas son las que más se acercan.",
+    palaIdealTest: "Test completo: 6 preguntas",
+    palaIdealCatalogo: "Ver todo el catálogo",
   },
   palas: {
     metaTitle: "Palas de pádel — PalaComparer",
@@ -567,6 +577,16 @@ const en = {
     jugadorDiaVerFicha: "See their full profile",
     jugadorDiaVerProducto: "See the {arma} in detail",
     jugadorDiaNota: "Facts verified on {fecha}. Every day we feature a different player.",
+    palaIdealEyebrow: "Find your match",
+    palaIdealTitulo: "Two answers, three candidates",
+    palaIdealSub:
+      "Level and play style are enough to sort the catalogue by real specs: shape, weight, balance and the ratings on each product page. Change one answer and the list recalculates.",
+    palaIdealPaso1: "Your level",
+    palaIdealPaso2: "Your style",
+    palaIdealRelaxed:
+      "There aren't three {estilo} {armas} for {nivel} level: these are the closest matches.",
+    palaIdealTest: "Full 6-question test",
+    palaIdealCatalogo: "Browse the full catalogue",
   },
   palas: {
     metaTitle: "Padel paddles — PalaComparer",

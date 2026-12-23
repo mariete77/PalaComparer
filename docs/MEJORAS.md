@@ -2881,8 +2881,21 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
     a 390 y 1440, 0 imágenes rotas, 0 placeholders `{...}`, 0 dobles prefijos, 0 errores de
     consola (salvo `_vercel/insights` local). Capturas
     `docs/screenshots/2026-12-22-listas-{curadas,curadas-movil,hub}.png`.
-19. [ ] **Widget "Tu pala ideal" en homepage** — mini-finder de 2 pasos (nivel + estilo)
-    → top 3 con enlaces a fichas. Verificar: build + screenshot.
+19. [x] **Widget "Tu pala ideal" en homepage** — mini-finder de 2 pasos (nivel + estilo)
+    → top 3 con enlaces a fichas. Verificar: build + screenshot. — **HECHO 2026-12-23**:
+    `src/components/PalaIdealWidget.tsx` entre Pilares y Ofertas de la portada: selector
+    de deporte (pádel/tenis), chips de nivel (solo los que tienen fichas de ese deporte:
+    tenis no ofrece «principiante») y de estilo; 3 filas con nº de orden, foto real, marca,
+    modelo, una línea de specs, el motivo del encaje (la razón de estilo de `buildReasons`,
+    la misma que el Finder) y el mejor precio verificado. Motor nuevo en `finder.ts`:
+    `widgetRecommend({sport, level, style})` (frecuencia habitual, equilibrio, sin tope) y
+    `availableLevels(sport)`; si nivel+estilo no llega a 3 fichas relaja el estilo y la UI
+    lo avisa (`relaxed`) en vez de fingir la coincidencia. Arranca en intermedio+polivalente.
+    Claves `home.palaIdeal*` ES+EN. Verificado: build OK, check:translations OK, 3 filas con
+    imagen cargada en ES/EN a 1440 y 390, 0 overflow, 0 errores de consola (salvo
+    `_vercel/insights` local), estado relajado comprobado (pádel+principiante+potencia y
+    tenis+intermedio+control) y contraste del aviso en claro y oscuro. Capturas
+    `docs/screenshots/2026-12-23-pala-ideal.png`, `-movil.png`, `-en.png`, `-aviso.png`.
 
 ### 📊 Contenido y datos
 
@@ -2931,6 +2944,26 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
 ---
 
 ## Notas (varias noches)
+
+- 2026-12-23 — **Widget «Tu pala ideal» en la portada (item 19)**. Regla 0: sin torneo en
+  curso (Premier Padel cerró el 13-dic en Barcelona y el tenis está en parón hasta el Open
+  de Australia, 17-ene), así que tocaba backlog. Lo fresco de estas horas es negocio/eventos
+  y no deporte: Courtois entra como copropietario de KRÜ Padel junto al Kun Agüero
+  (comunicado de Hexagon World Series, EFE/MARCA 22-dic) y las **Hexagon World Series**
+  arrancan el **21-24 de enero en la Caja Mágica (Madrid)** con cuatro pruebas y final en
+  Abu Dabi en octubre — apuntado para el cron de noticias, no es pieza de Regla 0.
+  Implementado `PalaIdealWidget.tsx` (cliente) con el motor `widgetRecommend` de
+  `finder.ts`: dos preguntas, mismas specs y mismos ratings 1–10 que la ficha, y el aviso
+  honesto cuando nivel+estilo no da tres fichas (p. ej. pádel principiante + potencia,
+  tenis intermedio + control). El tenis no tiene raquetas de nivel principiante en el
+  catálogo, así que el chip no aparece en tenis (`availableLevels`); si se cambia de deporte
+  con un nivel inválido se recoloca solo. Añadido `--color-warning` al `@theme` (existía el
+  token `--warning` pero sin utilidad de Tailwind: `text-warning` no pintaba nada).
+  Próximo sin marcar: **item 20 (bloques-respuesta SEO de 40-60 palabras al inicio de
+  `/palas` y de las fichas)**. Ojo si se toca el widget: el orden del top 3 es el del
+  Finder (encaje y, a igualdad, precio más bajo), así que en intermedio+polivalente salen
+  tres palas de ~128-134 €; si Mario quiere «las más nuevas» habría que añadir un criterio
+  de vigencia más fuerte que los 10 puntos actuales.
 
 - 2026-12-22 — **Listas curadas (item 18)**. Sin torneo en curso (temporada Premier Padel cerrada
   el 13-dic; el tenis está en parón y el calendario 2027 sigue sin publicar — solo hay fechas

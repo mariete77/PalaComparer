@@ -7,6 +7,7 @@ import ProductCarousel from "@/components/ProductCarousel";
 import Hero from "@/components/Hero";
 import StoreMarquee from "@/components/StoreMarquee";
 import PlayerOfTheDay from "@/components/PlayerOfTheDay";
+import PalaIdealWidget from "@/components/PalaIdealWidget";
 import { isLocale, type Locale, localePath } from "@/i18n/locales";
 import { translate, type TranslationKey } from "@/i18n/locales";
 
@@ -159,6 +160,9 @@ export default async function HomePage({
           </dl>
         </div>
       </section>
+
+      {/* TU PALA IDEAL — mini-finder de dos toques (nivel + estilo) */}
+      <PalaIdealWidget />
 
       {/* OFERTAS DE LA SEMANA — las 4 con mayor descuento real */}
       <section className="max-w-7xl mx-auto px-6 mb-20 md:mb-28 pc-reveal">

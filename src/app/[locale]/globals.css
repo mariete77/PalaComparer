@@ -175,6 +175,7 @@ html[data-theme="light"] {
   --color-padel-strong: var(--accent-padel-strong);
   --color-tenis-strong: var(--accent-tenis-strong);
   --color-success: var(--success);
+  --color-warning: var(--warning);
   --color-chip-good: var(--chip-good);
 
   --color-secondary: var(--secondary);
@@ -358,6 +359,33 @@ html[data-theme="light"] .prose-invert {
 @media (prefers-reduced-motion: no-preference) {
   .deal-badge {
     animation: deal-pop 220ms var(--ease-out) 150ms both;
+  }
+}
+
+/* Widget «Tu pala ideal» de la portada: retícula técnica tenue que se apaga
+   hacia la esquina superior derecha (donde va el halo lima) y entrada
+   escalonada de las tres filas de resultado cuando cambia una respuesta. */
+.ideal-grid {
+  background-image:
+    linear-gradient(var(--overlay-5) 1px, transparent 1px),
+    linear-gradient(90deg, var(--overlay-5) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(120% 95% at 100% 0%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(120% 95% at 100% 0%, #000 0%, transparent 72%);
+}
+@keyframes ideal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ideal-row {
+    animation: ideal-rise 360ms var(--ease-out) both;
   }
 }
 

@@ -147,6 +147,65 @@ export function recommend(
   }));
 }
 
+const LEVELS: Level[] = ["principiante", "intermedio", "avanzado", "profesional"];
+
+/**
+ * Niveles que tienen al menos un producto en el catálogo para ese deporte.
+ * El tenis no tiene raquetas de nivel principiante: el widget de portada no
+ * debe ofrecer una respuesta que no puede cumplir.
+ */
+export function availableLevels(sport: Sport): Level[] {
+  return LEVELS.filter((l) => PRODUCTS.some((p) => p.sport === sport && p.level.includes(l)));
+}
+
+export interface MiniAnswers {
+  sport: Sport;
+  level: Level;
+  style: PlayStyle;
+}
+
+/**
+ * Recomendación del widget de portada: solo nivel y estilo, con el resto de
+ * respuestas fijadas al caso más común (2-3 días por semana, equilibrio,
+ * sin tope de presupuesto). Si el nivel+estilo no tiene tres fichas, se
+ * relaja el estilo y se devuelven las más cercanas con `relaxed: true` — la
+ * UI lo avisa en vez de inventar una coincidencia.
+ */
+export function widgetRecommend(
+  a: MiniAnswers,
+  term: (key: string) => string,
+  limit = 3
+): { items: FinderRecommendation[]; relaxed: boolean } {
+  const answers: FinderAnswers = {
+    sport: a.sport,
+    level: a.level,
+    style: a.style,
+    frequency: "habitual",
+    priority: "equilibrio",
+    budget: 9999,
+  };
+
+  const strict = recommend(answers, term, limit);
+  if (strict.length >= limit) return { items: strict, relaxed: false };
+
+  const rows: { product: Product; score: number; price: number }[] = [];
+  for (const p of PRODUCTS) {
+    if (p.sport !== a.sport || !p.level.includes(a.level)) continue;
+    const score = scoreProduct(p, answers);
+    if (score == null) continue;
+    rows.push({ product: p, score, price: priceOf(p) });
+  }
+  rows.sort((x, y) => y.score - x.score || x.price - y.price);
+
+  return {
+    items: rows.slice(0, limit).map((r) => ({
+      ...r,
+      reasons: buildReasons(r.product, answers, term),
+    })),
+    relaxed: true,
+  };
+}
+
 /**
  * Tres razones concretas para recomendar un producto, encadenadas a las
  * specs y a las valoraciones 1–10 que ya se calculan para la ficha:
