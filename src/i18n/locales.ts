@@ -126,6 +126,8 @@ const es = {
     titulo: "Palas de pádel",
     subtitulo: "{n} palas de las mejores marcas. Usa los filtros para encontrar la tuya.",
     intro: "Una pala de pádel debe elegirse por nivel, estilo y especificaciones, no solo por marca. Aquí puedes comparar forma, balance, peso, materiales y precios actuales de varias tiendas para encontrar un modelo que encaje con tu juego.",
+    respuestaEyebrow: "Respuesta rápida",
+    respuestaVerLista: "Ver el ranking",
   },
   ofertas: {
     metaTitle: "Palas y raquetas en oferta — PalaComparer",
@@ -414,6 +416,7 @@ const es = {
     preciosRevisados: "Precios revisados el {fecha}",
     datosFabricante: "Especificaciones del fabricante. Sin mediciones propias.",
     veredicto: "Veredicto",
+    respuestaRapida: "Respuesta rápida",
     comoJuegaPala: "Cómo juega esta pala",
     comoJuegaRaqueta: "Cómo juega esta raqueta",
     veredictoSub:
@@ -595,6 +598,8 @@ const en = {
     titulo: "Padel paddles",
     subtitulo: "{n} paddles from the best brands. Use the filters to find yours.",
     intro: "A padel paddle should be chosen by level, play style and specifications, not only by brand. Compare shape, balance, weight, materials and current prices from several stores to find a model that fits your game.",
+    respuestaEyebrow: "Quick answer",
+    respuestaVerLista: "See the ranking",
   },
   ofertas: {
     metaTitle: "Paddles and rackets on sale — PalaComparer",
@@ -882,6 +887,7 @@ const en = {
     preciosRevisados: "Prices last reviewed {fecha}",
     datosFabricante: "Manufacturer specifications. No in-house measurements.",
     veredicto: "Verdict",
+    respuestaRapida: "Quick answer",
     comoJuegaPala: "How this paddle plays",
     comoJuegaRaqueta: "How this racket plays",
     veredictoSub:

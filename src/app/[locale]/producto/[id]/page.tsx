@@ -13,7 +13,9 @@ import {
 import { kindLabel, getArticlesForProduct, articleHref } from "@/data/news";
 import { buildProductSchema, buildBreadcrumbSchema } from "@/data/schema";
 import { getVerdict } from "@/data/verdict";
+import { productAnswer } from "@/data/answer";
 import JsonLd from "@/components/JsonLd";
+import QuickAnswer from "@/components/QuickAnswer";
 import AddToCompare from "@/components/AddToCompare";
 import SimilarProducts from "@/components/SimilarProducts";
 import OfferTable from "@/components/OfferTable";
@@ -93,6 +95,7 @@ export default async function ProductPage({
   const noticias = getArticlesForProduct(p.id);
   const description = getDescription(p, locale);
   const verdict = getVerdict(p);
+  const answer = productAnswer(p);
   const updatedLabel = formatSnapshotDate(PRICE_SNAPSHOT, locale);
 
   // Etiquetas de specs localizadas, vía el diccionario. Se agrupan en dos
@@ -309,6 +312,21 @@ export default async function ProductPage({
               </p>
             </div>
           </div>
+
+          {/* Bloque-respuesta (GEO): la ficha contesta en 40-60 palabras, con un
+              punto a favor y otro a tener en cuenta, antes de las specs. */}
+          {answer && (
+            <QuickAnswer
+              sport={p.sport}
+              eyebrow={t("product.respuestaRapida")}
+              title={answer.question[locale]}
+              titleTag="h2"
+              text={answer.text[locale]}
+              pro={{ label: t("product.aFavor"), text: answer.pro[locale] }}
+              con={{ label: t("product.aTenerEnCuenta"), text: answer.con[locale] }}
+              className="mt-4"
+            />
+          )}
 
           {/* Perfil de juego: nivel con medidor + estilo con icono */}
           <div className="mt-4 rounded-2xl border border-overlay-5 bg-overlay-2 p-5 grid gap-4 sm:grid-cols-2">

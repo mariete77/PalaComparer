@@ -2899,9 +2899,26 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
 
 ### 📊 Contenido y datos
 
-20. [ ] **Bloques-respuesta SEO** — 40-60 palabras respondiendo a "¿cuál es la mejor
+20. [x] **Bloques-respuesta SEO** — 40-60 palabras respondiendo a "¿cuál es la mejor
     pala para...?" al inicio de `/palas` y de las fichas, con veredicto y pros/contras
-    (pendiente de la auditoría GEO). Verificar: build + redacción sin inventar datos.
+    — **HECHO 2026-12-24**: motor `src/data/answer.ts` (`productAnswer()` y
+    `padelCatalogAnswer()`) + componente `src/components/QuickAnswer.tsx` (tarjeta con
+    acento del deporte, pregunta en H2, frase-respuesta y micro-tarjetas «A favor» /
+    «A tener en cuenta» con el texto del veredicto). En la ficha va debajo del precio y
+    antes del perfil de juego, con la pregunta «¿Merece la pena la {marca} {modelo}?»;
+    en `/palas`, bajo la cabecera, responde «¿Cuál es la mejor pala de pádel?» con los
+    tres líderes reales de las listas curadas (avanzado · principiante · menos de 150 €;
+    hoy Siux Electra Pro Fire Red 2026 desde 170,99 € y Nox X-One 69,90 €, que además es
+    la mejor por menos de 150 €) y tres enlaces al ranking. Todo sale de specs, nivel,
+    estilo, PVP y mejor precio real de tienda: nada inventado. 176/176 fichas miden entre
+    42 y 60 palabras en ES y EN (`scripts/check-answers.ts`); si un nombre largo se pasa,
+    el generador cae a PVP y luego a frase compacta. Claves nuevas:
+    `product.respuestaRapida`, `palas.respuestaEyebrow`, `palas.respuestaVerLista` (ES+EN).
+    Verificación: build OK, check:translations OK, 0 overflow a 1440/390 en ES y EN,
+    contraste del antetítulo comprobado en claro (oliva #5f6f00) y oscuro (lima #c3f400),
+    capturas `docs/screenshots/2026-12-24-respuesta-{palas-es,palas-en,palas-movil,ficha-es,ficha-en,ficha-movil,ficha-tenis-oscuro}.png`.
+    CONTINUACIÓN (nuevo item 29): mismo bloque en `/raquetas` (hoy no hay listas curadas de
+    tenis) y FAQPage JSON-LD con la pregunta/respuesta.
 21. [ ] **Guía: encordado y grips** — guía nueva (kind: `guia`, ES+EN) sobre encordado
     de palas y grips, con Callout enlazando palas del catálogo. Verificar: datos reales
     (web_search) + build.
@@ -2940,6 +2957,13 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
     perfil oficial está actualizado (los de Chingotto/Lebrón/Augsburger servían un
     snapshot viejo en padelfip.com: no se usaron sus cifras de 2026). Re-verificar el
     ranking FIP cada trimestre tras la semana del último torneo.
+
+29. [ ] **Bloque-respuesta en `/raquetas` + FAQPage** — extender `QuickAnswer` al listado
+    de tenis (hoy `padelCatalogAnswer()` solo cubre pádel; para tenis no hay listas
+    curadas, así que el texto debería salir de un ranking propio por specs, p. ej.
+    mejor raqueta de control y mejor raqueta para empezar, con precios reales) y añadir
+    `FAQPage` JSON-LD con la pregunta y la respuesta de `answer.ts` en `/palas` y fichas.
+    Verificar: JSON-LD servido (curl) + build.
 
 ---
 
@@ -3731,3 +3755,20 @@ importantes, ideas nuevas, mejoras pendientes de una tarea marcada.)_- 2026-12-2
   jugador (`variant`, `exclude`, `limit`, `playerName`). Nota técnica: el modelo del
   catálogo suele llevar «by <jugador>», así que la referencia del texto se limpia con
   `replace(/\s+by\s+.*$/i, "")` para no leer «…by Agustín Tapia de Agustín Tapia».
+
+- 2026-12-24 — **Bloques-respuesta SEO (item 20)**. Regla 0: sin torneo en curso (Premier
+  Padel cerró el 13-dic en Barcelona y el tenis está en parón hasta el Open de Australia,
+  17-ene); la actualidad de estos días es mercado 2027 y sigue sin anuncios oficiales
+  (el calendario 2027 aún no se ha publicado), así que tocaba backlog. Se estrena
+  `src/data/answer.ts` + `src/components/QuickAnswer.tsx`: cada ficha contesta «¿Merece la
+  pena la X?» en 42–60 palabras (specs + nivel + estilo + PVP/precio real + un pro y un
+  con del veredicto) y `/palas` contesta «¿Cuál es la mejor pala de pádel?» con los tres
+  líderes de las listas curadas. `scripts/check-answers.ts` valida el rango 40–60 en ES y
+  EN de las 176 fichas (hoy 176/176, 42–60) y se puede ejecutar a mano; NO va en prebuild
+  a propósito (el cron de palas añade modelos y un nombre largo no debe bloquear el push:
+  el generador cae a PVP y luego a frase compacta, y el rango sólo es orientativo).
+  El bloque se apoya en tokens existentes (`--accent-*-strong` para el antetítulo y la
+  barra lateral: oliva en claro, lima/naranja en oscuro — el acento brillante `--accent-*`
+  no se lee sobre fondo claro). Nota: el antetítulo del bloque NO cuenta en las 40–60
+  palabras; se mide frase + «A favor» + «A tener en cuenta». Próxima cita Regla 0: Open de
+  Australia (17-ene) y calendario Premier Padel 2027 cuando salga.

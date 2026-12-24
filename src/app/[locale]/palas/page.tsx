@@ -1,7 +1,10 @@
 import Link from "next/link";
 import Catalog from "@/components/Catalog";
+import QuickAnswer from "@/components/QuickAnswer";
 import { bySport } from "@/data/products";
 import { buildPriceIndex } from "@/data/offers";
+import { padelCatalogAnswer } from "@/data/answer";
+import { getCuratedList } from "@/data/lists";
 import JsonLd from "@/components/JsonLd";
 import { buildItemListSchema } from "@/data/schema";
 import type { Metadata } from "next";
@@ -43,6 +46,7 @@ export default async function PalasPage({
 
   const products = bySport("padel");
   const priceIndex = buildPriceIndex(products);
+  const answer = padelCatalogAnswer();
   return (
     <div className="max-w-7xl mx-auto px-6 py-10">
       <JsonLd
@@ -71,6 +75,21 @@ export default async function PalasPage({
           <span aria-hidden="true">→</span>
         </Link>
       </header>
+      {answer && (
+        <QuickAnswer
+          sport="padel"
+          eyebrow={t("palas.respuestaEyebrow")}
+          title={answer.question[locale]}
+          text={answer.text[locale]}
+          links={answer.picks.map((k) => ({
+            href: localePath(locale, `/mejores/${k.slug}`),
+            label: `${t("palas.respuestaVerLista")}: ${
+              getCuratedList(k.slug)?.name[locale] ?? k.slug
+            }`,
+          }))}
+          className="mb-8"
+        />
+      )}
       <Catalog products={products} sport="padel" priceIndex={priceIndex} />
     </div>
   );
