@@ -4239,6 +4239,30 @@ export const PRODUCTS: Product[] = [
     descriptionEn:
       "The Gravity Motion 2027 has the lowest balance point in HEAD's entire padel range —250 mm— and is the easiest to swing in defence and at the net. Round shape, 360 g and a Hybrid Woven face that layers carbon with fibreglass: carbon holds up on fast shots while glass adds feel and control for placement. Its Control Foam core widens the sweet spot and absorbs vibrations, while the tubeless frame pushes the foam to the rim, Auxetic 2.0 evens out the response across the whole face and the rough Spin Surface finish helps bite spin on bandejas and víboras. Built for intermediate players on the rise who build points with patience.",
   },
+  {
+    id: "head-gravity-evo-2027",
+    sport: "padel",
+    brand: "Head",
+    model: "Gravity Evo 2027",
+    year: 2027,
+    price: 107.9,
+    image: "/images/rackets/head-gravity-evo-2027.svg",
+    level: ["principiante"],
+    style: ["control"],
+    padel: {
+      shape: "redonda",
+      weight: "345 g",
+      balance: "bajo",
+      core: "Soft Foam",
+      faces: "Fibra de vidrio",
+      surface: "lisa",
+      hardness: "blanda",
+    },
+    description:
+      "La Gravity Evo 2027 es la pala más ligera de la línea Evo de HEAD: solo 345 g con un balance de 255 mm concentrado en el puño, así que se mueve sola en la red y en las defensas. Su forma redonda y la cara de fibra de vidrio con núcleo Soft Foam amplían el punto dulce y dan un tacto muy blando, mientras el marco de carbono aporta la rigidez justa para que la bola salga estable. Superficie lisa y una respuesta pensada para quien empieza en el pádel y quiere control y comodidad antes que potencia.",
+    descriptionEn:
+      "The Gravity Evo 2027 is the lightest racket in HEAD's Evo line: just 345 g with a 255 mm balance concentrated in the handle, so it swings almost on its own at the net and in defence. Its round shape and fibreglass face with a Soft Foam core widen the sweet spot and deliver a very soft feel, while the carbon frame adds just enough stiffness for a stable ball flight. Smooth surface and a response designed for players starting out in padel who want control and comfort rather than power.",
+  },
 ];
 
 export function getProduct(id: string) {
