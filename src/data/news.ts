@@ -154,6 +154,7 @@ import { metadata as finalsCampeonesLebron } from "@/content/noticias/premier-pa
 import { metadata as ariJosemariaReunion } from "@/content/noticias/ari-sanchez-josemaria-vuelven-juntas-2027.mdx";
 import { metadata as reglasRanking2027 } from "@/content/noticias/premier-padel-2027-reglas-ranking-21-torneos.mdx";
 import { metadata as padelBrisbane2032 } from "@/content/noticias/padel-brisbane-2032-coi-fuera-listas-abril-2027.mdx";
+import { metadata as calendario2027 } from "@/content/noticias/premier-padel-2027-calendario-25-torneos.mdx";
 
 /**
  * Traducciones EN de los metadatos de cada artículo. Las ES vienen del propio
@@ -1028,6 +1029,19 @@ const EN_META: Record<string, { title: string; excerpt: string; tags: string[] }
       "Olympic padel",
     ],
   },
+  "premier-padel-2027-calendario-25-torneos": {
+    title:
+      "Premier Padel 2027 calendar: 25 tournaments, six in Spain and debuts in Abu Dhabi, Munich and Durban",
+    excerpt:
+      "Premier Padel and the FIP publish the 2027 season: from 15 February in Abu Dhabi to 12 December in Barcelona, with Munich and Durban as new host cities, Ginóbili as Buenos Aires promoter and the Qatar Major back.",
+    tags: [
+      "Premier Padel",
+      "2027 Calendar",
+      "FIP",
+      "2027 Season",
+      "Abu Dhabi",
+    ],
+  },
 };
 
 /**
@@ -1168,6 +1182,7 @@ export const ARTICLES: Article[] = [
   localize({ slug: "ari-sanchez-josemaria-vuelven-juntas-2027", ...ariJosemariaReunion }),
   localize({ slug: "premier-padel-2027-reglas-ranking-21-torneos", ...reglasRanking2027 }),
   localize({ slug: "padel-brisbane-2032-coi-fuera-listas-abril-2027", ...padelBrisbane2032 }),
+  localize({ slug: "premier-padel-2027-calendario-25-torneos", ...calendario2027 }),
 ].sort((a, b) => b.date.localeCompare(a.date));
 
 export function getArticle(slug: string): Article | undefined {

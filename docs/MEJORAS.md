@@ -114,6 +114,8 @@ en Londres, Pretoria y Valencia, exhibiciones en Singapur y la Ópera de Sídney
 calendario, logotipos). Sin torneo en curso: la temporada Premier Padel cerró el 13-dic y el Next Gen ATP
 Finals el mismo día (Landaluce campeón).
 
+- [x] **Actualidad pádel 2027 — el calendario ya está publicado: 25 torneos, seis en España y estreno en Abu Dabi, Múnich y Durban (2026-12-25)**: artículo ES+EN `premier-padel-2027-calendario-25-torneos` (kind novedad, 6 min, 8 relatedProducts: bullpadel-hack-05-2027, bullpadel-xplo-02-2027, nox-at10-pro-cup-hard-2027, bullpadel-elite-02-2027, bullpadel-pearl-2027, bullpadel-flow-2027, bullpadel-wonder-2027, siux-diablo-elite-2027). Regla 0: el 22-dic Premier Padel y la FIP publicaron el calendario 2027 (historia de 3 días, sin torneo en curso). Ángulo propio y distinto de la pieza del 17-dic (las cinco reglas del ranking, que decía «calendario sin publicar»): **el mapa completo de la temporada** — tabla de las 24 pruebas del gráfico oficial con fechas, país y categoría; los cinco cambios respecto a 2026 (Abu Dabi abre y cae Riad, vuelve el Qatar Major, Múnich hereda el P2 alemán en el SAP Garden con el aforo de 3.000 a 11.000, Durban sustituye a Pretoria, Málaga pasa a septiembre); los seis torneos de España; **análisis propio: 21 resultados computables sobre 24 pruebas → solo se pueden descartar tres**, con los tramos comprimidos (Málaga-Róterdam-Milán seguidos del 20 sep al 10 oct; Durban–FIP World Cup Pairs–Dubái del 25 oct al 14 nov); las otras tres citas internacionales (FIP Intercontinental Cup en Portugal, Juegos Europeos de Estambul y FIP World Cup Pairs en Kuwait); y tabla de 8 palas 2027 con jugador y PVP. Transparencia: el comunicado dice 25 torneos en 16 países pero el gráfico lista 24 del tour (10 P1, 9 P2, 4 Major + Finals) y Premier Padel no explica la cuenta → dicho en el artículo. **Corrección en la pieza del 17-dic (ES+EN)**: el callout «Lo que queda por confirmar» pasa a «Actualización: el calendario ya está publicado» con enlace a la nueva, y la frase «no es el calendario, que sigue sin publicarse» se matiza. Verificación: `npm run build` OK, `check:translations` OK (176 productos), /es y /en a 200, 1 H1 + 6 H2 de contenido, 2 tablas de 720 px en escritorio y **342 px en móvil con scrollWidth = clientWidth** en ES y EN, `scrollWidth = clientWidth` a 390 y 1440, 22 enlaces a `/producto/` por locale, 15/15 imágenes con naturalWidth > 0 tras scroll completo, 0 errores de consola propios, artículo primero en `/es/noticias`. Screenshots `docs/screenshots/2026-12-25-calendario-2027-{es-desk,en-desk,es-movil}.png`. Fuentes: nota oficial Premier Padel/FIP del 22-dic (vía miamipremierpadel.com, comunicado íntegro con citas de Sugden y Carraro), premierpadel.com/es/tournaments (ficha Abu Dhabi P1 15–21 feb 2027), actupadel.com 22-dic (tabla de las 24 pruebas con fechas y recuento 10 P1 / 9 P2 / 4 Major / Finals, aviso de que la cuenta de 25 no se explica), estadodeportivo.com 23-dic (lista con fechas, Málaga 20–26 sep, Intercontinental Cup 24–30 may, World Cup Pairs Kuwait 1–7 nov), sport.es y cope.es 22–23 dic. **Conflictos de fuentes no resueltos y por eso omitidos**: año de la última edición de la FIP World Cup Pairs en Kuwait (el comunicado dice 2024, Actu Padel dice noviembre 2025) → el artículo no cita año; ciudad de las Finals (Estadio Deportivo dice Palau Sant Jordi, el comunicado no lo dice) → solo «Barcelona»; Gastón Remy como copromotor del Buenos Aires P1 (solo Actu Padel) → solo se cita a Ginóbili.
+
 - [x] **Actualidad pádel 2027 — las cinco reglas que estrena el ranking FIP (2026-12-17)**: artículo
   ES+EN `premier-padel-2027-reglas-ranking-21-torneos` (kind novedad, 6 min, 8 relatedProducts:
   babolat-viper-3-1-2027-juan-lebron, siux-fenix-pro-black-2027, bullpadel-neuron-02-edge-2027,
@@ -3772,3 +3774,20 @@ importantes, ideas nuevas, mejoras pendientes de una tarea marcada.)_- 2026-12-2
   no se lee sobre fondo claro). Nota: el antetítulo del bloque NO cuenta en las 40–60
   palabras; se mide frase + «A favor» + «A tener en cuenta». Próxima cita Regla 0: Open de
   Australia (17-ene) y calendario Premier Padel 2027 cuando salga.
+
+- 2026-12-25 — **Calendario Premier Padel 2027 (Regla 0)**. El 22-dic Premier Padel y la FIP
+  publicaron la temporada 2027 (25 torneos en 16 países, 15-feb Abu Dabi → 12-dic Barcelona,
+  nuevas sedes Múnich, Durban y Abu Dabi; Ginóbili promotor en Buenos Aires; vuelve el Qatar
+  Major). Pieza ES+EN `premier-padel-2027-calendario-25-torneos` con tabla de las 24 pruebas
+  del gráfico oficial, los cinco cambios vs 2026, los seis torneos de España, el análisis de
+  los 21 resultados computables sobre 24 y la tabla de 8 palas 2027. Se corrigió el callout
+  de la pieza del 17-dic (`premier-padel-2027-reglas-ranking-21-torneos`), que decía que el
+  calendario no estaba publicado. Huecos apuntados: (a) el circuito dice 25 torneos pero su
+  gráfico lista 24 del tour; (b) la sede de las Finals 2027 no está confirmada (solo
+  Barcelona y fechas); (c) hay que comprobar el año de la última edición de la FIP World Cup
+  Pairs en Kuwait (comunicado: 2024; Actu Padel: nov-2025); (d) `bullpadel-neuron-02-2027` y
+  `bullpadel-neuron-02-edge-2027` están los dos asignados a Chingotto (parecen modelos
+  distintos, pero si el de 2027 es solo el «Edge», sobra uno → revisar en el cron de palas).
+  Próxima cita Regla 0: **Open de Australia (17-ene)** y, en pádel, la **Hexagon World
+  Series en la Caja Mágica del 21 al 24 de enero** (KRÜ Padel con Courtois y el Kun Agüero
+  como socios; ya hay noticia de agencia del 22-23 dic).
