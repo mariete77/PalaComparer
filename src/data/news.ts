@@ -155,6 +155,7 @@ import { metadata as ariJosemariaReunion } from "@/content/noticias/ari-sanchez-
 import { metadata as reglasRanking2027 } from "@/content/noticias/premier-padel-2027-reglas-ranking-21-torneos.mdx";
 import { metadata as padelBrisbane2032 } from "@/content/noticias/padel-brisbane-2032-coi-fuera-listas-abril-2027.mdx";
 import { metadata as calendario2027 } from "@/content/noticias/premier-padel-2027-calendario-25-torneos.mdx";
+import { metadata as encordadoGrips } from "@/content/noticias/encordado-y-grips-pala-de-padel.mdx";
 
 /**
  * Traducciones EN de los metadatos de cada artículo. Las ES vienen del propio
@@ -1042,6 +1043,12 @@ const EN_META: Record<string, { title: string; excerpt: string; tags: string[] }
       "Abu Dhabi",
     ],
   },
+  "encordado-y-grips-pala-de-padel": {
+    title: "Strings and grips: what you actually replace on a padel racket",
+    excerpt:
+      "The holes on a padel racket are for air, not strings: the face isn't strung. The three parts that do wear out — safety cord, base grip and overgrip — and how often to touch them.",
+    tags: ["Grips", "Stringing", "Maintenance"],
+  },
 };
 
 /**
@@ -1183,6 +1190,7 @@ export const ARTICLES: Article[] = [
   localize({ slug: "premier-padel-2027-reglas-ranking-21-torneos", ...reglasRanking2027 }),
   localize({ slug: "padel-brisbane-2032-coi-fuera-listas-abril-2027", ...padelBrisbane2032 }),
   localize({ slug: "premier-padel-2027-calendario-25-torneos", ...calendario2027 }),
+  localize({ slug: "encordado-y-grips-pala-de-padel", ...encordadoGrips }),
 ].sort((a, b) => b.date.localeCompare(a.date));
 
 export function getArticle(slug: string): Article | undefined {

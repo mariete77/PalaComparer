@@ -2921,9 +2921,19 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
     capturas `docs/screenshots/2026-12-24-respuesta-{palas-es,palas-en,palas-movil,ficha-es,ficha-en,ficha-movil,ficha-tenis-oscuro}.png`.
     CONTINUACIÓN (nuevo item 29): mismo bloque en `/raquetas` (hoy no hay listas curadas de
     tenis) y FAQPage JSON-LD con la pregunta/respuesta.
-21. [ ] **Guía: encordado y grips** — guía nueva (kind: `guia`, ES+EN) sobre encordado
+21. [x] **Guía: encordado y grips** — guía nueva (kind: `guia`, ES+EN) sobre encordado
     de palas y grips, con Callout enlazando palas del catálogo. Verificar: datos reales
-    (web_search) + build.
+    (web_search) + build. — **HECHO 2026-12-26**: `encordado-y-grips-pala-de-padel`
+    (ES+EN). Enfoque honesto: la cara de una pala de pádel no lleva cordaje (agujeros de
+    aero, FIP: 9-13 mm en zona central), así que la guía cubre las tres piezas que sí se
+    cambian —cordón de seguridad (FIP: no elástico, obligatorio, máx. 35 cm; si se rompe
+    o se escapa la pala se pierde el punto, Regla 13 r), grip de base y overgrip— con
+    tipo, ritmo de cambio, precio y montaje en 5 pasos, más el «encordado» tipo raqueta
+    (paletón, 18-22 kg, 15-30 €, 1-2 veces al año). Fuentes: Reglas FIP rev. 01.01.2026
+    (PDF oficial), Padelradar (4-nov-2026, overgrip/grip), Paletazo (act. 3-dic-2026),
+    NOX SmartStrap. Verificación: build OK, check:translations OK, 200 en /es y /en,
+    todos los enlaces internos y fichas 200, 0 overflow a 1440 y 390 px (tabla 342 px),
+    capturas `docs/screenshots/2026-12-26-encordado-grips-{es,en}-{desktop,mobile}.png`.
 22. [ ] **Guía: niveles y estilos** — tabla de niveles (principiante→profesional) y
     estilos (control/potencia/polivalente), cómo elegir, con palas reales del catálogo
     recomendadas (ES+EN). Verificar: build.
@@ -3791,3 +3801,18 @@ importantes, ideas nuevas, mejoras pendientes de una tarea marcada.)_- 2026-12-2
   Próxima cita Regla 0: **Open de Australia (17-ene)** y, en pádel, la **Hexagon World
   Series en la Caja Mágica del 21 al 24 de enero** (KRÜ Padel con Courtois y el Kun Agüero
   como socios; ya hay noticia de agencia del 22-23 dic).
+
+- 2026-12-26 — **Guía de encordado y grips (item 21)**. Regla 0: sin torneo en curso
+  (Premier Padel cerró el 13-dic y el tenis está de parón hasta el Open de Australia,
+  17-ene). Lo último de pádel es de negocio/eventos (Courtois y KRÜ Padel, 22-dic;
+  Hexagon World Series 21-24 ene en la Caja Mágica) y el calendario 2027 ya se publicó
+  ayer, así que tocaba backlog. Publicada la guía `encordado-y-grips-pala-de-padel`
+  (ES+EN): la cara de la pala no lleva cordaje (agujeros de aero), y lo que sí se cambia
+  son cordón de seguridad, grip de base y overgrip. Datos duros citados: Reglas FIP rev.
+  01.01.2026 (agujeros 9-13 mm; cordón no elástico obligatorio de 35 cm máx.; Regla 13 r:
+  si se rompe el cordón o se escapa la pala se pierde el punto), Padelradar 4-nov-2026
+  (overgrip 0,4-0,6 mm, cada 4-6 sesiones u 8-12 h, 2 €/cinta, grip base 5-9 €) y
+  Paletazo 3-dic-2026 para el «encordado» tipo raqueta (18-22 kg, 15-30 €, 1-2 veces al
+  año; no mueve el punto dulce). Callout con ProductRef a Nox X-One y Bullpadel Indiga CTR
+  y ProductGrid de 4 palas de entrada con foto real. Todo enlazado sin prefijo de locale
+  (el renderer lo añade). Próximo sin marcar: **item 22 (guía de niveles y estilos)**.
