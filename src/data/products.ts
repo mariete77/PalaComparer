@@ -4263,6 +4263,30 @@ export const PRODUCTS: Product[] = [
     descriptionEn:
       "The Gravity Evo 2027 is the lightest racket in HEAD's Evo line: just 345 g with a 255 mm balance concentrated in the handle, so it swings almost on its own at the net and in defence. Its round shape and fibreglass face with a Soft Foam core widen the sweet spot and deliver a very soft feel, while the carbon frame adds just enough stiffness for a stable ball flight. Smooth surface and a response designed for players starting out in padel who want control and comfort rather than power.",
   },
+  {
+    id: "bullpadel-vertex-05-hybrid-2027",
+    sport: "padel",
+    brand: "Bullpadel",
+    model: "Vertex 05 Hybrid",
+    year: 2027,
+    price: 349.99,
+    image: "/images/rackets/bullpadel-vertex-05-hybrid-2027.svg",
+    level: ["avanzado", "profesional"],
+    style: ["polivalente"],
+    padel: {
+      shape: "hibrida",
+      weight: "365-375 g",
+      balance: "bajo",
+      core: "MultiEVA",
+      faces: "X-Tend Carbon 12K",
+      surface: "rugosa",
+      hardness: "media",
+    },
+    description:
+      "La Vertex 05 Hybrid 2027 es la versión de la familia Vertex pensada para jugar con cabeza: molde híbrido de 38 mm, 531 cm² de cara y un balance de unos 25 cm, el más bajo de toda la saga, que la hace notablemente manejable en defensa y en la transición. Mantiene el corazón Vertex Core⁵ de geometría triangular, con la zona inferior reforzada para ganar firmeza y una transmisión de energía más limpia, sobre marco X-Tend Carbon 12K y núcleo MultiEVA de tacto intermedio. Curv:Aktiv y Air Power reducen la resistencia del swing, VibraDrive filtra las vibraciones del mástil, y el acabado Top Spin más los Ease Vibe y el Custom Weight te dejan ajustar el tacto y el peso. La Vertex para quien prioriza precisión y solidez antes que pegada pura.",
+    descriptionEn:
+      "The Vertex 05 Hybrid 2027 is the thinking player's version of the Vertex family: a 38 mm hybrid mold with a 531 cm² face and a balance of roughly 25 cm, the lowest in the line, which makes it noticeably easy to handle in defence and through the transition. It keeps the triangular Vertex Core⁵ heart, with a reinforced lower section for extra firmness and a cleaner energy transfer, built on an X-Tend Carbon 12K frame with a medium-feel MultiEVA core. Curv:Aktiv and Air Power cut swing drag, VibraDrive filters shaft vibrations, and the Top Spin finish plus the Ease Vibe dampeners and Custom Weight let you fine-tune feel and mass. The Vertex for players who value precision and consistency over raw power.",
+  },
 ];
 
 export function getProduct(id: string) {
