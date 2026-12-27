@@ -2934,9 +2934,26 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
     NOX SmartStrap. Verificación: build OK, check:translations OK, 200 en /es y /en,
     todos los enlaces internos y fichas 200, 0 overflow a 1440 y 390 px (tabla 342 px),
     capturas `docs/screenshots/2026-12-26-encordado-grips-{es,en}-{desktop,mobile}.png`.
-22. [ ] **Guía: niveles y estilos** — tabla de niveles (principiante→profesional) y
+22. [x] **Guía: niveles y estilos** — tabla de niveles (principiante→profesional) y
     estilos (control/potencia/polivalente), cómo elegir, con palas reales del catálogo
-    recomendadas (ES+EN). Verificar: build.
+    recomendadas (ES+EN). Verificar: build. — **HECHO 2026-12-27**:
+    `niveles-y-estilos-pala-de-padel` (ES+EN). Enfoque: censo del propio catálogo
+    (154 palas de pádel) en vez de teoría — por nivel declarado 11 principiante / 42
+    intermedio / 134 avanzado / 77 profesional, y por estilo 76 potencia / 72
+    polivalente / 39 control; los niveles no son excluyentes. Dos tablas (nivel ×
+    fichas × specs dominantes; estilo × fichas × forma/goma) con recuentos reales
+    sacados de `products.ts`, la casilla vacía «principiante + potencia» (0 fichas;
+    las 11 de principiante todas blandas y 8 de balance bajo frente a 63 diamantes y
+    45 gomas duras en potencia), tres señales para colocarse de nivel y dos preguntas
+    para el estilo, y seis ejemplos reales verificados (X-One, Counter Vertuo, Phantom
+    2027, Metheora+ 2027, Drax+ 2027, Extreme Motion 2026, Metalbone Carbon CTRL 2026,
+    Vertex 04 2025). Enlaces a `/mejores/palas-{principiante,intermedio,avanzado}` y al
+    finder. Verificación: build OK (prebuild check:translations incluido), 200 en ES y
+    EN, 0 overflow a 1440 y 390 px (tablas 342 px), 0 errores JS, contraste en oscuro
+    OK, capturas `docs/screenshots/2026-12-27-niveles-estilos-{es,en}-{desktop,mobile}.png`.
+    OJO: el bloque «Modelos de este artículo» ya se pinta solo desde
+    `relatedProducts`, así que el `<ProductGrid>` final usa otros cuatro ids para no
+    duplicar tarjetas (el `encordado-y-grips` anterior las duplica; pendiente retocarlo).
 23. [ ] **/ofertas con historial** — mostrar en cada oferta el historial de precios
     (ya existe `price-history/`) y badge "precio más bajo en X días" cuando aplique.
     Verificar: build + screenshot.
@@ -2980,6 +2997,18 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
 ---
 
 ## Notas (varias noches)
+
+- 2026-12-27 — **Guía de niveles y estilos (item 22)**. Regla 0: nada en curso (Premier Padel
+  cerró el 13-dic; el calendario 2027 ya salió el 23-dic y tiene artículo propio
+  `premier-padel-2027-calendario-25-torneos`; el tenis está en parón hasta Australia, 17-ene),
+  así que backlog. Regla 0.5: tabla de demanda real toda ✓. La gracia de la guía es que no
+  repite teoría: cuenta el propio catálogo (154 palas de pádel) y publica el censo — 11
+  principiante / 42 intermedio / 134 avanzado / 77 profesional y 76 potencia / 72
+  polivalente / 39 control — con la casilla «principiante + potencia» vacía (0 fichas). Si
+  se añaden palas al catálogo, esas cifras de la guía envejecen: o se actualizan a mano o se
+  rebajan a proporciones («8 de cada 10»). Próximo sin marcar: **item 23 (/ofertas con
+  historial de precios)**. Dato para el cron de noticias, no para Regla 0: las Hexagon World
+  Series empiezan el 21-24 de enero en la Caja Mágica.
 
 - 2026-12-23 — **Widget «Tu pala ideal» en la portada (item 19)**. Regla 0: sin torneo en
   curso (Premier Padel cerró el 13-dic en Barcelona y el tenis está en parón hasta el Open
