@@ -14,6 +14,14 @@ const GUIAS_MOVIDAS_DESDE_NOTICIAS = [
   "gama-alta-2025-2026-tendencias",
 ];
 
+// Secciones de src/app/[locale]. Al crear una nueva, añádela aquí para que su
+// URL sin idioma (/seccion) siga redirigiendo a /es o /en.
+const SECCIONES =
+  "comparar|finder|guias|jugadores|legal|mejores|metodologia|noticias|ofertas|palas|producto|raquetas";
+
+// Accept-Language en el que el inglés aparece antes que el español.
+const PREFIERE_INGLES = "(?:(?!\s*es)[^,]*,)*\s*en.*";
+
 const nextConfig: NextConfig = {
   // Las noticias se escriben en .mdx (src/content/noticias).
   pageExtensions: ["ts", "tsx", "md", "mdx"],
@@ -21,7 +29,7 @@ const nextConfig: NextConfig = {
     // Las guías vivían bajo /noticias/<slug> (o /{locale}/noticias/<slug> tras
     // el i18n). Se redirigen con 301 para no perder el posicionamiento de las
     // URLs ya indexadas. El `:locale(*)` captura el prefijo opcional.
-    return GUIAS_MOVIDAS_DESDE_NOTICIAS.flatMap((slug) => [
+    const guias = GUIAS_MOVIDAS_DESDE_NOTICIAS.flatMap((slug) => [
       {
         source: `/:locale(es|en)/noticias/${slug}`,
         destination: `/:locale/guias/${slug}`,
@@ -33,6 +41,24 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
     ]);
+    // Idioma: se resuelve aquí y NO en src/proxy.ts (middleware). El proxy se
+    // ejecutaba en cada visita (~280.000 veces al mes, casi todo bots) y agotó
+    // el Fast Origin Transfer de Vercel: el 28-dic-2026 pausó toda la cuenta.
+    // Las redirecciones de config las sirve la CDN sin ejecutar código.
+    const a = (locale: "es" | "en") => [
+      { source: "/", destination: `/${locale}`, permanent: false },
+      {
+        source: `/:seccion(${SECCIONES})/:resto*`,
+        destination: `/${locale}/:seccion/:resto*`,
+        permanent: false,
+      },
+    ];
+    const enIngles = a("en").map((r) => ({
+      ...r,
+      has: [{ type: "header" as const, key: "accept-language", value: PREFIERE_INGLES }],
+    }));
+    const idioma = [...enIngles, ...a("es")];
+    return [...guias, ...idioma];
   },
   async headers() {
     return [

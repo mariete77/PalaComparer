@@ -12,7 +12,7 @@ export function generateStaticParams() {
 }
 
 // Solo existen las novedades registradas: cualquier otro slug es 404. Las guías
-// viven en /guias/[slug] y sus URLs antiguas se redirigen desde el proxy.
+// viven en /guias/[slug] y sus URLs antiguas se redirigen desde next.config.ts.
 export const dynamicParams = false;
 
 export async function generateMetadata({

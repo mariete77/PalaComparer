@@ -36,7 +36,7 @@ const Ctx = createContext<LocaleCtx | null>(null);
 /**
  * La fuente de verdad del locale es el segmento de la URL (`/[locale]`),
  * inyectado por el layout del servidor. No hay autodetección en cliente: eso lo
- * resuelve el proxy en la primera visita a `/`.
+ * resuelve next.config.ts en la primera visita a `/`.
  *
  * Conmutar idioma navega a la ruta espejo con el otro prefijo, conservando el
  * resto del path y el querystring.

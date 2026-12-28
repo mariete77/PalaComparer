@@ -40,6 +40,8 @@ function itemXml(
   ].join("\n");
 }
 
+export const dynamic = "force-static";
+
 export function GET() {
   const items = ARTICLES.slice(0, MAX_ITEMS)
     .map((a) => {

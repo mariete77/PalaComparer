@@ -27,6 +27,9 @@ import { getRatings } from "@/data/ratings";
 import { RatingGrid } from "@/components/RatingBar";
 import ProductImage from "@/components/ProductImage";
 
+// Un id que no está en el catálogo es 404 sin ejecutar servidor.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return PRODUCTS.flatMap((p) => [
     { locale: "es", id: p.id },

@@ -49,7 +49,7 @@ export function localePath(locale: Locale, path: string): string {
 
 /**
  * Quita el prefijo de locale de una ruta, si lo lleva. Devuelve la ruta «interna»
- * sin locale. Útil en el proxy y al conmutar idioma manteniendo la ruta.
+ * sin locale. Útil al conmutar idioma manteniendo la ruta.
  *
  *   stripLocale("/en/palas")   → "/palas"
  *   stripLocale("/palas")      → "/palas"
