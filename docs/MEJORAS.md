@@ -3000,6 +3000,22 @@ pádel las cubre el cron de palas). Al terminar, actualizar el estado de la fila
 
 ## Notas (varias noches)
 
+- 2026-12-28 (04:00, **cron de noticias**) — **Manu Ginóbili, nuevo promotor del Buenos Aires P1**.
+  El 22-dic Premier Padel y la FIP anunciaron en un comunicado propio (distinto del del calendario)
+  que Ginóbili y el empresario Gastón Remy serán promotores del Buenos Aires P1 con acuerdo
+  plurianual desde 2027; Martín Jaite (extenista, nº 10 del mundo, 27 años al frente del Argentina
+  Open) llevará la producción vía Alma Producciones. Torneo: 10-16 may 2027 en el Parque Roca.
+  Publicada pieza ES+EN `ginobili-promotor-buenos-aires-p1-2027` (~650 palabras) con contexto de la
+  edición 2026 (Chingotto/Galán a Tapia/Coello 6-2 6-1; Josemaría/Bea a Triay/Brea 6-3 7-5; 479.068 €
+  de premios; 16.920 espectadores en las semis, récord que luego superó Barcelona con 17.448) y tabla
+  de 4 palas 2027 de argentinos (Tapia 199,99 €; Chingotto 339,99 €; Di Nenno 329,95 €; Augsburger
+  359,95 €). Enlaza al calendario 2027 y a las reglas del ranking. Comprobado a 390 px en ES y EN:
+  sin scroll horizontal (390/390), 7 H2, 8 enlaces a producto, 200 en todos los enlaces internos.
+  **Ojo**: los artículos de noticias del mismo día de la semana (ranking FIP de cierre con Triay
+  nº 1 y Brea a 90 puntos, Olimpia de Plata de Brea, Augsburger-Libaak con KRÜ Padel en la Hexagon
+  World Series) siguen sin pieza propia; el ranking de cierre es el candidato más fuerte para la
+  próxima noche sin torneo.
+
 - 2026-12-28 — **Regla 0: Six Kings Slam 2026 (Riad, 27-30 dic), en curso**. Es la última cita del
   calendario tenístico de 2026 y el único torneo activo estas horas: la temporada de pádel cerró el
   13-dic, el tenis ATP está en parón hasta el Open de Australia (17-ene) y el calendario Premier Padel
