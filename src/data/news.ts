@@ -157,6 +157,7 @@ import { metadata as padelBrisbane2032 } from "@/content/noticias/padel-brisbane
 import { metadata as calendario2027 } from "@/content/noticias/premier-padel-2027-calendario-25-torneos.mdx";
 import { metadata as encordadoGrips } from "@/content/noticias/encordado-y-grips-pala-de-padel.mdx";
 import { metadata as nivelesEstilos } from "@/content/noticias/niveles-y-estilos-pala-de-padel.mdx";
+import { metadata as sixKingsSlam } from "@/content/noticias/six-kings-slam-2026-riad-alcaraz-djokovic-semifinales.mdx";
 
 /**
  * Traducciones EN de los metadatos de cada artículo. Las ES vienen del propio
@@ -1056,6 +1057,23 @@ const EN_META: Record<string, { title: string; excerpt: string; tags: string[] }
       "All 154 paddles in the catalogue sorted into four levels and three styles: what each box asks of the spec sheet, which one is empty and how to tell where you fit.",
     tags: ["Levels", "Styles", "Buying guide"],
   },
+  "six-kings-slam-2026-riad-alcaraz-djokovic-semifinales": {
+    title:
+      "Six Kings Slam 2026: Alcaraz, Djokovic, Zverev and Musetti chase the crown in Riyadh",
+    excerpt:
+      "Musetti came back against Medvedev (7-5, 6-3) and Zverev beat Ruud in a tie-break (7-6(5), 6-3). Alcaraz and Djokovic, exempt from the quarters, arrive fresh for Monday's semi-finals. The six rackets, with specs and prices from the catalogue.",
+    tags: [
+      "Six Kings Slam",
+      "Riyadh",
+      "Alcaraz",
+      "Djokovic",
+      "Zverev",
+      "Musetti",
+      "Medvedev",
+      "Ruud",
+      "Tennis",
+    ],
+  },
 };
 
 /**
@@ -1199,6 +1217,7 @@ export const ARTICLES: Article[] = [
   localize({ slug: "premier-padel-2027-calendario-25-torneos", ...calendario2027 }),
   localize({ slug: "encordado-y-grips-pala-de-padel", ...encordadoGrips }),
   localize({ slug: "niveles-y-estilos-pala-de-padel", ...nivelesEstilos }),
+  localize({ slug: "six-kings-slam-2026-riad-alcaraz-djokovic-semifinales", ...sixKingsSlam }),
 ].sort((a, b) => b.date.localeCompare(a.date));
 
 export function getArticle(slug: string): Article | undefined {
