@@ -4287,6 +4287,30 @@ export const PRODUCTS: Product[] = [
     descriptionEn:
       "The Vertex 05 Hybrid 2027 is the thinking player's version of the Vertex family: a 38 mm hybrid mold with a 531 cm² face and a balance of roughly 25 cm, the lowest in the line, which makes it noticeably easy to handle in defence and through the transition. It keeps the triangular Vertex Core⁵ heart, with a reinforced lower section for extra firmness and a cleaner energy transfer, built on an X-Tend Carbon 12K frame with a medium-feel MultiEVA core. Curv:Aktiv and Air Power cut swing drag, VibraDrive filters shaft vibrations, and the Top Spin finish plus the Ease Vibe dampeners and Custom Weight let you fine-tune feel and mass. The Vertex for players who value precision and consistency over raw power.",
   },
+  {
+    id: "head-gravity-pro-x-2027",
+    sport: "padel",
+    brand: "Head",
+    model: "Gravity Pro X 2027",
+    year: 2027,
+    price: 269.9,
+    image: "/images/rackets/head-gravity-pro-x-2027.svg",
+    level: ["avanzado", "profesional"],
+    style: ["control", "polivalente"],
+    padel: {
+      shape: "redonda",
+      weight: "365 g",
+      balance: "medio",
+      core: "Control Foam",
+      faces: "Carbono 12K",
+      surface: "rugosa",
+      hardness: "dura",
+    },
+    description:
+      "La Gravity Pro X 2027 es la versión más exigente de la familia Gravity: molde redondo, 365 g —la más pesada de la serie— y un balance de 258 mm que la mantiene ágil a pesar del peso. Su cara de carbono aluminizado 12K con núcleo Control Foam amplía el punto dulce y da un tacto muy directo, mientras el marco tubeless lleva la espuma hasta el borde del aro para perdonar los golpes descentrados. Auxetic 2.0, superficie Spin Surface rugosa y un chasis de control que transmite la sensación del golpe a la mano: pensada para jugadores avanzados de torneo que ganan por colocación, no por pegada.",
+    descriptionEn:
+      "The Gravity Pro X 2027 is the most demanding version of the Gravity family: round mold, 365 g —the heaviest in the series— and a 258 mm balance that keeps it agile despite the mass. Its 12K aluminized carbon face over a Control Foam core widens the sweet spot and delivers a very direct feel, while the tubeless frame pushes the foam to the rim so off-centre hits are forgiven. Auxetic 2.0, a rough Spin Surface and a Control chassis that feeds the feel of the shot back to your hand: built for advanced tournament players who win with placement, not raw power.",
+  },
 ];
 
 export function getProduct(id: string) {
