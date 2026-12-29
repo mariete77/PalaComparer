@@ -158,6 +158,7 @@ import { metadata as calendario2027 } from "@/content/noticias/premier-padel-202
 import { metadata as encordadoGrips } from "@/content/noticias/encordado-y-grips-pala-de-padel.mdx";
 import { metadata as nivelesEstilos } from "@/content/noticias/niveles-y-estilos-pala-de-padel.mdx";
 import { metadata as sixKingsSlam } from "@/content/noticias/six-kings-slam-2026-riad-alcaraz-djokovic-semifinales.mdx";
+import { metadata as sixKingsSlamFinal } from "@/content/noticias/six-kings-slam-2026-musetti-djokovic-final-riad.mdx";
 import { metadata as ginobiliBuenosAires } from "@/content/noticias/ginobili-promotor-buenos-aires-p1-2027.mdx";
 
 /**
@@ -1075,6 +1076,21 @@ const EN_META: Record<string, { title: string; excerpt: string; tags: string[] }
       "Tennis",
     ],
   },
+  "six-kings-slam-2026-musetti-djokovic-final-riad": {
+    title:
+      "Six Kings Slam 2026: Musetti and Djokovic concede no break points and reach the final",
+    excerpt:
+      "Musetti beat Alcaraz 6-4, 7-5 without conceding a single break point; Djokovic did the same to Zverev (6-3, 6-4) in 91 minutes. Wednesday brings an unexpected final in Riyadh and Alcaraz-Zverev for third place.",
+    tags: [
+      "Six Kings Slam",
+      "Riyadh",
+      "Musetti",
+      "Djokovic",
+      "Alcaraz",
+      "Zverev",
+      "Tennis",
+    ],
+  },
   "ginobili-promotor-buenos-aires-p1-2027": {
     title:
       "Manu Ginóbili will promote the Buenos Aires P1: the NBA legend steps into padel",
@@ -1233,6 +1249,7 @@ export const ARTICLES: Article[] = [
   localize({ slug: "niveles-y-estilos-pala-de-padel", ...nivelesEstilos }),
   localize({ slug: "six-kings-slam-2026-riad-alcaraz-djokovic-semifinales", ...sixKingsSlam }),
   localize({ slug: "ginobili-promotor-buenos-aires-p1-2027", ...ginobiliBuenosAires }),
+  localize({ slug: "six-kings-slam-2026-musetti-djokovic-final-riad", ...sixKingsSlamFinal }),
 ].sort((a, b) => b.date.localeCompare(a.date));
 
 export function getArticle(slug: string): Article | undefined {
