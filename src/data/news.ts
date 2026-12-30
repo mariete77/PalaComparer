@@ -159,6 +159,7 @@ import { metadata as encordadoGrips } from "@/content/noticias/encordado-y-grips
 import { metadata as nivelesEstilos } from "@/content/noticias/niveles-y-estilos-pala-de-padel.mdx";
 import { metadata as sixKingsSlam } from "@/content/noticias/six-kings-slam-2026-riad-alcaraz-djokovic-semifinales.mdx";
 import { metadata as sixKingsSlamFinal } from "@/content/noticias/six-kings-slam-2026-musetti-djokovic-final-riad.mdx";
+import { metadata as sixKingsSlamCaraACara } from "@/content/noticias/six-kings-slam-2026-final-musetti-djokovic-cara-a-cara.mdx";
 import { metadata as ginobiliBuenosAires } from "@/content/noticias/ginobili-promotor-buenos-aires-p1-2027.mdx";
 
 /**
@@ -1091,6 +1092,21 @@ const EN_META: Record<string, { title: string; excerpt: string; tags: string[] }
       "Tennis",
     ],
   },
+  "six-kings-slam-2026-final-musetti-djokovic-cara-a-cara": {
+    title:
+      "Six Kings Slam 2026: Musetti–Djokovic, a 10-1 head-to-head and two HEAD rackets",
+    excerpt:
+      "The Riyadh final (Wednesday, not before 19:00 CET, Netflix) pits world No. 12 against No. 27. Djokovic has not played since 2 November and leads their head-to-head 10-1; Musetti arrives on five straight singles wins.",
+    tags: [
+      "Six Kings Slam",
+      "Riyadh",
+      "Musetti",
+      "Djokovic",
+      "Netflix",
+      "Alcaraz",
+      "Tennis",
+    ],
+  },
   "ginobili-promotor-buenos-aires-p1-2027": {
     title:
       "Manu Ginóbili will promote the Buenos Aires P1: the NBA legend steps into padel",
@@ -1250,6 +1266,7 @@ export const ARTICLES: Article[] = [
   localize({ slug: "six-kings-slam-2026-riad-alcaraz-djokovic-semifinales", ...sixKingsSlam }),
   localize({ slug: "ginobili-promotor-buenos-aires-p1-2027", ...ginobiliBuenosAires }),
   localize({ slug: "six-kings-slam-2026-musetti-djokovic-final-riad", ...sixKingsSlamFinal }),
+  localize({ slug: "six-kings-slam-2026-final-musetti-djokovic-cara-a-cara", ...sixKingsSlamCaraACara }),
 ].sort((a, b) => b.date.localeCompare(a.date));
 
 export function getArticle(slug: string): Article | undefined {
